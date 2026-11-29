@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Move IT — прототип первых четырёх блоков</title>
+<meta name="description" content="Пробный первый экран Move IT: коробки, крупная типографика и запрос стоимости переезда.">
+<link rel="icon" href="data:,">
+<style>
+:root{font-family:Arial,Helvetica,sans-serif;line-height:1.45;color:#f1f1ef;background:#ededeb;--surface:#393939;--paper:#f1f1ef;--muted:#d1d1cf;--rule:#797977}
+*{box-sizing:border-box}body{margin:0;padding:20px}button,input,textarea{font:inherit}button,a{touch-action:manipulation}a{color:inherit;text-underline-offset:4px}button{cursor:pointer}a,button,input,textarea{ -webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid currentColor;outline-offset:5px}.skip{position:absolute;top:-100px;left:30px;padding:12px;background:white;color:#222;z-index:4}.skip:focus{top:24px}.page{max-width:1560px;margin:auto;background:var(--surface);border-radius:18px;overflow:hidden;container-type:inline-size}.site-header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;padding:20px 28px;border-bottom:1px dashed var(--rule)}.nav{display:flex;gap:7px;flex-wrap:wrap}.nav a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 15px;border:1px solid #a5a5a2;border-radius:40px;text-decoration:none;font-size:14px}.nav a:hover{background:#555}.logo{font-size:24px;letter-spacing:-1px;font-weight:900;line-height:.87;text-decoration:none;text-align:center}.logo span{display:block}.utility{justify-self:end;text-decoration:none;font-size:14px;padding:12px 0;min-height:44px}.utility:hover{text-decoration:underline}.hero{padding:30px 32px 0}.eyebrow{text-align:center;text-transform:uppercase;letter-spacing:1.4px;font-size:13px;margin:0 0 14px;color:var(--muted)}h1{text-align:center;margin:0;line-height:.91;letter-spacing:-.065em;font-weight:900;text-transform:uppercase}h1 .big{display:block;font-size:15.6cqw;letter-spacing:-.045em}h1 .small{display:block;font-size:6.55cqw;letter-spacing:-.045em;line-height:1.12;margin-top:22px;padding-top:20px;border-top:1px dashed var(--rule)}.composition{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr) minmax(0,1.2fr);gap:10px;align-items:end;min-height:320px}.offer{padding:0 0 40px;position:relative;z-index:1}.offer p{font-size:17px;line-height:1.45;margin:0 0 24px;max-width:255px}.facts{list-style:none;padding:0;margin:0;font-size:13px;color:var(--muted);line-height:1.5}.facts li{margin-top:10px;padding-top:10px;border-top:1px solid #686866}.art{margin:0 -34px;align-self:end;min-width:0}.boxes{display:block;width:100%;height:auto;max-height:320px;overflow:visible}.action{padding:0 0 40px 8px;position:relative;z-index:1}.action .overline{margin:0 0 12px;font-size:13px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}.primary{display:inline-flex;align-items:center;justify-content:center;background:var(--paper);color:#242424;border:1px solid var(--paper);border-radius:40px;padding:17px 24px;font-weight:700;font-size:16px;min-height:58px;text-decoration:none;text-align:center;width:100%;line-height:1.25}.primary:hover{background:#d9d9d6;border-color:#d9d9d6}.action .hint{font-size:13px;line-height:1.5;color:var(--muted);margin:13px 0 0;max-width:240px}.review{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center;max-width:1560px;margin:16px auto 0;color:#505050;font-size:13px}.review p{margin:0}.review a{min-height:44px;display:inline-flex;align-items:center}.review-links{display:flex;gap:18px;flex-wrap:wrap}dialog{border:0;border-radius:14px;padding:28px;width:calc(100% - 32px);max-width:590px;max-height:90dvh;overflow:auto;background:#f6f6f3;color:#252525}dialog::backdrop{background:#0009}.dialog-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}h2{font-size:28px;line-height:1.14;margin:0;letter-spacing:-.8px}.close,.secondary{border:1px solid #888;background:transparent;color:#252525;min-height:44px;padding:10px 16px;border-radius:30px}.close{font-size:14px;flex-shrink:0}.demo{font-size:14px;border:1px dashed #999;padding:12px;margin:20px 0;color:#454545}.kind{border:0;padding:0;margin:20px 0}.kind legend,.field-label{font-size:16px;font-weight:700;margin-bottom:10px}.choices{display:flex;gap:10px}.choices label{border:1px solid #999;border-radius:8px;padding:12px;display:flex;align-items:center;gap:10px;flex:1;min-height:52px;cursor:pointer}.choices label:has(input:checked){background:#e2e2df;outline:1px solid #333;border-color:#333}.choices input{width:18px;height:18px;accent-color:#333}.field-label{display:block}textarea{display:block;width:100%;min-height:130px;padding:13px;border:1px solid #888;border-radius:8px;resize:vertical;font-size:16px;background:#fff;color:#222}.form-hint{font-size:14px;color:#555;margin:8px 0 20px}.form-actions{display:flex;gap:10px;flex-wrap:wrap}.form-actions .primary{width:auto;background:#303030;color:#fff;border-color:#303030;padding:14px 22px}.form-actions .primary:hover{background:#4b4b4b}.error{font-size:14px;color:#333;font-weight:700;margin:8px 0}.error[hidden],[hidden]{display:none!important}.summary{margin:20px 0;border-top:1px solid #aaa;border-bottom:1px solid #aaa;padding:15px 0}.summary p{margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}#result h3{font-size:22px;margin:0}#result:focus{outline:none}.next{font-size:16px;line-height:1.55}noscript{display:block;padding:20px;color:#222}
+@media(min-width:1500px){.composition{min-height:340px}.boxes{max-height:340px}.offer p{font-size:19px}.action .hint,.facts{font-size:14px}}
+@media(max-width:1050px){.site-header{padding:18px 22px;gap:15px}.nav a{padding:8px 11px;font-size:13px}.hero{padding:28px 24px 0}.composition{grid-template-columns:1fr 1.7fr 1.1fr;min-height:330px}.offer p{font-size:15px}.primary{padding:15px 17px;font-size:15px}.art{margin:0 -30px}.offer,.action{padding-bottom:28px}.action .overline{font-size:12px}}
+@media(max-width:740px){body{padding:10px}.page{border-radius:12px}.site-header{grid-template-columns:auto 1fr;gap:12px;padding:18px 18px 14px}.logo{grid-column:1;grid-row:1;font-size:23px;text-align:left}.utility{grid-column:2;grid-row:1;align-self:center;font-size:14px}.nav{grid-column:1/-1;grid-row:2;margin-top:4px;gap:8px}.nav a{font-size:13px;min-height:44px;padding:8px 13px}.hero{padding:25px 18px 22px}.eyebrow{font-size:11px;letter-spacing:1px;margin-bottom:18px}h1 .big{font-size:14.8cqw}h1 .small{font-size:6.5cqw;margin-top:16px;padding-top:16px;line-height:1.25}.composition{display:flex;flex-direction:column;align-items:stretch;gap:0;min-height:0}.art{order:0;margin:10px 0 -4px}.boxes{height:250px;max-height:none;width:100%}.offer{order:1;padding:0}.offer p{max-width:370px;font-size:16px;line-height:1.45;margin:5px 0 18px}.facts{display:none}.action{order:2;padding:0}.action .overline{display:none}.primary{font-size:16px;min-height:54px}.action .hint{max-width:100%;font-size:13px;line-height:1.45;margin:10px 0 0}.review{font-size:12px;gap:4px;margin:12px 4px 0}.review-links{gap:16px}dialog{padding:22px}h2{font-size:25px}.close{padding:9px 12px}.form-actions{display:grid;grid-template-columns:1fr}.form-actions .primary{width:100%}}
+@media(max-width:360px){.nav a{padding:8px 10px;font-size:12px}.boxes{height:220px}.hero{padding-left:14px;padding-right:14px}.site-header{padding-left:14px;padding-right:14px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+<link rel="stylesheet" href="proof-layout-options.css"><link rel="stylesheet" href="third-block.css"><script defer src="third-block.js"></script><script defer src="proof-layout-options.js"></script><style id="office-research-styles">
+.office-research{margin:28px 0 0;padding:24px;border:1px dashed #93938e;border-radius:10px;background:#fff}.office-research .office-research-label{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:#62625d;margin:0 0 10px}.office-research h4{font-size:25px;line-height:1.2;margin:0 0 12px;letter-spacing:-.5px}.office-research>p{max-width:760px;font-size:15px;line-height:1.55}.office-portraits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:22px}.office-portraits article{min-width:0;padding-top:16px;border-top:1px solid #bcbcb6}.office-portraits article>span{font-size:12px;color:#666}.office-portraits h5{font-size:18px;line-height:1.35;margin:8px 0 10px}.office-portraits a{display:inline-block;padding:4px 0;min-height:44px;text-underline-offset:4px}.office-portraits p{font-size:14px;line-height:1.55;margin:0}.office-research .office-research-links{margin-top:22px}.office-research-links a{display:inline-block;min-height:44px;padding:8px 0}.office-research .office-research-source{font-size:12px;color:#666;margin-top:12px}.office-research a:focus-visible{outline:3px solid #303030;outline-offset:4px}
+@media(max-width:820px){.office-portraits{grid-template-columns:1fr;gap:20px}.office-research{padding:20px 16px}.office-research h4{font-size:23px}}
+</style><link rel="stylesheet" href="office-journey.css"><script defer src="office-journey.js"></script><link rel="stylesheet" href="office-visual.css"><script defer src="office-visual.js"></script><link rel="stylesheet" href="preparation-guides.css"><script defer src="preparation-guides-data.js"></script><script defer src="preparation-guides.js"></script><link rel="stylesheet" href="site-flow.css"><script defer src="site-flow.js"></script><link rel="stylesheet" href="visual-home.css"><link rel="stylesheet" href="advantages-tabs.css"><link rel="stylesheet" href="quote-ribbon.css"><script defer src="advantages-tabs.js"></script><link rel="stylesheet" href="site-gallery.css"><link rel="stylesheet" href="reviews-widget.css"><script defer src="site-gallery.js"></script><script defer src="reviews-widget.js"></script><link rel="stylesheet" href="interaction-style.css"><script defer src="preparation-search.js"></script><script defer src="interaction-style.js"></script></head>
+<body class="site-flow-revision visual-home-revision">
+<a class="skip" href="#main">К содержанию</a>
+<div class="layout-review" aria-label="Панель сравнения компоновок"><p><strong>Первый + второй блок · <span id="layout-name">Кейс слева</span></strong><br>Сравниваем расположение на настоящей странице</p><div class="layout-options" role="group" aria-label="Компоновка второго блока"><button type="button" data-layout="case-left" aria-pressed="true">Кейс слева</button><button type="button" data-layout="case-top" aria-pressed="false">Кейс сверху</button><button type="button" data-layout="four-parts" aria-pressed="false">Четыре акцента</button></div></div><div class="page" id="home">
+<header class="site-header">
+  <a class="logo" href="prototype-one-page.html#home" aria-label="Move IT — главная"><span>MOVE</span><span>IT.</span></a>
+  <nav class="nav" aria-label="Разделы сайта"><a href="prototype-one-page.html#home" aria-current="page">Главная</a><a href="apartment.html">Квартирный</a><a href="office.html?task=office">Офисный</a><a href="#preparation">Подготовка</a></nav>
+  <div class="header-contacts" aria-label="Контакты Move IT"><span class="header-contacts-label">Контакты</span><a class="header-phone" href="tel:+74953624905" aria-label="Позвонить Move IT: +7 495 362-49-05">+7 (495) 362-49-05</a><a class="header-email" href="mailto:info@moveit.su">info@moveit.su ↗</a></div>
+</header>
+<main id="main" class="hero" tabindex="-1">
+  <p class="eyebrow">Москва и Московская область</p>
+  <h1><span class="big">Переезды</span> <span class="small">квартир и офисов</span></h1>
+  <div class="composition">
+    <div class="offer"><p>Упакуем вещи, перевезём и&nbsp;соберём мебель на&nbsp;новом месте.</p><ul class="facts"><li>Машина только под ваш заказ</li><li>Один менеджер на связи</li></ul></div>
+    <figure class="art">
+      <svg class="boxes" viewBox="0 0 660 430" role="img" aria-labelledby="boxes-title boxes-desc">
+        <title id="boxes-title">Вещи готовы к переезду</title><desc id="boxes-desc">Три объёмные коробки для домашних вещей и офисного имущества, растение и упакованная картина. Иллюстрация.</desc>
+        <defs><linearGradient id="front" x2=".9" y2="1"><stop stop-color="#d4d4ce"/><stop offset="1" stop-color="#b0b0aa"/></linearGradient><linearGradient id="side" x2="1" y2=".5"><stop stop-color="#969691"/><stop offset="1" stop-color="#787874"/></linearGradient><linearGradient id="top" x2="1" y2="1"><stop stop-color="#e3e3dd"/><stop offset="1" stop-color="#c4c4bd"/></linearGradient><radialGradient id="shadow"><stop stop-color="#151515" stop-opacity=".6"/><stop offset="1" stop-color="#151515" stop-opacity="0"/></radialGradient></defs>
+        <ellipse cx="345" cy="399" rx="310" ry="27" fill="url(#shadow)"/>
+        <!-- Упакованная картина позади коробок. -->
+        <g transform="rotate(-12 147 245)"><path d="M76 142h113v224H76z" fill="#bcbcb6" stroke="#72726f" stroke-width="2"/><path d="M86 153h93v200H86z" fill="#d4d4ce" stroke="#92928b"/><path d="M76 230h113M126 142v224" stroke="#a5a59e" stroke-width="19"/><path d="M82 147l26 22m54-20 20 21M82 342l21 18m60-19 20 19" stroke="#e2e2db" stroke-width="9"/></g>
+        <!-- Растение — домашние вещи среди коробок. -->
+        <g stroke="#b5b5ae" stroke-width="3" fill="#999992"><path d="M480 218q-3-67 4-135M483 171q-35-40-45-63M483 150q31-44 42-68" fill="none"/><path d="M482 129q-46-6-54-58 46 6 54 58Z"/><path d="M485 99q-13-39 9-67 25 35-9 67Z"/><path d="M494 135q-3-47 47-62 2 43-47 62Z"/><path d="M478 174q-49 0-62-42 47-10 62 42Z"/><path d="M488 186q7-48 56-49-9 43-56 49Z"/><path d="M447 213h70l-10 69h-49Z" fill="#c7c7c0"/><path d="M444 209h76v13h-76Z" fill="#e0e0d9"/></g>
+        <!-- Нижняя большая коробка. -->
+        <path d="M205 241 390 202 508 257 325 304Z" fill="url(#top)" stroke="#8e8e86"/>
+        <path d="M205 241 325 304 325 411 205 346Z" fill="url(#side)" stroke="#81817b"/>
+        <path d="M325 304 508 257 508 363 325 411Z" fill="url(#front)" stroke="#92928a"/>
+        <path d="M283 225 404 284 404 319 425 313 425 279 306 220Z" fill="#e4e4dc" opacity=".75"/>
+        <g transform="matrix(1,-.26,0,1,358,335)" fill="#4b4b47"><text font-family="Arial,sans-serif" font-size="24" font-weight="900">MOVE IT.</text><text y="24" font-family="Arial,sans-serif" font-size="10" letter-spacing="1">НА НОВОЕ МЕСТО</text></g>
+        <!-- Верхняя коробка с офисным имуществом. -->
+        <path d="M229 104 355 78 449 124 320 155Z" fill="url(#top)" stroke="#aaa9a1"/>
+        <path d="M229 104 320 155 320 271 229 219Z" fill="url(#side)" stroke="#878780"/>
+        <path d="M320 155 449 124 449 240 320 271Z" fill="url(#front)" stroke="#92928a"/>
+        <path d="M280 93 374 142 374 184 393 180 393 137 301 89Z" fill="#e4e4dc" opacity=".8"/>
+        <g transform="matrix(1,-.24,0,1,339,208)"><rect x="0" y="-16" width="63" height="28" rx="1" fill="#e8e8e1"/><text x="10" y="3" font-family="Arial,sans-serif" font-size="16" fill="#4f4f4a">ОФИС</text><path d="M4 38V22m-5 5 5-5 5 5m11 7V18m-5 5 5-5 5 5" stroke="#575751" stroke-width="2" fill="none"/></g>
+        <path d="M251 167 288 187v10l-37-21Z" fill="#565651"/>
+        <!-- Коробка с домашними вещами, чуть повёрнутая к зрителю. -->
+        <path d="M91 286 201 263 277 303 165 331Z" fill="url(#top)" stroke="#a0a098"/>
+        <path d="M91 286 165 331 165 406 91 359Z" fill="url(#side)" stroke="#85857e"/>
+        <path d="M165 331 277 303 277 379 165 406Z" fill="url(#front)" stroke="#92928a"/>
+        <path d="M135 277 213 319 213 343 230 339 230 315 152 273Z" fill="#e6e6de" opacity=".8"/>
+        <g transform="matrix(1,-.25,0,1,185,365)"><rect x="-2" y="-16" width="49" height="28" fill="#e8e8e1"/><text x="7" y="3" font-family="Arial,sans-serif" font-size="16" fill="#4f4f4a">ДОМ</text></g>
+        <path d="M101 337 130 355" stroke="#c4c4bb" stroke-width="2"/>
+      </svg>
+    </figure>
+    <div class="action"><p class="overline">Начнём с вашего переезда</p><a class="hero-rating" href="#customer-reviews" data-demo-rating="true" aria-label="Пример для макета: 5,0 из 5 на Яндексе. Не подтверждённая оценка компании."><span class="hero-rating-line"><span class="hero-rating-stars" aria-hidden="true">★★★★★</span><span class="hero-rating-text">5,0 из 5 на Яндексе</span></span><span class="hero-rating-note">Пример для макета</span></a><button type="button" class="primary" id="open-request">Узнать стоимость переезда</button><p class="hint">Расскажите о задаче — менеджер уточнит детали и подготовит расчёт.</p></div>
+  </div>
+</main>
+</div>
+<button type="button" class="utility floating-request" id="header-request" hidden>Узнать стоимость <span aria-hidden="true">↗</span></button>
+<div class="continuation"><section class="move-types" id="move-types" aria-labelledby="move-types-title">
+<h2 id="move-types-title">Помогаем переехать</h2>
+<div class="move-type-list visual-type-grid">
+<article class="move-type visual-type"><a href="apartment.html" data-service-link="private"><div class="type-art"><img src="assets/move-types/apartment.svg" alt="Иллюстрация: диван, мебель и коробки" width="360" height="250"></div><div class="type-copy"><h3>Квартиры</h3><p>Мебель, техника и личные вещи.</p><span class="type-link">Спланировать <span aria-hidden="true">↗</span></span></div></a></article>
+<article class="move-type visual-type"><a href="office.html?task=office" data-service-link="office"><div class="type-art"><img src="assets/move-types/office.svg" alt="Иллюстрация: рабочие места офиса" width="360" height="250"></div><div class="type-copy"><h3>Офисы</h3><p>Рабочие места и имущество компании.</p><span class="type-link">Спланировать <span aria-hidden="true">↗</span></span></div></a></article>
+<article class="move-type visual-type"><a href="office.html?task=department" data-service-link="department"><div class="type-art"><img src="assets/move-types/department.svg" alt="Иллюстрация: рабочее место и имущество подразделения" width="360" height="250"></div><div class="type-copy"><h3>Отделы компаний</h3><p>Часть компании или несколько адресов.</p><span class="type-link">Спланировать <span aria-hidden="true">↗</span></span></div></a></article>
+<article class="move-type visual-type"><a href="office.html?task=archive" data-service-link="archive"><div class="type-art"><img src="assets/move-types/archive.svg" alt="Иллюстрация: архивные папки и коробки" width="360" height="250"></div><div class="type-copy"><h3>Архивы</h3><p>Упаковка, маркировка и перемещение.</p><span class="type-link">Спланировать <span aria-hidden="true">↗</span></span></div></a></article>
+</div>
+</section>
+<section class="proof-block client-projects" aria-labelledby="clients-title">
+<div class="client-heading"><h2 id="clients-title">С нами уже переезжали</h2><button type="button" class="client-motion" id="client-motion" aria-pressed="false">Остановить строку</button></div>
+<div class="client-marquee" id="client-marquee" role="region" aria-label="Логотипы заказчиков"><div class="client-track"><ul class="client-names client-logos"><li><img class="client-logo-mvideo" src="assets/client-logos/mvideo.svg" alt="М.Видео" width="144" height="50"></li><li class="client-glavarchiv"><img src="assets/client-logos/glavarchiv.png" alt="Главархив Москвы" width="42" height="51"><span aria-hidden="true">Главархив<br>Москвы</span></li><li><img class="client-logo-mosinzh" src="assets/client-logos/mosinzhproekt.png" alt="Мосинжпроект" width="239" height="52"></li></ul></div></div>
+<details class="project-disclosure"><summary>Посмотреть корпоративный проект М.Видео</summary><div id="proof-content" class="proof-content case-top"></div></details>
+</section>
+<section class="service-conditions" id="service-conditions" aria-labelledby="conditions-title">
+<h2 id="conditions-title">Что берём на себя</h2>
+<div id="service-conditions-content" class="advantages-tabs-revision" data-visual-advantages="true">
+  <div class="at-tabs" role="tablist" aria-label="Преимущества Move IT" aria-orientation="vertical">
+    <button class="at-tab" type="button" role="tab" id="at-tab-manager" aria-controls="at-panel-manager" aria-selected="true" tabindex="0"><span><strong>Один менеджер на весь переезд</strong><small>Договорённости в одних руках</small></span><span class="at-tab-arrow" aria-hidden="true">↗</span></button>
+    <button class="at-tab" type="button" role="tab" id="at-tab-time" aria-controls="at-panel-time" aria-selected="false" tabindex="-1"><span><strong>Машина только под ваш заказ</strong><small>Без чужих грузов в кузове</small></span><span class="at-tab-arrow" aria-hidden="true">↗</span></button>
+    <button class="at-tab" type="button" role="tab" id="at-tab-care" aria-controls="at-panel-care" aria-selected="false" tabindex="-1"><span><strong>Упакуем и соберём мебель</strong><small>Вы выбираете нужную помощь</small></span><span class="at-tab-arrow" aria-hidden="true">↗</span></button>
+    <button class="at-tab" type="button" role="tab" id="at-tab-estimate" aria-controls="at-panel-estimate" aria-selected="false" tabindex="-1"><span><strong>В смете видно, за что платите</strong><small>Состав работ перед глазами</small></span><span class="at-tab-arrow" aria-hidden="true">↗</span></button>
+  </div>
+  <div class="at-panels">
+    <section class="at-panel" id="at-panel-manager" role="tabpanel" aria-labelledby="at-tab-manager" tabindex="0">
+      <div class="at-panel-top"><div><p class="at-eyebrow">От подготовки до нового места</p><h3>Один контакт на весь переезд</h3></div><div class="at-visual" aria-hidden="true"><svg viewBox="0 0 240 150" xmlns="http://www.w3.org/2000/svg"><path d="M40 74h160" fill="none" stroke="#a8a8a8" stroke-width="2" stroke-dasharray="5 5"/><circle cx="34" cy="74" r="25" fill="#d8d8d8"/><circle cx="34" cy="68" r="6" fill="#707070"/><path d="M23 85q0-13 11-13t11 13" fill="#707070"/><circle cx="206" cy="74" r="25" fill="#d8d8d8"/><circle cx="199" cy="68" r="5" fill="#707070"/><circle cx="213" cy="68" r="5" fill="#707070"/><path d="M191 85q0-12 8-12t8 12m-2 0q0-12 8-12t8 12" fill="#707070"/><rect x="78" y="26" width="84" height="99" rx="12" fill="#f4f4f4"/><path d="M92 40h56" stroke="#d3d3d3" stroke-width="4" stroke-linecap="round"/><circle cx="120" cy="71" r="18" fill="#d8d8d8"/><circle cx="120" cy="65" r="6" fill="#707070"/><path d="M109 82q0-13 11-13t11 13" fill="#707070"/><text x="120" y="108" text-anchor="middle" fill="#3a3a3a" font-family="Arial" font-size="12">Менеджер</text><text x="34" y="117" text-anchor="middle" fill="#dedede" font-family="Arial" font-size="11">Вы</text><text x="206" y="117" text-anchor="middle" fill="#dedede" font-family="Arial" font-size="11">Команда</text></svg></div></div>
+      <ul class="at-facts"><li><p>Состав работ и договорённости согласуете с одним человеком.</p></li><li><p>Согласуем время и доступ по адресам, а для работающего офиса — очередность отделов.</p></li><li><p>Для крупного объекта — осмотр, индивидуальная смета и бригадир на месте.</p></li></ul>
+    </section>
+    <section class="at-panel" id="at-panel-time" role="tabpanel" aria-labelledby="at-tab-time" tabindex="0" hidden>
+      <div class="at-panel-top"><div><p class="at-eyebrow">Имущество едет отдельно</p><h3>Машина выделена под ваш переезд</h3></div><div class="at-visual" aria-hidden="true"><svg viewBox="0 0 240 150" xmlns="http://www.w3.org/2000/svg"><rect x="18" y="33" width="130" height="75" rx="6" fill="#e0e0e0"/><path d="M148 55h39l35 33v20h-74z" fill="#c5c5c5"/><path d="M161 65h21l22 23h-43z" fill="#777"/><path d="M15 108h211" stroke="#aaa" stroke-width="6"/><circle cx="60" cy="111" r="17" fill="#777"/><circle cx="60" cy="111" r="7" fill="#eee"/><circle cx="188" cy="111" r="17" fill="#777"/><circle cx="188" cy="111" r="7" fill="#eee"/><rect x="56" y="52" width="53" height="38" rx="3" fill="#fafafa"/><path d="M83 52v16" stroke="#bbb" stroke-width="8"/></svg></div></div>
+      <ul class="at-facts"><li><p>Машину не совмещаем с другим заказом: ваши вещи едут без чужого груза.</p></li><li><p>Объём имущества и маршрут определяют транспорт и число рейсов.</p></li><li><p>По каждому адресу заранее уточняем окна погрузки и разгрузки, въезд и лифты.</p></li></ul>
+    </section>
+    <section class="at-panel" id="at-panel-care" role="tabpanel" aria-labelledby="at-tab-care" tabindex="0" hidden>
+      <div class="at-panel-top"><div><p class="at-eyebrow">Подготовку можно разделить</p><h3>Выбираете нужную помощь с вещами</h3></div><div class="at-visual" aria-hidden="true"><svg viewBox="0 0 240 150" xmlns="http://www.w3.org/2000/svg"><path d="m32 66 64-22 66 23-65 24z" fill="#e7e7e7"/><path d="m32 66 65 25v49l-65-25z" fill="#c5c5c5"/><path d="m97 91 65-24v48l-65 25z" fill="#d8d8d8"/><path d="m62 56 65 24v16l-14 5V85L49 61z" fill="#f4f4f4"/><rect x="113" y="103" width="32" height="13" rx="2" transform="rotate(-18 113 103)" fill="#fefefe"/><path d="M186 24q20 12 30 11v30q0 25-30 42-30-17-30-42V35q10 1 30-11z" fill="#f4f4f4" stroke="#a8a8a8" stroke-width="2"/><path d="m172 63 10 10 19-23" fill="none" stroke="#777777" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+      <ul class="at-facts"><li><p>Упакуем и промаркируем вещи, разберём и соберём мебель — по согласованному составу. Подготовку можно разделить.</p></li><li><p>При упаковке Move IT доступно страхование. Условия и стоимость согласуем отдельно.</p></li><li><p>При самостоятельной упаковке компания вещи не страхует. Для смешанной подготовки покрытие уточняем.</p></li></ul>
+      <a class="at-guide" href="#preparation">Как подготовить вещи самостоятельно <span aria-hidden="true">↗</span></a>
+    </section>
+    <section class="at-panel" id="at-panel-estimate" role="tabpanel" aria-labelledby="at-tab-estimate" tabindex="0" hidden>
+      <div class="at-panel-top"><div><p class="at-eyebrow">Работы, транспорт и материалы</p><h3>В смете виден состав, а не только итог</h3></div><div class="at-visual" aria-hidden="true"><svg viewBox="0 0 240 150" xmlns="http://www.w3.org/2000/svg"><rect x="54" y="13" width="143" height="131" rx="8" fill="#5f5f5f"/><rect x="44" y="6" width="143" height="131" rx="8" fill="#f4f4f4"/><text x="60" y="30" fill="#3a3a3a" font-family="Arial" font-size="14" font-weight="700">Ваша смета</text><path d="M59 42h113M59 70h113M59 98h113" stroke="#d4d4d4"/><text x="59" y="60" fill="#5f5f5f" font-family="Arial" font-size="9">Работы и транспорт</text><text x="59" y="88" fill="#5f5f5f" font-family="Arial" font-size="9">Материалы</text><text x="59" y="116" fill="#5f5f5f" font-family="Arial" font-size="9">Такелаж — индивидуально</text><path d="M147 57h24M147 85h24" stroke="#9e9e9e" stroke-width="4" stroke-linecap="round"/></svg></div></div>
+      <ul class="at-facts"><li><p>В расчёте — работы, транспорт и материалы. Оплата почасовая.</p></li><li><p>Время доступа и особенности объектов учитываем при планировании и расчёте.</p></li><li><p>Такелаж рассчитывается индивидуально.</p></li></ul>
+    </section>
+  </div>
+</div>
+
+<aside class="quote-ribbon" aria-labelledby="quote-ribbon-title">
+  <div class="quote-ribbon-message"><div class="quote-ribbon-message-inner">
+    <h3 id="quote-ribbon-title">Рассчитаем ваш переезд <span>за 15 минут</span></h3>
+    <p>Расскажите, что переезжает. Выбранные работы уже будут в заявке.</p>
+    <p class="quote-ribbon-demo">15 минут — пример срока для макета.</p>
+  </div></div>
+  <div class="quote-ribbon-action">
+    <span class="quote-ribbon-label">Начнём с вашей задачи</span>
+    <button type="button" id="ribbon-request">Оставить заявку <span aria-hidden="true">↗</span></button>
+    <p>Состав работ и условия можно уточнить в заявке.</p>
+  </div>
+</aside>
+
+</section>
+<section class="next-block journey-block" id="plan" aria-labelledby="next-title">
+<div class="journey-heading"><div><h2 id="next-title">Планируем переезд</h2><p>Выберите ваш вариант — расскажем, как организуем переезд.</p></div>
+<nav class="next-options" aria-label="Выберите направление переезда"><a href="#private" data-direction="private" aria-current="true">Квартира</a><a href="#office" data-direction="office">Офис</a></nav></div>
+<div class="journey-estimate"><p>Уже готовы обсудить переезд? Опишите задачу — уточним детали и подготовим смету.</p><button type="button" id="section-request">Получить смету</button></div>
+<div class="journey-panel" id="private"><iframe id="apartment-journey-frame" src="apartment-journey.html?ui=unified" title="Квартирный переезд: подготовка, перевозка и размещение" height="1050"></iframe></div>
+<div class="journey-panel office-journey office-visual" id="office" hidden><div class="oj oi" id="office-story" aria-labelledby="office-story-title">
+  <p class="oi-kicker">Переезд офиса</p>
+  <h3 id="office-story-title">Подберите помощь для офисного переезда</h3>
+  <p class="oi-intro">Выберите работы и укажите условия. Всё выбранное попадёт в запрос — его можно проверить и изменить.</p>
+  <div class="oi-stages" role="group" aria-label="Все этапы офисного переезда">
+    <button type="button" class="oi-stage" data-office-stage="prepare" aria-pressed="true" aria-controls="office-visual-panel"><span class="oi-mini" data-office-mini="prepare" aria-hidden="true"></span><strong>Подготовка вещей</strong><span>Упаковка и мебель</span></button>
+    <button type="button" class="oi-stage" data-office-stage="transport" aria-pressed="false" aria-controls="office-visual-panel"><span class="oi-mini" data-office-mini="transport" aria-hidden="true"></span><strong>Перевозка</strong><span>Адреса и время</span></button>
+    <button type="button" class="oi-stage" data-office-stage="place" aria-pressed="false" aria-controls="office-visual-panel"><span class="oi-mini" data-office-mini="place" aria-hidden="true"></span><strong>На новом месте</strong><span>Сборка и расстановка</span></button>
+  </div>
+  <section class="oi-interaction" id="office-visual-panel" aria-labelledby="office-visual-title">
+    <div class="oi-visual"><div id="office-illustration" class="oi-illustration"></div><p id="office-scene-caption" class="oi-scene-caption">Пример выбранного состава работ.</p></div>
+    <div class="oi-controls"><h4 id="office-visual-title">Что подготовить к переезду?</h4><div id="office-visual-controls"></div></div>
+    <div class="oi-feedback" aria-live="polite" aria-atomic="true"><p id="office-visual-feedback"></p><p id="office-visual-condition"></p></div>
+  </section>
+  <div class="oi-flow-controls"><button type="button" class="oi-previous" id="office-previous" hidden>← Назад</button><button type="button" class="oj-primary" id="office-next">Далее: перевозка →</button></div>
+  <div class="oi-footer" hidden><p id="office-visual-summary">Можно выбрать работы или сразу описать задачу.</p><button type="button" class="oj-primary" data-office-request>Проверить свой запрос</button></div>
+  <noscript><p>Для интерактивного рисунка нужен JavaScript. Move IT выполняет согласованные упаковку, маркировку, работу с мебелью, перевозку и расстановку. Заказчик передаёт сведения об имуществе, обеспечивает доступ и участие собственных специалистов по технике. <a href="prototype-v2.html#office">Открыть офисные условия</a>.</p></noscript>
+</div>
+
+<template id="office-request-fields-template">
+  <fieldset class="oj-request-fields" id="office-request-fields" hidden><legend>Уточнения по офису — необязательно</legend>
+    <label for="office-request-scale">Масштаб задачи — необязательно</label><select id="office-request-scale" name="officeScale"><option value="unknown">Пока не знаю</option><option value="small">Небольшой офис</option><option value="complex">Крупный или сложный объект</option></select><p id="office-scope-note" class="oj-caption" aria-live="polite"></p>
+    <label for="office-request-packing">Кто готовит вещи</label><select id="office-request-packing" name="officePacking"><option value="unknown">Уточним вместе</option><option value="company">Упаковку поручим Move IT</option><option value="self">Упакуем самостоятельно</option><option value="partial">Часть подготовим сами</option></select>
+    <p class="oj-packing-note" id="office-request-packing-note" aria-live="polite">Состав подготовки и условия согласуем до заказа.</p>
+    <label for="office-request-access">Сроки и доступ по обоим адресам</label><textarea id="office-request-access" name="officeAccess" maxlength="1200" placeholder="Например: въезд по пропускам, новый офис на 5-м этаже. Наличие лифта уточняем."></textarea>
+    <p class="oj-caption">Можно оставить пустым. Для подъёма выше второго этажа нужен лифт; возможность подъёма проверяется до согласования.</p>
+  </fieldset>
+</template>
+
+<details class="office-research-review"><summary>Для обсуждения: исследование клиентов и прежние маршруты</summary><aside class="office-research" aria-labelledby="office-research-title" data-editorial="office-clients">
+<p class="office-research-label">Для обсуждения · исследование офисных клиентов</p>
+<h4 id="office-research-title">Кто организует офисный переезд</h4>
+<p>Три ситуации помогают понять, какие ответы нужны человеку перед заказом. Они могут пересекаться; размер офиса и должность рассматриваем отдельно.</p>
+<div class="office-portraits">
+<article><span>B1</span><h5><a href="../presentations/%D0%9E%D1%84%D0%B8%D1%81%D0%BD%D1%8B%D0%B5%20%D0%BA%D0%BB%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%20Move%20IT.html#portrait-b1">Нужен понятный старт</a></h5><p>Собрать вводные, разобраться в порядке действий и получить предложение для согласования.</p></article>
+<article><span>B2</span><h5><a href="../presentations/%D0%9E%D1%84%D0%B8%D1%81%D0%BD%D1%8B%D0%B5%20%D0%BA%D0%BB%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%20Move%20IT.html#portrait-b2">Есть опыт — нужны конкретные условия</a></h5><p>Проверить исполнителя под новый объект: похожие задачи, состав сметы и порядок изменений.</p></article>
+<article><span>B3</span><h5><a href="../presentations/%D0%9E%D1%84%D0%B8%D1%81%D0%BD%D1%8B%D0%B5%20%D0%BA%D0%BB%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%20Move%20IT.html#portrait-b3">Нужно согласовать сложный переезд</a></h5><p>Связать этапы, участников, доступ в здания и готовность офиса к работе.</p></article>
+</div>
+<p class="office-research-links"><a href="../presentations/%D0%9E%D1%84%D0%B8%D1%81%D0%BD%D1%8B%D0%B5%20%D0%BA%D0%BB%D0%B8%D0%B5%D0%BD%D1%82%D1%8B%20Move%20IT.html">Открыть портреты: примеры, критерии выбора и источники</a></p>
+<p class="office-research-source">Основа: 7 конкурентов и 18 новых клиентских текстов. Кабинетное исследование; гипотезы отмечены в подробном разборе.</p>
+</aside><div class="office-actions"><a href="prototype-v2.html#office">Небольшой офис</a><a href="prototype-v2.html#office/large">Крупный или сложный объект</a><a href="prototype-v2.html#request/office/task">Получить смету офиса</a></div></details></div>
+</section>
+<section class="customer-reviews maps-reviews-preview" id="customer-reviews" aria-labelledby="customer-reviews-title" data-yandex-organization-id="">
+  <div class="customer-reviews-heading"><div><h2 id="customer-reviews-title">Наши отзывы</h2><p class="maps-preview-note" id="reviews-preview-note">Пример оформления Яндекса · тексты отзывов с сайта Move IT.</p></div><div class="maps-rating-preview" aria-label="Пример рейтинга для макета: 5 из 5"><span class="maps-service-name"><b aria-hidden="true">Я</b> Яндекс</span><span><strong>5,0</strong> <span class="maps-stars" aria-hidden="true">★★★★★</span></span><small>Пример для макета</small></div></div>
+  <div class="maps-reviews-live" id="reviews-live" hidden></div>
+  <div class="customer-review-list" id="reviews-preview-cards">
+    <figure class="customer-review maps-review-card"><figcaption><span class="maps-avatar" aria-hidden="true">Т</span><div><strong>ТрансДизельГрупп</strong><span class="maps-review-topic">Грузоперевозка</span></div><span class="maps-review-menu" aria-hidden="true">···</span></figcaption><div class="maps-review-score"><span aria-hidden="true">☆☆☆☆☆</span><small>Оценка в источнике не указана</small></div><blockquote>«…выгрузка в срок…»</blockquote><p class="customer-review-context">В отзыве отмечены соблюдение графика погрузки и разгрузки и хорошая работа водителей.</p><a href="https://moveit.su/" target="_blank" rel="noopener noreferrer">Источник отзыва: Move IT ↗</a></figure>
+    <figure class="customer-review maps-review-card"><figcaption><span class="maps-avatar" aria-hidden="true">Р</span><div><strong>Ридинал</strong><span class="maps-review-topic">Грузоперевозка</span></div><span class="maps-review-menu" aria-hidden="true">···</span></figcaption><div class="maps-review-score"><span aria-hidden="true">☆☆☆☆☆</span><small>Оценка в источнике не указана</small></div><blockquote>«…всегда на связи»</blockquote><p class="customer-review-context">Заказчик выделяет ответственное отношение к перевозке и доступность водителя для связи.</p><a href="https://moveit.su/" target="_blank" rel="noopener noreferrer">Источник отзыва: Move IT ↗</a></figure>
+  </div>
+<aside class="quote-ribbon" aria-labelledby="quote-reviews-title">
+  <div class="quote-ribbon-message"><div class="quote-ribbon-message-inner">
+    <h3 id="quote-reviews-title">Рассчитаем ваш переезд <span>за 15 минут</span></h3>
+    <p>Расскажите, что переезжает. Выбранные работы уже будут в заявке.</p>
+    <p class="quote-ribbon-demo">15 минут — пример срока для макета.</p>
+  </div></div>
+  <div class="quote-ribbon-action">
+    <span class="quote-ribbon-label">Начнём с вашей задачи</span>
+    <button type="button" id="reviews-request">Оставить заявку <span aria-hidden="true">↗</span></button>
+    <p>Состав работ и условия можно уточнить в заявке.</p>
+  </div>
+</aside>
+
+</section>
+
+<section class="faq-placeholder faq-accordion-section" id="questions" aria-labelledby="questions-title">
+  <div class="editorial-heading"><h2 id="questions-title" tabindex="-1">Остались вопросы?</h2><p>Раскройте вопрос — ответ появится здесь же.</p></div>
+  <div class="faq-accordion" id="questions-gallery"></div>
+</section>
+
+<section class="preparation-guides" id="preparation" aria-labelledby="preparation-title">
+  <div class="preparation-heading"><div><a class="preparation-home" href="#home">← На главную</a><h2 id="preparation-title" tabindex="-1">Подготовка к переезду</h2><p class="preparation-intro">Начните с перечня вещей и правил обоих адресов. Решите, какую подготовку берёте на себя, а что хотите поручить Move IT.</p><p class="preparation-intro">Ниже — инструкции о вещах, мебели, документах и работе офиса. Найдите нужную тему через поиск или выберите статью.</p></div></div>
+  <div id="preparation-index">
+    <form class="preparation-search" id="preparation-search-form" role="search"><label for="preparation-search">Найти на сайте</label><div class="preparation-search-line"><input type="search" id="preparation-search" placeholder="Например, картина, мебель или документы" autocomplete="off" aria-controls="preparation-search-results" aria-describedby="preparation-search-help"><button type="submit">Найти</button><button type="button" id="preparation-search-clear" hidden>Сбросить</button></div><p id="preparation-search-help">Ищем в статьях, ответах на вопросы и услугах Move IT.</p></form>
+    <p id="preparation-search-status" class="preparation-search-status" role="status" aria-live="polite"></p>
+    <div id="preparation-search-results" class="preparation-search-results" hidden></div>
+    <div id="preparation-browse"><h3 class="preparation-browse-title">Статьи по темам</h3>
+    <div class="preparation-filters" role="group" aria-label="Темы советов"><button type="button" data-guide-filter="all" aria-pressed="true">Все советы</button><button type="button" data-guide-filter="packing" aria-pressed="false">Вещи и упаковка</button><button type="button" data-guide-filter="office" aria-pressed="false">Офис и документы</button><button type="button" data-guide-filter="plan" aria-pressed="false">План переезда</button></div>
+    <div class="preparation-list" id="preparation-featured"></div>
+    <div class="preparation-list preparation-all-grid" id="preparation-all" hidden></div>
+    <div class="preparation-load-more"><a id="preparation-show-all" href="#preparation">Все советы (13) →</a></div>
+    </div>
+  </div>
+  <article class="preparation-article" id="preparation-article" aria-labelledby="preparation-article-title" hidden><a id="preparation-return" href="#preparation">← Все советы по переезду</a><img class="editorial-article-cover" id="preparation-article-cover" src="assets/gallery/planning.svg" alt="" width="640" height="400"><p class="preparation-category" id="preparation-article-category"></p><h3 id="preparation-article-title" tabindex="-1"></h3><p id="preparation-article-intro"></p><ol id="preparation-article-steps"></ol><p class="preparation-article-note" id="preparation-article-note"></p><a id="preparation-return-bottom" href="#preparation">Вернуться к выбору подготовки</a></article>
+  <noscript><p><a href="prototype-v2.html#guides">Открыть прежнюю библиотеку из 13 инструкций</a>.</p></noscript>
+</section>
+
+
+
+</div><p class="proof-mode-note">Пробный каркас. Фото проекта и образец сметы обозначают места реальных материалов. Данные не отправляются. <a href="docs/proof-layout-options.md">Цель и журнал проверки</a>.</p><aside class="review" aria-label="Материалы для обсуждения"><p>Пробный первый экран · Серая гамма · Иллюстрация, не фото компании</p><div class="review-links"><a href="docs/first-screen-boxes.md">Тексты и выбор кнопки</a><a href="first-screen-options.html?view=screen#a">Предыдущий экран</a><a href="prototype-v2.html#home">Полный прототип</a></div></aside>
+<dialog id="request-dialog" aria-labelledby="request-title">
+  <div class="dialog-top"><h2 id="request-title">Расскажите о переезде</h2><button type="button" class="close" id="close-request">Закрыть</button></div>
+  <p class="demo">Демонстрационная форма: данные никуда не отправляются. Стоимость и дата здесь не подтверждаются.</p>
+  <form id="request-form" novalidate>
+    <fieldset class="kind" aria-describedby="kind-error"><legend>Что переезжает?</legend><div class="choices"><label><input type="radio" name="kind" value="private">Квартира</label><label><input type="radio" name="kind" value="office">Офис</label></div><p class="error" id="kind-error" role="alert" hidden>Выберите квартиру или офис.</p></fieldset>
+    <label for="task" class="field-label">Что нужно перевезти и в чём нужна помощь?</label>
+    <textarea id="task" name="task" placeholder="Например: двухкомнатная квартира. Нужна упаковка посуды и помощь с мебелью. Дата пока неизвестна."></textarea>
+    <p class="form-hint">Можно начать с общего описания. Дату, объём и условия по обоим адресам уточним при подготовке расчёта.</p>
+    <div class="form-actions"><button type="submit" class="primary">Посмотреть следующий шаг</button><button type="button" class="secondary" id="return-screen">Вернуться к экрану</button></div>
+  </form>
+  <section id="result" tabindex="-1" hidden><h3>Описание для расчёта</h3><div class="summary"><p id="result-kind"></p><p id="result-task"></p></div><p class="next" id="next-step"></p><p class="demo"><strong>Это демонстрация. Запрос не отправлен, заказ не оформлен.</strong></p><button type="button" class="secondary" id="edit-draft">Изменить описание</button></section>
+</dialog>
+<noscript>Кнопка демонстрационной формы требует JavaScript. Страницы направлений доступны по ссылкам в шапке.</noscript>
+<script>
+'use strict';
+const dialog=document.querySelector('#request-dialog'), form=document.querySelector('#request-form'), result=document.querySelector('#result'), error=document.querySelector('#kind-error');
+function showForm(){form.hidden=false;result.hidden=true;}
+document.querySelectorAll('#open-request, #header-request').forEach(button=>button.addEventListener('click',()=>{showForm();dialog.showModal();}));
+for(const id of ['close-request','return-screen'])document.getElementById(id).addEventListener('click',()=>dialog.close());
+form.addEventListener('change',()=>{error.hidden=true;form.querySelector('fieldset').removeAttribute('aria-invalid');});
+form.addEventListener('submit',event=>{event.preventDefault();const data=new FormData(form),kind=data.get('kind');if(!kind){error.hidden=false;form.querySelector('fieldset').setAttribute('aria-invalid','true');form.querySelector('input').focus();return;}document.querySelector('#result-kind').textContent='Направление: '+(kind==='office'?'офисный переезд':'квартирный переезд');document.querySelector('#result-task').textContent=data.get('task').trim()||'Детали предстоит уточнить с менеджером.';document.querySelector('#next-step').textContent='Далее менеджер уточнит состав работ, упаковку, время и доступ по обоим адресам. '+(kind==='office'?'Для крупного офиса предусмотрены осмотр, индивидуальная смета и план этапов.':'После уточнения задачи согласуются смета и план переезда.');form.hidden=true;result.hidden=false;result.focus();});
+document.querySelector('#edit-draft').addEventListener('click',()=>{showForm();document.querySelector('#task').focus();});
+</script>
+</body>
+</html>

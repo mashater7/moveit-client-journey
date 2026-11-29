@@ -1,0 +1,18 @@
+<div class="oj oi" id="office-story" aria-labelledby="office-story-title">
+  <p class="oi-kicker">Переезд офиса</p>
+  <h3 id="office-story-title">Подберите помощь для офисного переезда</h3>
+  <p class="oi-intro">Выберите работы и укажите условия. Всё выбранное попадёт в запрос — его можно проверить и изменить.</p>
+  <div class="oi-stages" role="group" aria-label="Все этапы офисного переезда">
+    <button type="button" class="oi-stage" data-office-stage="prepare" aria-pressed="true" aria-controls="office-visual-panel"><span class="oi-mini" data-office-mini="prepare" aria-hidden="true"></span><strong>Подготовка вещей</strong><span>Упаковка и мебель</span></button>
+    <button type="button" class="oi-stage" data-office-stage="transport" aria-pressed="false" aria-controls="office-visual-panel"><span class="oi-mini" data-office-mini="transport" aria-hidden="true"></span><strong>Перевозка</strong><span>Адреса и время</span></button>
+    <button type="button" class="oi-stage" data-office-stage="place" aria-pressed="false" aria-controls="office-visual-panel"><span class="oi-mini" data-office-mini="place" aria-hidden="true"></span><strong>На новом месте</strong><span>Сборка и расстановка</span></button>
+  </div>
+  <section class="oi-interaction" id="office-visual-panel" aria-labelledby="office-visual-title">
+    <div class="oi-visual"><div id="office-illustration" class="oi-illustration"></div><p id="office-scene-caption" class="oi-scene-caption">Пример выбранного состава работ.</p></div>
+    <div class="oi-controls"><h4 id="office-visual-title">Что подготовить к переезду?</h4><div id="office-visual-controls"></div></div>
+    <div class="oi-feedback" aria-live="polite" aria-atomic="true"><p id="office-visual-feedback"></p><p id="office-visual-condition"></p></div>
+  </section>
+  <div class="oi-flow-controls"><button type="button" class="oi-previous" id="office-previous" hidden>← Назад</button><button type="button" class="oj-primary" id="office-next">Далее: перевозка →</button></div>
+  <div class="oi-footer" hidden><p id="office-visual-summary">Можно выбрать работы или сразу описать задачу.</p><button type="button" class="oj-primary" data-office-request>Проверить свой запрос</button></div>
+  <noscript><p>Для интерактивного рисунка нужен JavaScript. Move IT выполняет согласованные упаковку, маркировку, работу с мебелью, перевозку и расстановку. Заказчик передаёт сведения об имуществе, обеспечивает доступ и участие собственных специалистов по технике. <a href="prototype-v2.html#office">Открыть офисные условия</a>.</p></noscript>
+</div>

@@ -1,0 +1,25 @@
+.journey-block{display:block;background:#fff;border-top:1px solid #d2d2ce;padding:48px;scroll-margin-top:20px}
+.journey-heading{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;margin-bottom:36px}
+.journey-heading .next-options{min-width:270px}
+.journey-heading .next-options a[aria-current=true]{background:#303030;color:#fff;border-color:#303030}
+.journey-panel{max-width:1000px;margin:0 auto;scroll-margin-top:24px}
+.journey-estimate{display:flex;align-items:center;justify-content:space-between;gap:24px;max-width:1000px;margin:0 auto 32px;padding:20px 0;border-top:1px solid #d2d2ce;border-bottom:1px solid #d2d2ce}
+.journey-estimate p{font-size:15px;max-width:540px}
+.journey-estimate button{border:1px solid #303030;border-radius:8px;background:#303030;color:#fff;padding:14px 22px;min-height:48px;font-size:16px;white-space:nowrap}
+#apartment-journey-frame{display:block;width:100%;border:0;min-height:250px;background:#fff}
+.office-journey{padding:28px;background:#f1f1ee}
+.office-journey h3{font-size:28px;margin:0 0 12px;font-weight:500}
+.office-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.office-actions a{display:inline-flex;align-items:center;min-height:48px;padding:12px 16px;border:1px solid #777;text-decoration:none}
+#result-selection{white-space:pre-line}
+.faq-placeholder{padding:56px 48px;border-top:1px solid #d2d2ce;background:#fff;color:#252525}
+.faq-placeholder h2{font-size:38px;letter-spacing:-1px;margin:0 0 24px}
+.faq-question-list{list-style:none;margin:0;padding:0;max-width:1000px}
+.faq-question-list li{font-size:18px;line-height:1.45;padding:20px 0;border-bottom:1px solid #d2d2ce}
+.faq-editor-note{font-size:14px;color:#666;line-height:1.5;margin:0 0 20px;max-width:760px}
+.faq-contact{margin:22px 0 0;font-size:16px}
+.faq-contact a{display:inline-flex;align-items:center;min-height:44px}
+.clean-review .faq-editor-note{display:none}
+@media(max-width:740px){.journey-block{padding:32px 18px}.journey-heading{grid-template-columns:1fr;gap:18px;margin-bottom:26px}.journey-heading .next-options{min-width:0}.office-journey{padding:20px}.office-actions{display:grid}.journey-heading .next-options a{min-height:50px;padding:12px 18px}}
+@media(max-width:740px){.journey-estimate{display:grid;gap:15px;margin-bottom:26px}.journey-estimate p{font-size:15px}.journey-estimate button{width:100%}}
+@media(max-width:740px){.faq-placeholder{padding:36px 18px}.faq-placeholder h2{font-size:30px}.faq-question-list li{font-size:16px;padding:17px 0}}

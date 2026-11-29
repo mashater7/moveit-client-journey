@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Черновой прототип сайта Move IT: личные и офисные переезды, выбор работ, подготовка и пример обращения.">
+  <title>Прототип сайта · Move IT</title>
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="prototype.css">
+  <script src="prototype.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <aside class="review-bar"><div class="wrap"><span><strong>Прототип для обсуждения</strong> · 19 ноября 2026</span><button id="review-toggle" aria-pressed="false">Показать обоснования</button></div></aside>
+  <header class="header"><div class="wrap header-inner">
+    <a href="#home" class="brand" aria-label="Move IT, главная">MOVE <span>IT</span><small>помощь в переезде</small></a>
+    <nav aria-label="Основная навигация"><a href="#private">Для себя</a><a href="#business">Для компании</a><a href="#guides">Подготовка</a><a href="#cases">Опыт</a></nav>
+    <button class="button compact" data-request>Обсудить переезд</button>
+  </div></header>
+  <main id="main" tabindex="-1">
+    <div id="page" tabindex="-1"></div>
+    <section class="section help-section"><div class="wrap help-layout"><div><h2>Можно начать с того,<br>что вы уже знаете</h2><p>Не обязательно заранее считать коробки и разбираться в объёмах машин. Опишите задачу — детали обсудите с менеджером.</p></div><button class="button" data-request>Описать задачу</button></div></section>
+    <section id="review-panel" class="section review-only" hidden><div class="wrap">
+      <h2>На чём построен прототип</h2><p class="intro">Ситуации пересекаются: один человек может одновременно переезжать впервые, упаковывать вещи сам и зависеть от разрешённых часов в доме.</p>
+      <div class="table-wrap"><table><caption>Полный охват семи ситуаций из прежнего исследования</caption><thead><tr><th>Ситуация</th><th>Что должно помочь</th><th>Где проверить</th></tr></thead><tbody>
+        <tr><td>Личный переезд впервые</td><td>Порядок, роли, возможность не знать детали</td><td><a href="#private">Для себя</a>, форма, инструкции</td></tr>
+        <tr><td>Уже переезжал, сравнивает</td><td>Состав работ, расчёт, границы ответственности</td><td><a href="#private">Для себя</a>, условия и смета</td></tr>
+        <tr><td>Ограничен временем и делами</td><td>Выбор объёма помощи, согласованный график</td><td>Услуги и доступ по обоим адресам</td></tr>
+        <tr><td>Хочет контролировать подготовку</td><td>Самостоятельная упаковка, личные вещи остаются у клиента</td><td><a href="#guides">База подготовки</a>, ветка формы без упаковки</td></tr>
+        <tr><td>Впервые организует переезд компании</td><td>Менеджер, список подготовки, следующий шаг</td><td><a href="#business">Для компании</a>, форма</td></tr>
+        <tr><td>Уже организовывал офисные переезды</td><td>Сопоставимые условия, опыт, согласование изменений</td><td><a href="#cases">Опыт</a>, состав сметы</td></tr>
+        <tr><td>Сложный процесс или жёсткие сроки</td><td>Этапы, очерёдность, окна доступа и задачи сторон</td><td>Корпоративное направление, форма, план работ</td></tr>
+      </tbody></table></div>
+      <div class="review-columns"><div><h3>Подтверждено на последнем звонке</h3><p>Машину не совмещают с другим заказом. Один менеджер сопровождает переезд. Распаковка мебели входит в оплачиваемое время; личные вещи не распаковывают. Можно выбрать упаковку компанией или готовить вещи самостоятельно. Учитываются правила каждого объекта. Такелаж пока рассчитывается индивидуально.</p></div><div><h3>Что ещё нужно уточнить</h3><p>Актуальность ставок и НДС, округление времени, база надбавок и условия страхования. По такелажу решение принято: индивидуальный расчёт. Частные цены и минимум нельзя автоматически переносить из офисного брифа. Пустые места не заменены вымышленными гарантиями и отзывами.</p></div></div>
+      <p class="annotation">Основания: исходные ответы Давида, материалы проекта, уточнения 19.11.2026 и новое исследование. Подробности сохранены в базе знаний и отчёте. Это локальный черновик: данные формы не отправляются, расписание и статьи требуют проверки компанией.</p>
+    </div></section>
+  </main>
+  <footer class="footer"><div class="wrap"><div class="brand">MOVE <span>IT</span></div><p>Переезды в Москве и Московской области</p><p class="muted">Черновой прототип. Форма показывает пример обращения.</p><a href="index.html">Предыдущее исследование</a></div></footer>
+  <dialog id="request-dialog" aria-labelledby="request-title">
+    <div class="dialog-top"><span>Пример обращения · без отправки</span><button id="close-dialog" class="text-button" aria-label="Закрыть форму">Закрыть</button></div>
+    <div id="request-content"></div>
+  </dialog>
+  <noscript><div class="wrap section"><h1>Для просмотра прототипа нужен JavaScript</h1><p>Исследование и карта клиентов доступны в <a href="index.html">предыдущей презентации</a>. База знаний сохранена отдельным файлом в проекте.</p></div></noscript>
+</body>
+</html>
+
+
