@@ -123,19 +123,19 @@ body{margin:0;background:#fff}#moveit-stages-preview{color-scheme:light}#moveit-
     <p class="mi-intro">Посмотрите, как пройдёт переезд, и выберите нужную помощь. Самостоятельную подготовку объясним в инструкциях.</p>
     <div class="mi-stages" aria-label="Этапы переезда">
       <button class="mi-stage" id="mi-prepare" type="button" data-stage="prepare" aria-expanded="true" aria-controls="mi-stage-detail">
-        <canvas width="520" height="360" data-scene="prepare" role="img" aria-label="Открытая коробка, вещи и упаковочная бумага"></canvas>
+        <div class="mi-scene" data-scene="prepare" role="img" aria-label="Открытая коробка, вещи и упаковочная бумага"></div>
         <span class="mi-name">Подготовка вещей</span>
         <span class="mi-summary">Кто упакует вещи и разберёт мебель?</span>
         <span class="mi-map-state" data-map-state="prepare">Выберите помощь</span>
       </button>
       <button class="mi-stage" id="mi-transport" type="button" data-stage="transport" aria-expanded="false" aria-controls="mi-stage-detail">
-        <canvas width="520" height="360" data-scene="transport" role="img" aria-label="Закрытая коробка в автомобиле для переезда"></canvas>
+        <div class="mi-scene" data-scene="transport" role="img" aria-label="Закрытая коробка в автомобиле для переезда"></div>
         <span class="mi-name">Перевозка</span>
         <span class="mi-summary">Из квартиры — в выделенную машину.</span>
         <span class="mi-map-state" data-map-state="transport">Откуда забираем?</span>
       </button>
       <button class="mi-stage" id="mi-place" type="button" data-stage="place" aria-expanded="false" aria-controls="mi-stage-detail">
-        <canvas width="520" height="360" data-scene="place" role="img" aria-label="Коробка в новой комнате рядом с расставленной мебелью"></canvas>
+        <div class="mi-scene" data-scene="place" role="img" aria-label="Коробка в новой комнате рядом с расставленной мебелью"></div>
         <span class="mi-name">На новом месте</span>
         <span class="mi-summary">Поднимем вещи, расставим мебель.</span>
         <span class="mi-map-state" data-map-state="place">Этаж и нужные работы</span>
@@ -204,39 +204,43 @@ body{margin:0;background:#fff}#moveit-stages-preview{color-scheme:light}#moveit-
   };
   function articleLinks(){return '<nav class="mi-article-links" aria-label="Инструкции по упаковке"><a href="#packing-boxes" data-article="boxes">Как собрать коробки ↗</a><a href="#packing-fragile" data-article="fragile">Как упаковать посуду ↗</a><a href="#packing-furniture" data-article="furniture">Как подготовить мебель ↗</a></nav>';}
   const order = ['prepare','transport','place'];
-  const state = {active:'prepare',preparation:null,disassembly:false,assembly:false,fromFloor:'',fromLift:'unknown',toFloor:'',toLift:'unknown'};
+  const state = {active:'prepare',preparation:null,disassembly:false,assembly:false,insurance:false,fromFloor:'',fromLift:'unknown',toFloor:'',toLift:'unknown'};
   const preparationOptions = {
-    company:{label:'Поручить упаковку нам',text:'Мы снимем вещи с полок и упакуем посуду, книги, одежду и мебель. Покажите, что перевозим; документы и вещи на первый день оставьте при себе.',insurance:'При нашей упаковке подключим страхование. Стоимость и условия согласуем до заказа.'},
+    company:{label:'Поручить упаковку нам',text:'Мы снимем вещи с полок и упакуем посуду, книги, одежду и мебель. Покажите, что перевозим; документы и вещи на первый день оставьте при себе.',insurance:'Страхование — отдельная услуга по желанию. Доступно при упаковке Move IT; стоимость и условия согласуем до заказа.'},
     self:{label:'Упакую самостоятельно',text:'Соберите и закройте коробки до приезда команды. Начните с инструкций ниже; после согласования заказа менеджер также пришлёт подходящие ссылки.',insurance:'Самостоятельно упакованные вещи мы не страхуем и ответственность за них не принимаем.'},
     partial:{label:'Нужна помощь с частью вещей',text:'Например, одежду и книги вы соберёте сами, а посуду и мебель упакуем мы. Уточним, какие именно вещи передаёте команде.',insurance:'Страхование и ответственность согласуем отдельно для вещей с нашей и вашей упаковкой.'},
     unsure:{label:'Пока не знаю',text:'Расскажите, что перевозите и сколько времени есть на подготовку. Менеджер поможет определить нужные работы.',insurance:'Условия страхования обсудим после выбора упаковки.'}
   };
-  const floorValues = ['',...Array.from({length:20},(_,i)=>String(i+1)),'21+'];
-  const liftValues = ['unknown','yes','no'];
+  const validFloor=value=>value===''||/^(?:[1-9]\d{0,2}|21\+)$/.test(String(value));
+  const escapeAttr=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const liftValues = ['unknown','yes','passenger','cargo','no'];
   const titles = {prepare:'Сначала решим, кто подготовит вещи',transport:'Вещи готовы — выносим, грузим и везём',place:'На новом месте — поднимем и расставим'};
   function save(){
     if(window.openai?.setWidgetState) Promise.resolve(window.openai.setWidgetState({modelContent:{schema:4,...state},privateContent:{planOpen:!request.hidden,article:currentArticle,comment:root.querySelector('#mi-task').value}})).catch(()=>{});
   }
-  function floorLabel(value){return value==='21+'?'выше 20-го этажа':value?value+'-й этаж':'этаж уточним';}
-  function accessText(floor,lift){return floorLabel(floor)+', '+({yes:'лифт есть',no:'лифта нет',unknown:'лифт уточним'}[lift]);}
+  function floorLabel(value){return value==='21+'?'выше 20-го этажа':value&&validFloor(value)?value+'-й этаж':'этаж уточним';}
+  function accessText(floor,lift){return floorLabel(floor)+', '+({yes:'лифт есть, тип уточним',passenger:'пассажирский лифт',cargo:'грузовой лифт',no:'лифта нет',unknown:'лифт уточним'}[lift]);}
   function liftCondition(){
     const above = parseInt(state.toFloor,10)>2;
     if(above&&state.toLift==='no') return {status:'blocked',text:'Подъём на выбранный этаж недоступен: выше второго этажа мы поднимаем вещи только при наличии лифта.'};
     if(above&&state.toLift==='unknown') return {status:'unknown',text:'Для подъёма выше второго этажа нужен лифт. Пока его наличие не уточнено, такой подъём согласовать нельзя.'};
-    if(above&&state.toLift==='yes') return {status:'check',text:'Лифт есть. До переезда уточним, помещается ли в него мебель и разрешено ли им пользоваться.'};
+    if(above&&['yes','passenger','cargo'].includes(state.toLift)) return {status:'check',text:'Лифт есть. До переезда уточним, помещается ли в него мебель и разрешено ли им пользоваться.'};
     return {status:'info',text:'Подъём выше второго этажа — только при наличии лифта. Условия переноса и габариты вещей уточним до заказа.'};
   }
   function selectField(key,label,options){return '<label for="mi-'+key+'">'+label+'<select id="mi-'+key+'" data-field="'+key+'">'+options.map(([value,text])=>'<option value="'+value+'"'+(state[key]===value?' selected':'')+'>'+text+'</option>').join('')+'</select></label>';}
   function accessFields(prefix){
-    const floors = floorValues.map(value=>[value,value===''?'Пока не знаю':value==='21+'?'Выше 20-го':value+'-й']);
-    const lifts = [['unknown','Пока не знаю'],['yes','Есть'],['no','Нет']];
-    return '<div class="mi-fields">'+selectField(prefix+'Floor','Этаж квартиры',floors)+selectField(prefix+'Lift','Лифт',lifts)+'</div>';
+    const key=prefix+'Floor',lifts=[['unknown','Пока не знаю'],['cargo','Грузовой'],['passenger','Пассажирский'],['yes','Есть, тип уточню'],['no','Лифта нет']],bad=!validFloor(state[key]);
+    return '<p class="mi-optional-hint">Укажите то, что знаете. Этаж можно оставить пустым, лифт — уточнить позже.</p><div class="mi-fields"><label for="mi-'+key+'">Этаж квартиры<input id="mi-'+key+'" data-field="'+key+'" type="text" inputmode="numeric" maxlength="3" placeholder="Например, 19" value="'+escapeAttr(state[key])+'" aria-describedby="mi-'+key+'-error" '+(bad?'aria-invalid="true"':'')+'><span class="mi-field-error" id="mi-'+key+'-error" role="alert" '+(bad?'':'hidden')+'>Укажите номер этажа, например 19, или оставьте поле пустым.</span></label>'+selectField(prefix+'Lift','Какой лифт доступен?',lifts)+'</div>';
+  }
+  function validateFloors(all=false){
+    const keys=all?['fromFloor','toFloor']:state.active==='transport'?['fromFloor']:state.active==='place'?['toFloor']:[],bad=keys.find(key=>!validFloor(state[key]));if(!bad)return true;
+    showStage(bad==='fromFloor'?'transport':'place',false);root.querySelector('#mi-'+bad).focus();return false;
   }
   function workCheckbox(key,title,hint){return '<label class="mi-work"><input type="checkbox" id="mi-'+key+'" data-field="'+key+'"'+(state[key]?' checked':'')+'><span>'+title+'<span>'+hint+'</span></span></label>';}
   function panelMarkup(){
     if(state.active==='prepare'){
       const item=preparationOptions[state.preparation];
-      return '<p class="mi-situation">Вещи ещё на полках или коробки уже собраны? Выберите ваш вариант.</p><div class="mi-choices" role="group" aria-label="Вариант упаковки">'+Object.entries(preparationOptions).map(([key,value])=>'<button class="mi-choice" type="button" data-preparation="'+key+'" aria-pressed="'+(state.preparation===key)+'">'+value.label+'</button>').join('')+'</div>'+(item?'<p>'+item.text+'</p><p class="mi-insurance">'+item.insurance+'</p>':'')+(['self','partial'].includes(state.preparation)?articleLinks():'')+workCheckbox('disassembly','Нужна разборка мебели','Например, шкафа или кровати. Укажите предметы в комментарии к запросу.')+'<p class="mi-footnote">Работы и материалы согласуем до заказа. Тяжёлые и крупные предметы рассчитываем индивидуально.</p>';
+      return '<p class="mi-situation">Вещи ещё на полках или коробки уже собраны? Выберите ваш вариант.</p><div class="mi-choices" role="group" aria-label="Вариант упаковки">'+Object.entries(preparationOptions).map(([key,value])=>'<button class="mi-choice" type="button" data-preparation="'+key+'" aria-pressed="'+(state.preparation===key)+'">'+value.label+'</button>').join('')+'</div>'+(item?'<p>'+item.text+'</p><p class="mi-insurance">'+item.insurance+'</p>':'')+(['company','partial'].includes(state.preparation)?workCheckbox('insurance','Обсудить страхование','Отдельная услуга: стоимость и условия согласуем до заказа.'):'')+(['self','partial'].includes(state.preparation)?articleLinks():'')+workCheckbox('disassembly','Нужна разборка мебели','Например, шкафа или кровати. Укажите предметы в комментарии к запросу.')+'<p class="mi-footnote">Работы и материалы согласуем до заказа. Тяжёлые и крупные предметы рассчитываем индивидуально.</p>';
     }
     if(state.active==='transport'){
       const opening=state.preparation==='self'?'Когда вы соберёте коробки':state.preparation==='company'?'Когда команда упакует вещи':'Когда вещи будут подготовлены';
@@ -255,8 +259,8 @@ body{margin:0;background:#fff}#moveit-stages-preview{color-scheme:light}#moveit-
     if(document.documentElement.classList.contains('compact-planner'))return;
     const item=preparationOptions[state.preparation];
     const condition=liftCondition();
-    const rows=[['Подготовка',(item?item.label:'Определим с менеджером')+(state.disassembly?'. Разборка мебели нужна.':'. Разборка не выбрана.'),'prepare'],['Перевозка','Выделенный автомобиль. Забираем: '+accessText(state.fromFloor,state.fromLift)+'.','transport'],['На новом месте',accessText(state.toFloor,state.toLift)+'. '+(state.assembly?'Сборка мебели нужна.':'Сборка не выбрана.'),'place']];
-    root.querySelector('#mi-plan-summary').innerHTML=rows.map(([label,text,stage])=>'<div class="mi-plan-row"><span>'+label+'</span><div>'+text+'</div><button class="mi-edit" type="button" data-edit="'+stage+'">Изменить</button></div>').join('')+'<p class="mi-plan-notice">'+(item?item.insurance:'Упаковку и условия страхования уточним с менеджером.')+'</p><div class="mi-access-sections"><section><h3>Откуда забираем?</h3>'+accessFields('from')+'</section><section><h3>Куда поднимаем?</h3>'+accessFields('to')+'</section></div><div class="mi-condition" id="mi-lift-condition" data-status="'+condition.status+'" role="'+(condition.status==='blocked'?'alert':'status')+'">'+condition.text+'</div><p class="mi-plan-notice">Это состав работ для обсуждения. Почасовая стоимость, материалы, габариты вещей и доступ по адресам требуют уточнения. Запрос ещё не означает согласованный заказ.</p>';
+    const rows=[['Подготовка',(item?item.label:'Определим с менеджером')+(state.disassembly?'. Разборка мебели нужна.':'. Разборка не выбрана.')+(state.insurance?' Обсудить страхование.':''),'prepare'],['Перевозка','Выделенный автомобиль. Забираем: '+accessText(state.fromFloor,state.fromLift)+'.','transport'],['На новом месте',accessText(state.toFloor,state.toLift)+'. '+(state.assembly?'Сборка мебели нужна.':'Сборка не выбрана.'),'place']];
+    root.querySelector('#mi-plan-summary').innerHTML=rows.map(([label,text,stage])=>'<div class="mi-plan-row"><span>'+label+'</span><div>'+text+'</div><button class="mi-edit" type="button" data-edit="'+stage+'">Изменить</button></div>').join('')+'<p class="mi-plan-notice">'+(item?item.insurance:'Упаковку и условия страхования уточним с менеджером.')+'</p><div class="mi-condition" id="mi-lift-condition" data-status="'+condition.status+'" role="'+(condition.status==='blocked'?'alert':'status')+'">'+condition.text+'</div><p class="mi-plan-notice">Это состав работ для обсуждения. Почасовая стоимость, материалы, габариты вещей и доступ по адресам требуют уточнения. Запрос ещё не означает согласованный заказ.</p>';
     root.querySelector('#mi-demo-form button[type=submit]').textContent=condition.status==='blocked'?'Посмотреть вопрос по подъёму':'Посмотреть запрос на расчёт';
   }
   function showStage(stage,focus){
@@ -275,23 +279,25 @@ body{margin:0;background:#fff}#moveit-stages-preview{color-scheme:light}#moveit-
     if(focusSelector)root.querySelector(focusSelector)?.focus();
     save();
   }
-  detailCopy.addEventListener('click',event=>{const choice=event.target.closest('[data-preparation]');if(!choice||!detailCopy.contains(choice))return;state.preparation=choice.dataset.preparation;changed('[data-preparation="'+state.preparation+'"]');});
-  detailCopy.addEventListener('change',event=>{const field=event.target.dataset.field;if(!field||!Object.hasOwn(state,field))return;state[field]=event.target.type==='checkbox'?event.target.checked:event.target.value;changed('#'+event.target.id);});
+  detailCopy.addEventListener('click',event=>{const choice=event.target.closest('[data-preparation]');if(!choice||!detailCopy.contains(choice))return;state.preparation=choice.dataset.preparation;if(!['company','partial'].includes(state.preparation))state.insurance=false;changed('[data-preparation="'+state.preparation+'"]');});
+  detailCopy.addEventListener('input',event=>{const field=event.target.dataset.field;if(!['fromFloor','toFloor'].includes(field))return;state[field]=event.target.value;const invalid=!validFloor(state[field]),error=root.querySelector('#mi-'+field+'-error');error.hidden=!invalid;if(invalid)event.target.setAttribute('aria-invalid','true');else event.target.removeAttribute('aria-invalid');syncMap();save();});
+  detailCopy.addEventListener('change',event=>{const field=event.target.dataset.field;if(!field||!Object.hasOwn(state,field))return;state[field]=event.target.type==='checkbox'?event.target.checked:event.target.value;if(['fromFloor','toFloor'].includes(field)){syncMap();save();return;}changed('#'+event.target.id);});
   buttons.forEach(button=>button.addEventListener('click',()=>{showStage(button.dataset.stage,false);save();}));
   function togglePlan(open,focus){request.hidden=!open;requestToggle.setAttribute('aria-expanded',String(open));renderPlan();if(focus){if(open)root.querySelector('#mi-task').focus();else requestToggle.focus();}}
-  root.querySelector('#mi-next').addEventListener('click',()=>{const index=order.indexOf(state.active);if(index<2)showStage(order[index+1],true);else if(document.documentElement.classList.contains('compact-planner')&&parent!==window){save();parent.postMessage({type:'moveit-apartment-request'},new URL(document.baseURI).protocol==='file:'?'*':new URL(document.baseURI).origin);}else togglePlan(true,true);save();});
+  root.querySelector('#mi-next').addEventListener('click',()=>{const index=order.indexOf(state.active);if(!validateFloors(index===2))return;if(index<2)showStage(order[index+1],true);else if(document.documentElement.classList.contains('compact-planner')&&parent!==window){save();parent.postMessage({type:'moveit-apartment-request'},new URL(document.baseURI).protocol==='file:'?'*':new URL(document.baseURI).origin);}else togglePlan(true,true);save();});
   window.addEventListener('message',event=>{const base=new URL(document.baseURI);if(event.source!==parent||event.origin!==(base.protocol==='file:'?'null':base.origin))return;if(event.data?.type==='moveit-edit-apartment'&&order.includes(event.data.stage)){showArticle(null,false);togglePlan(false,false);showStage(event.data.stage,true);save();}});
   root.querySelector('#mi-previous').addEventListener('click',()=>{showStage(order[Math.max(0,order.indexOf(state.active)-1)],true);save();});
-  root.querySelector('#mi-plan-summary').addEventListener('click',event=>{const edit=event.target.closest('[data-edit]');if(!edit)return;if(edit.dataset.edit==='prepare'){togglePlan(false,false);showStage('prepare',true);}else root.querySelector(edit.dataset.edit==='transport'?'#mi-fromFloor':'#mi-toFloor').focus();save();});
+  root.querySelector('#mi-plan-summary').addEventListener('click',event=>{const edit=event.target.closest('[data-edit]');if(!edit)return;togglePlan(false,false);showStage(edit.dataset.edit,true);save();});
   root.querySelector('#mi-plan-summary').addEventListener('change',event=>{const field=event.target.dataset.field;if(!field||!Object.hasOwn(state,field))return;state[field]=event.target.value;root.querySelector('#mi-result').hidden=true;syncMap();root.querySelector('#'+event.target.id)?.focus();save();});
   requestToggle.addEventListener('click',()=>{togglePlan(request.hidden,true);save();});
   root.querySelector('#mi-request-close').addEventListener('click',()=>{togglePlan(false,true);save();});
   root.querySelector('#mi-task').addEventListener('input',()=>{root.querySelector('#mi-result').hidden=true;save();});
   root.querySelector('#mi-demo-form').addEventListener('submit',event=>{
-    event.preventDefault();const condition=liftCondition();const result=root.querySelector('#mi-result');result.hidden=false;
+    event.preventDefault();if(!validateFloors(true)){togglePlan(false,false);return;}const condition=liftCondition();const result=root.querySelector('#mi-result');result.hidden=false;
     const comment=root.querySelector('#mi-task').value.trim();
     if(condition.status==='blocked')result.textContent='Выбранный подъём недоступен. '+condition.text+'\nЭто вопрос о возможности выполнения заказа, а не подтверждение переезда.';
     else result.textContent='Для уточнения расчёта: '+(preparationOptions[state.preparation]?.label||'помощь с выбором упаковки')+'; '+(state.disassembly?'с разборкой мебели':'разборка не выбрана')+'; '+(state.assembly?'со сборкой мебели':'сборка не выбрана')+'.\nОткуда: '+accessText(state.fromFloor,state.fromLift)+'.\nКуда: '+accessText(state.toFloor,state.toLift)+'.\n'+condition.text;
+    result.textContent+=(state.insurance?'\nХочу обсудить страхование как отдельную услугу.':'');
     result.textContent+=(comment?'\nКомментарий: '+comment:'')+'\n\nДемонстрация: запрос не отправлен. Заказ и стоимость не согласованы.';
     save();
   });
@@ -309,8 +315,8 @@ body{margin:0;background:#fff}#moveit-stages-preview{color-scheme:light}#moveit-
   function restore(saved){
     if(![3,4].includes(saved?.modelContent?.schema))return;const model=saved.modelContent;
     const next={active:order.includes(model.active)?model.active:'prepare',preparation:Object.hasOwn(preparationOptions,model.preparation)?model.preparation:null};
-    for(const key of ['disassembly','assembly'])next[key]=model[key]===true;
-    for(const key of ['fromFloor','toFloor'])next[key]=floorValues.includes(model[key])?model[key]:'';
+    for(const key of ['disassembly','assembly','insurance'])next[key]=model[key]===true;next.insurance=next.insurance&&['company','partial'].includes(next.preparation);
+    for(const key of ['fromFloor','toFloor'])next[key]=typeof model[key]==='string'&&model[key].length<=3?model[key]:'';
     for(const key of ['fromLift','toLift'])next[key]=liftValues.includes(model[key])?model[key]:'unknown';
     const changedState=Object.keys(next).some(key=>next[key]!==state[key]);
     const planOpen=saved.privateContent?.planOpen===true;
@@ -326,66 +332,17 @@ body{margin:0;background:#fff}#moveit-stages-preview{color-scheme:light}#moveit-
   window.addEventListener('openai:set_globals',event=>restore(event.detail?.globals?.widgetState));
 
   function paintScenes(){
-    const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const edge=dark?'#d0b999':'#685744', kraft=dark?'#a78357':'#ceaa79', top=dark?'#c2a276':'#e4c99e', side=dark?'#8d6944':'#b48c5e', pale=dark?'#303234':'#eeece6', ink=dark?'#d9d9d2':'#535650';
-    root.querySelectorAll('canvas').forEach(canvas=>{
-      const c=canvas.getContext('2d');c.clearRect(0,0,520,360);c.lineJoin='round';c.lineCap='round';
-      const poly=(pts,fill,stroke=edge,width=2)=>{c.beginPath();pts.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath();c.fillStyle=fill;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke();}};
-      const line=(pts,col=edge,width=2)=>{c.beginPath();pts.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.strokeStyle=col;c.lineWidth=width;c.stroke();};
-      const rect=(x,y,w,h,fill,stroke=edge,r=0)=>{c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=fill;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=2;c.stroke();}};
-      const ellipse=(x,y,rx,ry,fill)=>{c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);c.fillStyle=fill;c.fill();};
-      const box=(x,y,s,opened)=>{
-        c.save();c.translate(x,y);c.scale(s,s);
-        poly([[0,78],[101,106],[180,68],[78,42]],top);
-        poly([[0,78],[101,106],[101,213],[0,182]],kraft);
-        poly([[101,106],[180,68],[180,174],[101,213]],side);
-        if(opened){
-          poly([[0,78],[78,42],[53,9],[-26,43]],top);
-          poly([[78,42],[180,68],[211,38],[108,10]],top);
-          poly([[8,76],[78,47],[166,69],[99,100]],dark?'#63513c':'#a7855e');
-          rect(44,24,45,60,lightColor(),edge,2);line([[50,36],[77,36]],edge,2);line([[50,44],[77,44]],edge,2);
-          ellipse(121,67,19,9,top);rect(102,66,38,27,top);ellipse(121,65,19,8,pale);
-          poly([[0,78],[101,106],[73,140],[-28,112]],top);
-          poly([[101,106],[180,68],[208,99],[129,139]],top);
-        }else{
-          poly([[67,60],[87,55],[154,73],[136,82]],dark?'#dfc79d':'#f4e3bc',null);
-          poly([[87,55],[105,60],[105,107],[87,102]],dark?'#dfc79d':'#f4e3bc',null);
-          poly([[88,103],[105,108],[105,143],[88,138]],dark?'#dfc79d':'#f4e3bc',null);
-          rect(17,121,48,32,lightColor(),null,2);line([[25,132],[56,140]],edge,2);line([[25,140],[47,146]],edge,2);
-        }
-        c.restore();
-      };
-      function lightColor(){return dark?'#d7ccba':'#faf5e9';}
-      const scene=canvas.dataset.scene;
-      if(scene==='prepare'){
-        ellipse(266,300,173,17,pale);
-        poly([[98,263],[174,279],[146,302],[69,284]],lightColor(),null);
-        line([[104,272],[138,280],[126,288]],edge,2);
-        box(190,92,1,true);
-        ellipse(137,225,25,12,kraft);rect(112,211,50,15,kraft);ellipse(137,210,25,12,top);ellipse(137,210,12,6,pale);
-      }else if(scene==='transport'){
-        ellipse(266,299,197,16,pale);
-        rect(55,153,269,121,lightColor(),ink,8);
-        box(111,102,.65,false);
-        poly([[324,182],[372,182],[420,222],[420,275],[324,275]],top,ink);
-        poly([[337,193],[367,193],[397,221],[337,221]],dark?'#525d60':'#dde8e9',ink);
-        line([[329,247],[415,247]],ink);rect(42,270,390,12,ink,null,3);
-        [115,365].forEach(x=>{ellipse(x,285,25,25,ink);ellipse(x,285,12,12,pale);});
-        line([[68,175],[90,175]],edge);line([[68,188],[90,188]],edge);
-      }else{
-        line([[62,92],[62,276],[433,276]],dark?'#686c70':'#d9d9d0',3);
-        line([[62,232],[433,232]],dark?'#686c70':'#d9d9d0');
-        ellipse(288,287,151,15,pale);
-        rect(230,145,175,86,lightColor(),ink,11);
-        rect(219,206,195,45,top,ink,8);rect(209,189,25,62,top,ink,6);rect(394,189,25,62,top,ink,6);
-        line([[247,252],[247,270]],ink,5);line([[384,252],[384,270]],ink,5);line([[312,154],[312,205]],edge);
-        line([[146,149],[146,264]],ink,3);ellipse(146,266,31,5,ink);
-        poly([[126,91],[166,91],[181,150],[111,150]],top,ink);
-        box(63,191,.43,false);
-      }
-    });
+    const rect=(x,y,w,h,fill='#fff')=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="3" fill="'+fill+'"/>';
+    const box=(x,y)=>'<g transform="translate('+x+' '+y+')">'+rect(0,0,99,75,'#e5e5dd')+'<path d="M0 23h99M49 0v23"/><path d="M35 23v12h28V23" fill="#fff"/></g>';
+    const room='<path d="M16 249h648M34 245V25h610v220" stroke="#c7c7be"/>';
+    const building=(x,label)=>'<g transform="translate('+x+' 52)">'+rect(0,0,104,131,'#e9e9e3')+[14,42,70].map(a=>[16,47,78].map(b=>rect(a,b,18,19)).join('')).join('')+'<path d="M41 131v-24h22v24"/><text x="52" y="154" text-anchor="middle" stroke="none" fill="#666" font-family="Arial" font-size="12">'+label+'</text></g>';
+    const prepare=room+rect(65,59,139,155,'#e9e9e3')+'<path d="M134 59v155m-10-91v20m20-20v20"/>'+box(286,146)+box(306,70)+'<path d="M478 55h96v155h-96z" fill="#fff"/><path d="M526 55v155M478 132h96" stroke="#aaa" stroke-width="7"/>';
+    const truck='<g transform="translate(277 135)">'+rect(0,0,136,76,'#e5e5dd')+'<path d="M136 23h36l26 28v25h-62z" fill="#fff"/><path d="M148 31v23h42l-20-23z" fill="#e1e1d9"/><circle cx="31" cy="80" r="15" fill="#fff"/><circle cx="165" cy="80" r="15" fill="#fff"/></g>';
+    const transport=building(22,'Квартира')+building(536,'Новое место')+truck+'<path d="M80 242h504m-13-9 13 9-13 9" stroke-dasharray="7 6"/>';
+    const place=room+rect(101,110,210,76,'#e9e9e3')+rect(84,159,245,50,'#e5e5dd')+'<path d="M109 210v23m193-23v23M206 113v46"/>'+box(417,149)+'<path d="M552 62h63v90h-63z" fill="#fff"/><path d="M562 76h43v62h-43z" stroke="#bbb"/>';
+    for(const scene of root.querySelectorAll('.mi-scene'))scene.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+({prepare,transport,place}[scene.dataset.scene]||'')+'</svg>';
   }
   paintScenes();
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paintScenes);
 })();
-</script><style>html.compact-planner canvas{filter:grayscale(1)}html.compact-planner .mi-page:not(.mi-article-view)>.mi-kicker,html.compact-planner .mi-page:not(.mi-article-view)>h2,html.compact-planner .mi-page:not(.mi-article-view)>.mi-intro,html.compact-planner .mi-page:not(.mi-article-view)>.mi-cta,html.compact-planner #mi-request{display:none!important}html.compact-planner #moveit-stages-preview .mi-flow-controls{display:flex}html.compact-planner #mi-next{margin-left:auto}html.compact-planner #moveit-stages-preview .mi-stages{margin-top:0}html.compact-planner .mi-access-title{font-size:16px;margin:20px 0 10px}html.compact-planner #moveit-stages-preview .mi-detail{margin-top:20px}html.compact-planner #moveit-stages-preview .mi-summary{display:none}html.compact-planner #moveit-stages-preview .mi-map-state{font-size:12px}html.compact-planner #moveit-stages-preview .mi-condition{padding:12px;margin-block:14px}</style></body></html>
+</script><style>#moveit-stages-preview .mi-stage{padding:8px 15px 14px}#moveit-stages-preview .mi-stage .mi-scene{display:block;height:94px;margin-bottom:8px;color:#242424;filter:grayscale(1)}#moveit-stages-preview .mi-scene svg{width:100%;height:100%;display:block}@media(max-width:680px){#moveit-stages-preview .mi-stage .mi-scene{grid-column:1;grid-row:1/4;width:100px;height:68px;margin:0}}#moveit-stages-preview .mi-fields input{width:100%;min-height:48px;font:inherit;background:#fff;border:1px solid #aaa;border-radius:12px;padding:12px;color:#242424}#moveit-stages-preview .mi-optional-hint{font-size:13px;color:#62625f;margin:12px 0}#moveit-stages-preview .mi-field-error{display:block;font-size:13px;color:#333;font-weight:600;margin-top:8px}#moveit-stages-preview [aria-invalid=true]{outline:2px solid #555;outline-offset:2px}html.compact-planner canvas{filter:grayscale(1)}html.compact-planner .mi-page:not(.mi-article-view)>.mi-kicker,html.compact-planner .mi-page:not(.mi-article-view)>h2,html.compact-planner .mi-page:not(.mi-article-view)>.mi-intro,html.compact-planner .mi-page:not(.mi-article-view)>.mi-cta,html.compact-planner #mi-request{display:none!important}html.compact-planner #moveit-stages-preview .mi-flow-controls{display:flex}html.compact-planner #mi-next{margin-left:auto}html.compact-planner #moveit-stages-preview .mi-stages{margin-top:0}html.compact-planner .mi-access-title{font-size:16px;margin:20px 0 10px}html.compact-planner #moveit-stages-preview .mi-detail{margin-top:20px}html.compact-planner #moveit-stages-preview .mi-summary{display:none}html.compact-planner #moveit-stages-preview .mi-map-state{font-size:12px}html.compact-planner #moveit-stages-preview .mi-condition{padding:12px;margin-block:14px}</style></body></html>
