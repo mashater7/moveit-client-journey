@@ -12,3 +12,14 @@
 @media(min-width:741px){.journey-block{padding:24px 36px}.journey-block .journey-heading{margin-bottom:12px}.journey-heading h2{margin:0!important}.oi-stage{display:grid;grid-template-columns:70px minmax(0,1fr);column-gap:10px;padding:8px 12px;align-items:center;min-height:68px}.oi-mini{grid-column:1;grid-row:1/3;width:70px;height:44px}.oi-stage strong{grid-column:2;grid-row:1}.oi-stage>span:last-child{grid-column:2;grid-row:2;margin-top:2px}.oi-address-fields label{margin:0!important}.oi-rule-options label{margin:0!important;min-height:30px}.oi-address-tabs{margin:10px 0}.oi-object-options{margin:6px 0 10px}.office-journey .oi .oi-time-details .oi-access-hint{font-size:12px;margin:8px 0 0}.oi[data-access-open=true] .oi-reset{margin:6px 0 0;padding:4px 0;min-height:28px}.oi-feedback{padding-top:8px}}
 
 @media(min-width:741px){.journey-block{padding-top:20px;padding-bottom:20px}.journey-block .journey-heading{margin-bottom:10px}.oi-stage{min-height:64px}.oi-interaction{padding:15px}}
+
+/* Home opening occupies the whole visible window; service pages keep their own layout. */
+body:not(.service-page)>.page{min-height:calc(100svh - 20px);display:flex;flex-direction:column}
+body:not(.service-page)>.page>.site-header{flex:none}
+body:not(.service-page)>.page>#main.hero{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:14px}
+body:not(.service-page)>.page>#main .eyebrow{margin:0}
+body:not(.service-page)>.page>#main .composition{width:100%;flex:none;margin:0 auto}
+@media(max-width:740px){
+ body:not(.service-page)>.page{min-height:calc(100svh - 10px)}
+ body:not(.service-page)>.page>#main.hero{gap:10px}
+}

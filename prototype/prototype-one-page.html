@@ -853,6 +853,17 @@ body:not(.preparation-page-mode) #preparation .preparation-home,body:not(.prepar
 
 @media(min-width:741px){.journey-block{padding-top:20px;padding-bottom:20px}.journey-block .journey-heading{margin-bottom:10px}.oi-stage{min-height:64px}.oi-interaction{padding:15px}}
 
+/* Home opening occupies the whole visible window; service pages keep their own layout. */
+body:not(.service-page)>.page{min-height:calc(100svh - 20px);display:flex;flex-direction:column}
+body:not(.service-page)>.page>.site-header{flex:none}
+body:not(.service-page)>.page>#main.hero{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:14px}
+body:not(.service-page)>.page>#main .eyebrow{margin:0}
+body:not(.service-page)>.page>#main .composition{width:100%;flex:none;margin:0 auto}
+@media(max-width:740px){
+ body:not(.service-page)>.page{min-height:calc(100svh - 10px)}
+ body:not(.service-page)>.page>#main.hero{gap:10px}
+}
+
 </style>
 <meta name="robots" content="noindex,nofollow"></head>
 <body class="clean-review site-flow-revision visual-home-revision">
@@ -1402,6 +1413,10 @@ body{margin:0;background:#fff}#moveit-stages-preview{color-scheme:light}#moveit-
   <noscript><p><a href="prototype-v2.html#guides">Открыть прежнюю библиотеку из 13 инструкций</a>.</p></noscript>
 </section>
 <footer class="site-footer" id="site-footer"><div><a class="footer-brand" href="#home" aria-label="Move IT — на главную">MOVE IT.</a><p>Квартирные и офисные переезды<br>Москва и Московская область</p></div><nav aria-label="Разделы в подвале"><a href="apartment.html">Квартирный переезд</a><a href="office.html?task=office">Офисный переезд</a><a href="#preparation">Подготовка к переезду</a><a href="#customer-reviews">Отзывы</a></nav><div class="footer-contact"><a class="footer-phone" href="tel:+74953624905">+7 (495) 362-49-05</a><a href="mailto:info@moveit.su">info@moveit.su</a><p>Красноказарменная улица, 19, Москва</p></div><p class="footer-note">Прототип для обсуждения. Формы показывают сценарий обращения и не отправляют заявки.</p></footer>
+
+
+
+
 
 
 
