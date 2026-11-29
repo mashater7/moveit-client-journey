@@ -10,7 +10,7 @@
  const stages=['prepare','transport','place'];
  const state={stage:stages.includes(saved.stage)?saved.stage:'prepare',disassembly:saved.disassembly===true,marking:saved.marking===true,assembly:saved.assembly===true,placement:saved.placement===true,multiSource:saved.multiSource===true,timePreference:['after-work','weekend'].includes(saved.timePreference)?saved.timePreference:'',workingDuringMove:saved.workingDuringMove===true,windows:{from:clean(saved.windows?.from),extra:clean(saved.windows?.extra),to:clean(saved.windows?.to)},objects:Object.fromEntries(addressKeys.map(k=>[k,Object.hasOwn(objectTypes,saved.objects?.[k])?saved.objects[k]:'unknown'])),accessRules:Object.fromEntries(addressKeys.map(k=>[k,Array.isArray(saved.accessRules?.[k])?saved.accessRules[k].filter(v=>Object.hasOwn(ruleLabels,v)):[]])),accessNotes:Object.fromEntries(addressKeys.map(k=>[k,clean(saved.accessNotes?.[k])]))};
  const packLabel={unknown:'Упаковку уточним',company:'Упаковка Move IT',self:'Упакуют сотрудники',partial:'Упаковку разделим'};
- const intentLabels={office:'Офисный переезд',department:'Переезд подразделений',archive:'Перевозка документов и архива'};state.intent=Object.hasOwn(intentLabels,saved.intent)?saved.intent:'office';
+ const intentLabels={office:'Офисный переезд',archive:'Перевозка документов и архива'};state.intent=Object.hasOwn(intentLabels,saved.intent)?saved.intent:'office';
  function persist(){try{sessionStorage.setItem(key,JSON.stringify(state));}catch{}}
  const svg=(content,extra='')=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" ${extra}>${content}</svg>`;
  const rect=(x,y,w,h,fill='#fff',extra='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${fill}" ${extra}/>`;
@@ -22,7 +22,7 @@
   const furniture=desk(52,83,!state.disassembly);const packages=isPacked?box(277,128,state.marking?'А':'')+box(296,64,'',true):archive(277,79);const labels=box(482,136,state.marking?'Б':'',true)+`<path d="m484 56 90 17-14 49-90-18z" fill="${state.marking?'#dfdfd7':'#fff'}"/><circle cx="485" cy="68" r="4"/>${state.marking?'<text x="517" y="93" class="oi-svg-text">Отдел Б</text>':'<path d="m500 78 46 9m-49 6 33 6"/>'}`;
   content+=mini?furniture+packages+labels:hotspot('disassembly','Выбрать разборку мебели',35,55,190,180,furniture,state.disassembly)+hotspot('pack','Показать упаковку имущества',251,40,170,195,packages,isPacked)+hotspot('marking','Выбрать маркировку по отделам',453,40,174,195,labels,state.marking);
   if(wrap)content+=archive(389,117).replace('translate(389 117)','translate(397 115) scale(.53)');
-  
+
   return svg(content,mini?'aria-hidden="true"':`role="group" aria-label="Подготовка офиса: ${state.disassembly?'разобранная':'собранная'} мебель, ${isPacked?'упакованное':'неупакованное'} имущество, ${state.marking?'маркировка отделов':'бирки без маркировки'}"`);
  }
  function building(x,y,label){return `<g transform="translate(${x} ${y})">${rect(0,0,104,131,'#e9e9e3')}${[14,42,70].map(a=>[16,47,78].map(b=>rect(a,b,18,19,'#fff')).join('')).join('')}<path d="M41 131v-24h22v24"/>${label?`<text x="52" y="154" text-anchor="middle" class="oi-svg-caption">${label}</text>`:''}</g>`;}
