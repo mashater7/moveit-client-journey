@@ -427,6 +427,14 @@ choose(initial);
 .preparation-guides{padding:56px 48px;background:#fff;color:#252525;border-top:1px solid #d2d2ce;scroll-margin-top:20px;overflow-wrap:anywhere}.preparation-heading{display:flex;justify-content:space-between;gap:36px;margin-bottom:30px}.preparation-heading h2{font-size:clamp(28px,3.5vw,38px);font-weight:500;line-height:1.12;letter-spacing:-.035em;margin:0;max-width:650px}.preparation-heading p{font-size:15px;line-height:1.5;margin:0;max-width:330px;color:#62625f}.preparation-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 30px}.preparation-guide{padding:22px 0;border-top:1px solid #d2d2ce;min-width:0}.preparation-guide .preparation-category{font-size:12px;color:#62625f;margin:0 0 8px;line-height:1.4}.preparation-guide a{font-size:19px;font-weight:500;line-height:1.3;display:inline-block;min-height:44px;text-underline-offset:4px;color:#252525}.preparation-guide p:last-child{font-size:14px;line-height:1.5;color:#62625f;margin:9px 0 0}.preparation-more{margin-top:8px;border-top:1px solid #d2d2ce}.preparation-more summary{font-size:15px;min-height:48px;padding:16px 0;cursor:pointer}.preparation-article{max-width:780px;margin:0 auto}.preparation-article>a{display:inline-block;min-height:44px;padding:10px 0;font-size:14px;color:#252525;text-underline-offset:4px}.preparation-article .preparation-category{font-size:13px;color:#62625f;margin:22px 0 10px}.preparation-article h3{font-size:clamp(27px,3.2vw,36px);font-weight:500;line-height:1.15;letter-spacing:-.025em;margin:0 0 18px}.preparation-article>p{font-size:17px;line-height:1.6;margin:0}.preparation-article ol{padding-inline-start:25px;margin:25px 0}.preparation-article li{font-size:16px;line-height:1.6;padding-inline-start:5px;margin-bottom:16px}.preparation-article .preparation-article-note{font-size:14px;color:#62625f;border-top:1px solid #d2d2ce;padding-top:18px;margin-bottom:18px}.preparation-guides a:focus-visible,.preparation-guides summary:focus-visible{outline:3px solid #252525;outline-offset:4px}.preparation-guides [hidden]{display:none!important}
 .office-research-review{display:none!important}body.discussion-view .office-research-review{display:block!important}
 @media(max-width:740px){.preparation-guides{padding:36px 18px}.preparation-heading{display:block;margin-bottom:24px}.preparation-heading p{margin-top:15px;max-width:none}.preparation-list{grid-template-columns:minmax(0,1fr)}.preparation-guide{padding:18px 0}.preparation-guide a{font-size:18px}.preparation-article>p{font-size:16px}}
+
+.preparation-intro-art{display:none}
+.preparation-page-mode #preparation .preparation-heading{display:flex;align-items:center;gap:48px;margin-bottom:32px}
+.preparation-page-mode #preparation .preparation-heading>div{flex:1;width:auto;min-width:0}
+.preparation-page-mode #preparation .preparation-intro{font-size:16px;line-height:1.55;max-width:60ch;margin:18px 0 0}
+.preparation-page-mode #preparation .preparation-intro-art{display:block;flex:0 0 240px;margin:0;max-width:28%;background:#f4f4f4;border-radius:12px;overflow:hidden}
+.preparation-intro-art img{display:block;width:100%;height:auto;max-height:170px;object-fit:contain}
+@media(max-width:740px){.preparation-page-mode #preparation .preparation-heading{display:block;margin-bottom:26px}.preparation-page-mode #preparation .preparation-heading h2{font-size:30px}.preparation-page-mode #preparation .preparation-intro{font-size:15px;line-height:1.5;margin-top:16px}.preparation-page-mode #preparation .preparation-intro-art{width:144px;max-width:none;margin-top:18px}.preparation-intro-art img{max-height:90px}}
 @media print{.preparation-list{grid-template-columns:repeat(2,minmax(0,1fr))}.preparation-more{display:block}.preparation-article>a{display:none}}
 
 </style><script type="module" id="preparation-guides-script">
@@ -816,8 +824,8 @@ body:not(.preparation-page-mode) #preparation .preparation-home,body:not(.prepar
 (() => {
  const button=document.getElementById('header-request'),hero=document.getElementById('main'),dialog=document.getElementById('request-dialog');if(!button||!hero||!dialog)return;
  let restoreFloatingFocus=false;button.addEventListener('click',event=>{if(event.isTrusted)restoreFloatingFocus=true;});
- function floating(){const pastHero=document.body.classList.contains('preparation-page-mode')||hero.getBoundingClientRect().bottom<=0;const plan=document.getElementById('plan')?.getBoundingClientRect(),inPlanner=plan&&plan.top<innerHeight&&plan.bottom>0;button.hidden=!pastHero||dialog.open||inPlanner;}
- function route(){const prep=location.hash==='#preparation'||location.hash.startsWith('#guide/');document.body.classList.toggle('preparation-page-mode',prep);document.querySelector('nav.nav a[href$="#home"]')?.setAttribute('aria-current',prep?'false':'page');document.querySelector('nav.nav a[href="#preparation"]')?.setAttribute('aria-current',prep?'page':'false');floating();if(!prep){requestAnimationFrame(()=>{const hash=location.hash;if(hash==='#home'){window.scrollTo({top:0,behavior:'auto'});floating();}else if(hash.startsWith('#answer/'))document.getElementById('faq-'+hash.slice(8))?.scrollIntoView({block:'center'});else if(!['#office','#private'].includes(hash)&&hash.length>1)document.getElementById(hash.slice(1))?.scrollIntoView({block:'start'});});}}
+ function floating(){const preparation=document.body.classList.contains('preparation-page-mode'),pastHero=hero.getBoundingClientRect().bottom<=0;const plan=document.getElementById('plan')?.getBoundingClientRect(),inPlanner=plan&&plan.top<innerHeight&&plan.bottom>0;button.hidden=preparation||!pastHero||dialog.open||inPlanner;}
+ function route(){const prep=location.hash==='#preparation'||location.hash.startsWith('#guide/');document.body.classList.toggle('preparation-page-mode',prep);document.querySelector('nav.nav a[href$="#home"]')?.setAttribute('aria-current',prep?'false':'page');document.querySelector('nav.nav a[href="#preparation"]')?.setAttribute('aria-current',prep?'page':'false');floating();requestAnimationFrame(()=>{const hash=location.hash;if(hash==='#preparation'||hash.startsWith('#guide/')){window.scrollTo({top:0,behavior:'instant'});floating();}else if(hash==='#home'){window.scrollTo({top:0,behavior:'instant'});floating();}else if(hash.startsWith('#answer/'))document.getElementById('faq-'+hash.slice(8))?.scrollIntoView({block:'center'});else if(!['#office','#private'].includes(hash)&&hash.length>1)document.getElementById(hash.slice(1))?.scrollIntoView({block:'start'});});}
  dialog.addEventListener('close',()=>{floating();if(restoreFloatingFocus){if(!button.hidden)button.focus();else (document.getElementById('hero-plan')||document.getElementById('open-request'))?.focus();restoreFloatingFocus=false;}});
  new IntersectionObserver(floating,{threshold:0}).observe(hero);new MutationObserver(floating).observe(dialog,{attributes:true,attributeFilter:['open']});window.addEventListener('hashchange',route);window.addEventListener('resize',floating);window.addEventListener('scroll',floating,{passive:true});route();
 })();
@@ -854,14 +862,14 @@ body:not(.preparation-page-mode) #preparation .preparation-home,body:not(.prepar
 @media(min-width:741px){.journey-block{padding-top:20px;padding-bottom:20px}.journey-block .journey-heading{margin-bottom:10px}.oi-stage{min-height:64px}.oi-interaction{padding:15px}}
 
 /* Home opening occupies the whole visible window; service pages keep their own layout. */
-body:not(.service-page)>.page{min-height:calc(100svh - 20px);display:flex;flex-direction:column}
-body:not(.service-page)>.page>.site-header{flex:none}
-body:not(.service-page)>.page>#main.hero{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:14px}
-body:not(.service-page)>.page>#main .eyebrow{margin:0}
-body:not(.service-page)>.page>#main .composition{width:100%;flex:none;margin:0 auto}
+body:not(.service-page):not(.preparation-page-mode)>.page{min-height:calc(100svh - 20px);display:flex;flex-direction:column}
+body:not(.service-page):not(.preparation-page-mode)>.page>.site-header{flex:none}
+body:not(.service-page):not(.preparation-page-mode)>.page>#main.hero{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:14px}
+body:not(.service-page):not(.preparation-page-mode)>.page>#main .eyebrow{margin:0}
+body:not(.service-page):not(.preparation-page-mode)>.page>#main .composition{width:100%;flex:none;margin:0 auto}
 @media(max-width:740px){
- body:not(.service-page)>.page{min-height:calc(100svh - 10px)}
- body:not(.service-page)>.page>#main.hero{gap:10px}
+ body:not(.service-page):not(.preparation-page-mode)>.page{min-height:calc(100svh - 10px)}
+ body:not(.service-page):not(.preparation-page-mode)>.page>#main.hero{gap:10px}
 }
 
 </style>
@@ -1406,7 +1414,7 @@ body{margin:0;background:#fff}#moveit-stages-preview{color-scheme:light}#moveit-
 </section>
 
 <section class="preparation-guides" id="preparation" aria-labelledby="preparation-title">
-  <div class="preparation-heading"><div><a class="preparation-home" href="#home">← На главную</a><h2 id="preparation-title" tabindex="-1">Подготовка к переезду</h2><a id="preparation-show-all" class="preparation-more-link" href="#preparation" aria-label="Ещё о переезде: все советы и поиск">Ещё о переезде <span aria-hidden="true">↗</span></a><p class="preparation-intro">Начните с перечня вещей и правил обоих адресов. Решите, какую подготовку берёте на себя, а что хотите поручить Move IT.</p><p class="preparation-intro">Ниже — инструкции о вещах, мебели, документах и работе офиса. Найдите нужную тему через поиск или выберите статью.</p></div></div>
+  <div class="preparation-heading"><div><a class="preparation-home" href="#home">← На главную</a><h2 id="preparation-title" tabindex="-1">Подготовка к переезду</h2><a id="preparation-show-all" class="preparation-more-link" href="#preparation" aria-label="Ещё о переезде: все советы и поиск">Ещё о переезде <span aria-hidden="true">↗</span></a><p class="preparation-intro">Собрали и продолжаем пополнять полезные материалы о переезде. Здесь вы найдёте советы по упаковке вещей, подготовке мебели, документов и организации переезда.</p></div><figure class="preparation-intro-art"><img src="assets/gallery/planning.svg" alt="План подготовки к переезду и собранные коробки" width="640" height="400"></figure></div>
   <div id="preparation-index">
     <form class="preparation-search" id="preparation-search-form" role="search"><label for="preparation-search">Найти на сайте</label><div class="preparation-search-line"><input type="search" id="preparation-search" placeholder="Например, картина, мебель или документы" autocomplete="off" aria-controls="preparation-search-results" aria-describedby="preparation-search-help"><button type="submit">Найти</button><button type="button" id="preparation-search-clear" hidden>Сбросить</button></div><p id="preparation-search-help">Ищем в статьях, ответах на вопросы и услугах Move IT.</p></form>
     <p id="preparation-search-status" class="preparation-search-status" role="status" aria-live="polite"></p>
@@ -1421,6 +1429,12 @@ body{margin:0;background:#fff}#moveit-stages-preview{color-scheme:light}#moveit-
   <noscript><p><a href="prototype-v2.html#guides">Открыть прежнюю библиотеку из 13 инструкций</a>.</p></noscript>
 </section>
 <footer class="site-footer" id="site-footer"><div><a class="footer-brand" href="#home" aria-label="Move IT — на главную">MOVE IT.</a><p>Квартирные и офисные переезды<br>Москва и Московская область</p></div><nav aria-label="Разделы в подвале"><a href="apartment.html">Квартирный переезд</a><a href="office.html?task=office">Офисный переезд</a><a href="#preparation">Подготовка к переезду</a><a href="#customer-reviews">Отзывы</a></nav><div class="footer-contact"><a class="footer-phone" href="tel:+74953624905">+7 (495) 362-49-05</a><a href="mailto:info@moveit.su">info@moveit.su</a><p>Красноказарменная улица, 19, Москва</p></div><p class="footer-note">Прототип для обсуждения. Формы показывают сценарий обращения и не отправляют заявки.</p></footer>
+
+
+
+
+
+
 
 
 
