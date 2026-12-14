@@ -1,6 +1,7 @@
 /* The extra two conditions already exist in the prototype; show them in the hero strip. */
 (()=>{
  const hero=document.querySelector('#main'),facts=hero?.querySelector('.facts');if(!facts)return;
+ hero.querySelector('.hero-social-proof')?.remove();
  const originalParent=facts.parentNode,originalNext=facts.nextSibling;
  function update(){
   if(document.body.dataset.heroConcept!=='boxes'){facts.querySelectorAll('[data-reference-fact]').forEach(x=>x.remove());originalParent.insertBefore(facts,originalNext?.parentNode===originalParent?originalNext:null);return;}
