@@ -1,33 +1,63 @@
-/* Feedback 14.12: preserve the existing routes and brand; give the benefits
- * a stronger vertical selector, a scene-based contact ribbon and a distinct fleet section. */
+/* Apple Design: direct, interruptible feedback. Existing brand and saved plans. */
 (()=>{
  'use strict';
  const base=new URL('.',document.currentScript.src),assets=new URL('../',base);
- const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('feedback.css?v=feedback1',base);document.head.append(css);
- const renderScene=state=>window.moveitSceneIllustration?.({stage:'prepare',preparation:'company',...state},38)||'';
- const photos={prepare:'hero-photo-concepts/photos/packing.jpg',transport:'moving-photo-picks/loading-5025669.jpg',place:'hero-photo-concepts/photos/home-alternative.jpg',manager:'moving-photo-picks/team-4487512.jpg'};
- const photo=(key,alt)=>`<img src="${new URL(photos[key],assets)}" alt="${alt}" loading="lazy">`;
- let current='';
- const benefits=document.querySelector('#service-conditions-content');
+ const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('feedback.css?v=apple-final',base);document.head.append(css);
+ const illustration=state=>window.moveitSceneIllustration?.({stage:'prepare',preparation:'company',...state},38)||'';
+ const paths={prepare:'hero-photo-concepts/photos/packing.jpg',transport:'moving-photo-picks/loading-5025669.jpg',place:'hero-photo-concepts/photos/home-alternative.jpg',manager:'moving-photo-picks/team-4487512.jpg'};
+ const photo=(key,alt)=>`<img src="${new URL(paths[key],assets)}" alt="${alt}" loading="lazy">`;
+ const svg=body=>`<svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${body}</svg>`;
+ const serviceArt={
+  private:svg('<ellipse cx="208" cy="204" rx="143" ry="17" fill="#dedbd7"/><path d="m37 165 168-72 159 78-165 58Z" fill="#ece3d8"/><path d="M37 165V43L205 7v86Z" fill="#f1eee9"/><path d="M205 7 364 54v117L205 93Z" fill="#faf7f3"/><path d="m65 57 88-20v67l-88 32Z" fill="#c5d7db"/><path d="M109 48v72M65 93l88-26" stroke="#fff" stroke-width="5"/><rect x="108" y="111" width="185" height="74" rx="13" fill="#b72432"/><rect x="110" y="87" width="181" height="55" rx="14" fill="#d93a46"/><rect x="117" y="131" width="78" height="35" rx="7" fill="#f26970"/><rect x="204" y="131" width="78" height="35" rx="7" fill="#f26970"/><rect x="96" y="113" width="24" height="66" rx="9" fill="#cf2d3b"/><rect x="281" y="113" width="24" height="66" rx="9" fill="#cf2d3b"/><path d="M119 184v11m163-11v11" stroke="#584d47" stroke-width="7"/><path d="M329 153V75" stroke="#928a81" stroke-width="5"/><path d="m310 77 10-33h23l10 33Z" fill="#d2c0a8"/><ellipse cx="330" cy="157" rx="17" ry="5" fill="#b9ada0"/>'),
+  office:svg('<ellipse cx="207" cy="207" rx="150" ry="16" fill="#dedfe1"/><path d="m27 169 175-82 174 83-177 62Z" fill="#e4e8ec"/><path d="M27 169V47L202 7v80Z" fill="#edf1f4"/><path d="M202 7 376 48v122L202 87Z" fill="#f8fafb"/><path d="m54 56 118-25v61L54 136Z" fill="#c8d9e4"/><path d="M112 43v71" stroke="#fff" stroke-width="5"/><g fill="#bdc5cc"><rect x="76" y="140" width="7" height="57"/><rect x="193" y="140" width="7" height="57"/><rect x="221" y="127" width="7" height="59"/><rect x="337" y="127" width="7" height="59"/></g><rect x="64" y="130" width="148" height="15" rx="4" fill="#d7c9b7"/><rect x="210" y="115" width="142" height="15" rx="4" fill="#e1d4c2"/><g fill="#343c44"><rect x="105" y="73" width="63" height="46" rx="4"/><rect x="253" y="58" width="62" height="45" rx="4"/></g><g fill="#a7c1d1"><rect x="111" y="79" width="51" height="33" rx="2"/><rect x="259" y="64" width="50" height="32" rx="2"/></g><path d="M136 119v11m148-27v12" stroke="#5e6871" stroke-width="5"/><g fill="#cf3040"><rect x="112" y="154" width="49" height="36" rx="8"/><rect x="259" y="139" width="49" height="36" rx="8"/></g><path d="M136 190v20m148-35v20" stroke="#606971" stroke-width="5"/>'),
+  archive:svg('<ellipse cx="200" cy="211" rx="132" ry="14" fill="#ddd"/><rect x="81" y="32" width="238" height="178" rx="10" fill="#ded7cf"/><path d="M81 91h238M81 151h238" stroke="#b7ada2" stroke-width="5"/>'+[0,1,2].map(row=>[0,1,2,3,4,5].map(col=>`<rect x="${95+col*35}" y="${40+row*59}" width="25" height="43" rx="3" fill="${(col+row)%3===0?'#ca3340':'#faf5ed'}"/><rect x="${101+col*35}" y="${65+row*59}" width="13" height="6" fill="#d9cfc3"/>`).join('')).join(''))
+ };
+ const directionIcons={
+  private:svg('<path d="m58 106 142-88 142 88v113H58Z" fill="#f2e9df"/><path d="m44 106 156-97 156 97" fill="none" stroke="#b79c87" stroke-width="13" stroke-linejoin="round"/><rect x="110" y="124" width="181" height="66" rx="12" fill="#cf3040"/><rect x="111" y="108" width="178" height="46" rx="10" fill="#e2555f"/><path d="M109 146v52m181-52v52" stroke="#af2734" stroke-width="16"/>'),
+  office:svg('<rect x="70" y="17" width="260" height="214" rx="13" fill="#e4ebf0"/>'+[0,1,2].map(y=>[0,1,2].map(x=>`<rect x="${100+x*74}" y="${41+y*57}" width="49" height="35" rx="3" fill="${y===1&&x===1?'#cf3040':'#adc1d0'}"/>`).join('')).join('')+'<rect x="177" y="191" width="46" height="40" fill="#718596"/>')
+ };
+ const benefitArt={
+  manager:svg('<ellipse cx="205" cy="213" rx="128" ry="14" fill="#e4e4e8"/><g transform="translate(104 15) rotate(-8 94 103)"><rect x="7" y="5" width="170" height="203" rx="26" fill="#d3d6dc"/><rect width="170" height="203" rx="26" fill="#fafafa" stroke="#d9d9de" stroke-width="2"/><rect x="49" y="10" width="74" height="7" rx="4" fill="#d8dae0"/><rect x="18" y="34" width="134" height="36" rx="11" fill="#f1f1f5"/><rect x="18" y="80" width="134" height="36" rx="11" fill="#f1f1f5"/><rect x="18" y="126" width="134" height="36" rx="11" fill="#fff0ef"/><g fill="#414149" font-family="Arial,sans-serif" font-size="15"><text x="34" y="58">Адреса</text><text x="34" y="104">Время</text><text x="34" y="150">Работы</text></g><circle cx="86" cy="182" r="13" fill="#cf2d35"/><path d="m80 181 5 5 8-10" fill="none" stroke="#fff" stroke-width="2.5"/></g>'),
+  estimate:svg('<ellipse cx="207" cy="213" rx="139" ry="14" fill="#e4e4e8"/><g transform="translate(76 23) rotate(-7 126 90)"><rect x="7" y="6" width="254" height="176" rx="13" fill="#dbdde3"/><rect width="254" height="176" rx="13" fill="#fff" stroke="#e2e2e6"/><rect x="23" y="23" width="97" height="10" rx="5" fill="#cf2d35"/>'+['Работы','Транспорт','Материалы'].map((t,i)=>`<path d="M23 ${58+i*36}h207" stroke="#eeeef1"/><circle cx="31" cy="${75+i*36}" r="5" fill="#e3e4ea"/><text x="48" y="${80+i*36}" fill="#45454d" font-family="Arial,sans-serif" font-size="17">${t}</text>`).join('')+'</g>')
+ };
+ const copies={
+  manager:['Состав работ, время и адреса согласуете с одним менеджером.',['Один контакт по вашему заказу.','Доступ и порядок работ согласуем заранее.','Для крупного объекта — осмотр, смета и бригадир.']],
+  time:['Автомобиль выделяется только под ваш переезд.',['Другие заказы в машину не добавляем.','Кузов и число рейсов подбираем по вещам.','Учитываем подъезд, лифты и время доступа.']],
+  care:['Упаковку можно поручить нам, выполнить самим или разделить.',['При упаковке Move IT доступно страхование: стоимость и условия согласуются.','Самостоятельно упакованные вещи компания не страхует.','Разборку, сборку и распаковку мебели выбираете вы.']],
+  estimate:['Согласуем работы, транспорт и упаковочные материалы.',['Оплата почасовая; состав работ виден до заказа.','Материалы согласуются отдельно.','Крупные объекты и такелаж рассчитываются индивидуально.']]
+ };
+ const benefits=document.getElementById('service-conditions-content');
  benefits.querySelectorAll('.at-panel').forEach(panel=>{const media=document.createElement('div');media.className='feedback-benefit-media';media.setAttribute('aria-hidden','true');panel.append(media);});
+ const list=benefits.querySelector('[role=tablist]'),marker=document.createElement('span');marker.className='apple-selection';marker.setAttribute('aria-hidden','true');list.prepend(marker);
+ let y=0,velocity=0,target=0,frame=0,lastTime=0,initialized=false;
+ function tick(time){const dt=Math.min((time-lastTime)/1000||.016,.032);lastTime=time;const omega=20;velocity+=(-omega*omega*(y-target)-2*omega*velocity)*dt;y+=velocity*dt;marker.style.transform=`translateY(${y}px)`;if(Math.abs(y-target)<.15&&Math.abs(velocity)<.2){y=target;velocity=0;marker.style.transform=`translateY(${y}px)`;frame=0;}else frame=requestAnimationFrame(tick);}
+ function moveMarker(snap=false){const tab=list.querySelector('[aria-selected=true]');if(!tab)return;const a=list.getBoundingClientRect(),b=tab.getBoundingClientRect();target=b.top-a.top;marker.style.left=(b.left-a.left)+'px';marker.style.width=b.width+'px';marker.style.height=b.height+'px';if(!initialized||snap||matchMedia('(prefers-reduced-motion: reduce)').matches){cancelAnimationFrame(frame);frame=0;y=target;velocity=0;marker.style.transform=`translateY(${y}px)`;initialized=true;}else if(!frame){lastTime=performance.now();frame=requestAnimationFrame(tick);}}
+ new MutationObserver(()=>moveMarker()).observe(list,{subtree:true,attributes:true,attributeFilter:['aria-selected']});new ResizeObserver(()=>moveMarker(true)).observe(list);
+ list.addEventListener('pointerdown',event=>event.target.closest('[role=tab]')?.classList.add('apple-press'));
+ const release=()=>list.querySelectorAll('.apple-press').forEach(tab=>tab.classList.remove('apple-press'));window.addEventListener('pointerup',release);window.addEventListener('pointercancel',release);
  const ribbon=document.querySelector('.quote-ribbon'),ribbonArt=document.createElement('div');ribbonArt.className='feedback-ribbon-art';ribbonArt.setAttribute('aria-hidden','true');ribbon.prepend(ribbonArt);
  const fleet=document.createElement('section');fleet.id='our-vehicles';fleet.className='feedback-fleet';fleet.setAttribute('aria-labelledby','fleet-title');
- fleet.innerHTML='<div class="feedback-fleet-heading"><h2 id="fleet-title">Наши машины</h2><p>Подберём кузов под ваши вещи и маршрут. В машине — только ваш заказ.</p></div><div class="feedback-fleet-list">'+[['Компактный кузов','Когда вещей немного'],['Удлинённый кузов','Для длинной мебели'],['Вместительный кузов','Для офиса и большого объёма']].map(([title,text],i)=>`<article><div class="feedback-fleet-art" data-fleet-art="${i}"></div><div><h3>${title}</h3><p>${text}</p></div></article>`).join('')+'</div><p class="feedback-fleet-note">Иллюстративные варианты кузова. Конкретную машину, вместимость и число рейсов согласуем при расчёте.</p>';
- document.querySelector('#customer-reviews').before(fleet);
- const transportExamples=document.querySelector('#at-panel-time .vehicle-examples');if(transportExamples){const examples=[...transportExamples.querySelectorAll('svg')];fleet.querySelectorAll('[data-fleet-art]').forEach((slot,i)=>{if(examples[i])slot.append(examples[i].cloneNode(true));});transportExamples.remove();}
- const fleetOption=document.createElement('option');fleetOption.value='our-vehicles';fleetOption.textContent='Наши машины';document.querySelector('#site-section').append(fleetOption);
- const libraryLink=document.querySelector('.site-footer-links')||document.querySelector('footer nav');
- if(libraryLink){const a=document.createElement('a');a.href='#our-vehicles';a.textContent='Наши машины';libraryLink.append(a);}
+ fleet.innerHTML='<div class="feedback-fleet-heading"><h2 id="fleet-title">Наши машины</h2><p>Подберём автомобиль под объём вещей, габариты мебели и подъезд к зданию.</p></div><figure class="apple-fleet-photo">'+photo('transport','Фотография грузового фургона с открытым кузовом во время погрузки')+'<figcaption><strong>Машина только под ваш заказ</strong><span>Маршрут и число рейсов согласуем под ваш переезд.</span></figcaption></figure><p class="feedback-fleet-note">На фотографии — пример автомобиля для переезда. Конкретную машину и вместимость согласуем при расчёте.</p>';
+ document.getElementById('customer-reviews').before(fleet);benefits.querySelector('.vehicle-examples')?.remove();
+ const fleetOption=document.createElement('option');fleetOption.value='our-vehicles';fleetOption.textContent='Наши машины';document.getElementById('site-section').append(fleetOption);
+ function staticSetup(){
+  document.querySelector('.project-case-preview')?.remove();
+  const marquee=document.getElementById('client-marquee'),track=marquee?.querySelector('.client-track'),names=track?.querySelector('.client-names');
+  if(track&&names&&!track.querySelector('.apple-client-copy')){track.querySelectorAll('.client-copy').forEach(n=>n.remove());const copy=names.cloneNode(true);copy.classList.add('apple-client-copy');copy.setAttribute('aria-hidden','true');track.append(copy);marquee.classList.add('apple-marquee');}
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',staticSetup,{once:true});else staticSetup();
+ let current='';
  function refresh(){
-  const state=window.__siteDesignState||{},isPhoto=document.body.dataset.visualKind==='photo';
-  const signature=state.direction+'|'+isPhoto;if(current===signature)return;current=signature;
-  const version={impeccable:'1',taste:'2',hallmark:'3'}[state.direction]||'1';document.body.dataset.feedbackVersion=version;
+  const state=window.__siteDesignState||{},isPhoto=document.body.dataset.visualKind==='photo',signature=state.direction+'|'+isPhoto;if(current===signature)return;current=signature;
+  document.body.dataset.feedbackVersion={impeccable:'1',taste:'2',hallmark:'3'}[state.direction]||'1';
   document.querySelectorAll('#site-direction option').forEach((o,i)=>o.textContent='Версия '+(i+1));
-  document.querySelector('#move-types-title').textContent='Мы организуем переезды';document.querySelector('#conditions-title').textContent='Наши преимущества';document.querySelector('#customer-reviews-title').textContent='Наши отзывы';
+  for(const [id,text]of Object.entries({'move-types-title':'Мы организуем переезды','conditions-title':'Наши преимущества','customer-reviews-title':'Наши отзывы','clients-title':'Нам доверяли переезды'}))document.getElementById(id).textContent=text;
   document.querySelectorAll('#site-section option').forEach(o=>{if(o.value==='service-conditions')o.textContent='Преимущества';});
-  benefits.querySelectorAll('.at-panel').forEach(panel=>{const kind=panel.id.replace('at-panel-',''),stage=kind==='time'?'transport':'prepare';panel.querySelector('.feedback-benefit-media').innerHTML=isPhoto?photo(kind==='manager'?'manager':stage,'Реальная фотография работ по переезду'):renderScene({stage,office:kind==='manager'||kind==='estimate'});});
-  ribbonArt.innerHTML=isPhoto?photo('transport','Погрузка вещей в автомобиль'):renderScene({stage:'transport'});
-  document.querySelector(`button[data-rail-style="${version==='2'?'light':version==='3'?'line':'solid'}"]`)?.click();
+  benefits.querySelectorAll('.at-panel').forEach(panel=>{const kind=panel.id.replace('at-panel-',''),[intro,facts]=copies[kind];panel.querySelector('.at-intro').textContent=intro;panel.querySelectorAll('.at-facts p').forEach((p,i)=>{if(facts[i])p.textContent=facts[i];});panel.querySelector('.feedback-benefit-media').innerHTML=isPhoto?photo(kind==='manager'?'manager':kind==='time'?'transport':'prepare','Фотография работ по переезду'):benefitArt[kind]||illustration({stage:kind==='time'?'transport':'prepare'});});
+  ribbonArt.innerHTML=isPhoto?photo('transport','Погрузка вещей в автомобиль'):illustration({stage:'transport'});
+  document.querySelectorAll('a.direction-choice[data-direction]').forEach(link=>{const privateMove=link.dataset.direction==='private',key=privateMove?'private':'office';if(!link.querySelector('.apple-direction-icon'))link.innerHTML=`<span class="apple-direction-icon">${directionIcons[key]}</span><span><strong>${privateMove?'Квартира':'Офис'}</strong><small>${privateMove?'Мебель и личные вещи':'Рабочие места и документы'}</small></span>`;});
+  document.querySelectorAll('[data-service-link]').forEach(link=>{const key=link.dataset.serviceLink,art=link.querySelector('.type-art');if(!art||!serviceArt[key])return;art.innerHTML=isPhoto?photo(key==='private'?'place':key==='office'?'manager':'prepare',key==='private'?'Коробки и вещи во время квартирного переезда':'Работы при переезде'):serviceArt[key];});
+  moveMarker(true);
  }
  window.addEventListener('site-design-change',()=>{current='';refresh();});refresh();
 })();
