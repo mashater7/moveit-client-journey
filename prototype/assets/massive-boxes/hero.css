@@ -81,3 +81,10 @@ body[data-site-lab][data-restored][data-hero-concept=boxes-center] #main #restor
  body[data-site-lab][data-restored][data-hero-concept=boxes-center] #main .image-collage{order:5!important;width:calc(100% + 40px)!important;height:220px!important;min-height:0!important;margin:22px -20px 0!important}
  body[data-site-lab][data-restored][data-hero-concept=boxes-center] #main #restored-picture{width:180%!important;left:-40%!important}
 }
+
+/* Generated, art-directed foreground: give the packed belongings enough visible area. */
+body[data-site-lab][data-restored][data-hero-concept=boxes-center] #main .hint{display:none!important}
+body[data-site-lab][data-restored][data-hero-concept=boxes-center] #main .facts{margin-top:16px!important}
+body[data-site-lab][data-restored][data-hero-concept=boxes-center] #main .image-collage{height:clamp(280px,31vw,450px)!important;margin-top:16px!important}
+@media(min-width:741px){body[data-site-lab][data-restored][data-hero-concept=boxes-center] #main h1 :is(.big,.small){font-size:clamp(48px,5.1vw,72px)!important}}
+@media(max-width:740px){body[data-site-lab][data-restored][data-hero-concept=boxes-center] #main .image-collage{height:180px!important}}
