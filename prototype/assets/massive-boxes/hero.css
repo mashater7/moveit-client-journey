@@ -69,3 +69,15 @@ body[data-site-lab][data-restored][data-hero-concept=boxes-center] #main{padding
 body[data-site-lab][data-restored][data-hero-concept=boxes-center] #main .eyebrow{display:none!important}
 body[data-site-lab][data-restored][data-hero-concept=boxes-center] #main .image-collage{width:min(100%,1040px)!important;height:auto!important;aspect-ratio:1802/1085;margin-top:16px!important}
 @media(max-width:740px){body[data-site-lab][data-restored][data-hero-concept=boxes-center] #main .image-collage{width:calc(100% + 24px)!important;height:auto!important;min-height:230px}}
+
+/* Hallmark · centered crop: belongings emerge from the lower edge of the hero. */
+body[data-site-lab][data-restored][data-hero-concept=boxes-center] .page{min-height:0!important}
+body[data-site-lab][data-restored][data-hero-concept=boxes-center] #main{padding-bottom:0!important;flex:0 0 auto!important}
+body[data-site-lab][data-restored][data-hero-concept=boxes-center] #main .facts{order:3!important;margin:24px auto 0!important}
+body[data-site-lab][data-restored][data-hero-concept=boxes-center] #main .image-collage{order:4!important;width:calc(100% + 96px)!important;max-width:1400px!important;height:clamp(250px,25vw,360px)!important;min-height:0!important;aspect-ratio:auto!important;overflow:clip!important;margin:24px -48px 0!important}
+body[data-site-lab][data-restored][data-hero-concept=boxes-center] #main #restored-picture{position:absolute!important;top:0!important;bottom:auto!important;left:-2.5%!important;width:105%!important;height:auto!important;max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:center top!important}
+@media(max-width:740px){
+ body[data-site-lab][data-restored][data-hero-concept=boxes-center] #main .facts{order:4!important;margin:22px 0 0!important}
+ body[data-site-lab][data-restored][data-hero-concept=boxes-center] #main .image-collage{order:5!important;width:calc(100% + 40px)!important;height:220px!important;min-height:0!important;margin:22px -20px 0!important}
+ body[data-site-lab][data-restored][data-hero-concept=boxes-center] #main #restored-picture{width:180%!important;left:-40%!important}
+}
