@@ -1,0 +1,11 @@
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4 · existing brand tokens */
+.vehicle-spec-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:32px 0 22px}
+.vehicle-spec-grid article{min-width:0;padding:24px 0;border-top:1px solid var(--line,#dedede)}
+.vehicle-spec-grid h3{font-family:var(--restored-display);font-style:normal;font-size:23px;line-height:1.2;margin:0 0 22px;overflow-wrap:anywhere}
+.vehicle-specs{margin:24px 0 0;font-family:var(--hero-body,Arial,sans-serif)}
+.vehicle-specs>div{display:flex;justify-content:space-between;gap:12px;margin-top:12px}
+.vehicle-specs dt{font-size:14px;line-height:1.45;color:var(--muted,#666)}
+.vehicle-specs dd{margin:0;font-size:16px;font-weight:600;white-space:nowrap;line-height:1.3}
+.vehicle-specs .vehicle-payload{display:block;margin:0 0 24px}
+.vehicle-specs .vehicle-payload dd{font-family:var(--restored-display);font-size:42px;font-weight:var(--restored-weight);line-height:1.2;margin-top:8px}
+@media(max-width:740px){.vehicle-spec-grid{grid-template-columns:minmax(0,1fr);gap:4px}.vehicle-spec-grid article{padding:22px 0}.vehicle-specs .vehicle-payload dd{font-size:36px}}

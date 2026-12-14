@@ -4,7 +4,7 @@
  hero.querySelector('.hero-social-proof')?.remove();
  const originalParent=facts.parentNode,originalNext=facts.nextSibling;
  function update(){
-  if(document.body.dataset.heroConcept!=='boxes'){facts.querySelectorAll('[data-reference-fact]').forEach(x=>x.remove());originalParent.insertBefore(facts,originalNext?.parentNode===originalParent?originalNext:null);return;}
+  if(!document.body.dataset.heroConcept?.startsWith('boxes')){facts.querySelectorAll('[data-reference-fact]').forEach(x=>x.remove());originalParent.insertBefore(facts,originalNext?.parentNode===originalParent?originalNext:null);return;}
   hero.append(facts);
   if(facts.querySelector('[data-reference-fact]'))return;
   for(const text of ['Упаковка по вашему выбору','Почасовой расчёт']){
