@@ -7,7 +7,8 @@ body.service-page .continuation>section h2{font-family:var(--restored-display,Ar
 .service-benefit-grid>article{counter-increment:benefit;min-width:0;background:#f5f5f7;border-radius:24px;padding:28px}
 .service-benefit-grid>article::before{content:counter(benefit,decimal-leading-zero);display:block;color:#cf2d35;font:600 13px/1 Arial,sans-serif;margin-bottom:24px}
 .service-benefit-grid>article:last-child{grid-column:1/-1}
-body.service-page .service-benefit-grid>article:first-child{grid-column:auto;display:block}
+body.service-page .service-benefit-grid>article:first-child{grid-column:auto;display:block;padding:28px!important}
+body.service-page .service-benefit-grid>article:first-child h3{font:600 23px/1.2 Arial,sans-serif;margin:0 0 14px;max-width:36ch}
 .service-benefit-grid h3{font:600 23px/1.2 Arial,sans-serif;margin:0 0 14px;max-width:36ch;color:#25252a}
 .service-benefit-grid p{font:16px/1.65 Arial,sans-serif;color:#62626b;margin:0;max-width:72ch}
 body.service-page .continuation>.service-estimate-section{padding-block:24px}
@@ -42,4 +43,4 @@ body.service-page .service-transport-photo{margin:0 0 22px;border-radius:24px;ov
 body.service-page .quote-ribbon-message-inner>h3{max-width:640px}
 body.service-page .feedback-ribbon-art{pointer-events:none}
 @media(max-width:850px){body.service-page .continuation>section{padding:44px 24px}.service-benefit-grid>article{padding:24px}.service-benefit-grid h3{font-size:21px}body.service-page .service-contact{display:block}.service-contact-actions{align-items:flex-start;margin-top:22px}body.service-page .transport-grid{grid-template-columns:1fr}}
-@media(max-width:560px){body.service-page .continuation>section{padding:36px 18px}.service-benefit-grid,.service-guides-grid{grid-template-columns:1fr}.service-benefit-grid>article{padding:24px 22px;border-radius:20px}.service-benefit-grid>article:last-child{grid-column:auto}.service-benefit-grid h3{font-size:21px}.service-benefit-grid p{font-size:15px}.service-contact-actions{align-items:stretch}.service-contact-actions button{max-width:100%}body.service-page .quote-ribbon .feedback-ribbon-art{margin:0 auto}}
+@media(max-width:560px){body.service-page .continuation>section{padding:36px 18px}.service-benefit-grid,.service-guides-grid{grid-template-columns:1fr}.service-benefit-grid>article{padding:24px 22px;border-radius:20px}body.service-page .service-benefit-grid>article:first-child{padding:24px 22px!important}body.service-page .service-benefit-grid>article:first-child h3{font-size:21px}.service-benefit-grid>article:last-child{grid-column:auto}.service-benefit-grid h3{font-size:21px}.service-benefit-grid p{font-size:15px}.service-contact-actions{align-items:stretch}.service-contact-actions button{max-width:100%}body.service-page .quote-ribbon .feedback-ribbon-art{margin:0 auto}}
