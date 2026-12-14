@@ -7,7 +7,7 @@
 (() => {
  'use strict';
  const base = new URL('.', document.currentScript.src);
- const styleURL = new URL('scene-planner.css', base).href;
+ const styleURL = new URL('scene-planner.css?v=feedback1', base).href;
  const stages = ['prepare','transport','place'];
  const labels = ['Подготовка','Перевозка','На новом месте'];
  const escape = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -39,8 +39,8 @@
    cube(41,59,.4,100,69,1,'#d6e0df');cube(87,59,2,5,69,3,'#fffaf4');cube(41,91,2,100,4,3,'#fffaf4');
    cube(190,86,1,71,47,2,'#e4d9cd');cube(199,95,4,52,29,1,'#d23b43');
    const placed=state.stage==='place',assembled=placed?state.assembly:!state.disassembly;
-   if(state.office){desk(32,65,assembled);desk(174,65,assembled);shelf(26,4);box(211,183,38);box(256,177,32);if(state.marking)cube(215,14,222,17,10,1,'#d43840');}
-   else{sofa(160,30,assembled);shelf(22,7);cube(156,0,151,93,3,64,'#d4c6b9');cube(181,5,164,48,34,30,'#e7d7c4');plant(285,16);}
+   if(state.office){desk(32,65,assembled);desk(174,65,assembled);shelf(26,4);box(211,183,38);box(256,177,32);if(state.marking)cube(215,14,222,17,10,1,'#d43840');if(placed&&!state.unpacking){cube(31,69,64,98,36,56,'#ebe9e5');cube(173,69,64,98,36,56,'#ebe9e5');}}
+   else{sofa(160,30,assembled);shelf(22,7);cube(156,0,151,93,3,64,'#d4c6b9');cube(181,5,164,48,34,30,'#e7d7c4');plant(285,16);if(placed&&!state.unpacking)cube(158,8,28,110,63,64,'#e9e5e1');}
    const packed=state.preparation==='company'||state.preparation==='self'||state.preparation==='partial';
    if(packed||placed){box(33,183,42);box(38,187,33,35);box(92,208,34);if(state.preparation==='company')box(109,157,31);if(state.preparation==='partial')box(131,225,25);}
    else{cube(28,0,185,63,7,44,'#c5a787');cube(41,7,193,17,22,13,'#e4d9cc');cube(66,7,201,11,30,9,'#ad3038');box(98,210,29);}
@@ -57,32 +57,33 @@
   const steps=root.querySelector(office?'.oi-stages':'.mi-stages');
   const shell=doc.createElement('div');shell.className='kp-configurator';steps.before(shell);
   const figure=doc.createElement('figure');figure.className='kp-scene';
-  figure.innerHTML='<div class="kp-scene-top"><span class="kp-stage-label"></span><span class="kp-scene-tag">Ваш выбор — на иллюстрации</span></div><div class="kp-render"></div><div class="kp-view-controls"><span>Поверните сцену</span><button type="button" data-turn="-15" aria-label="Повернуть сцену влево">↶</button><button type="button" data-turn="15" aria-label="Повернуть сцену вправо">↷</button><button type="button" data-reset-view>Исходный вид</button></div><figcaption>Пример состава работ. Это не планировка вашего помещения.</figcaption>';
+  figure.innerHTML='<div class="kp-scene-top"><span class="kp-stage-label"></span><span class="kp-scene-tag">Ваш выбор — на иллюстрации</span></div><div class="kp-render"></div><figcaption>Иллюстрация выбранных работ</figcaption>';
   const panel=doc.createElement('div');panel.className='kp-panel';shell.append(figure,panel);panel.append(steps);
   if(office){const interaction=root.querySelector('.oi-interaction');panel.append(interaction,root.querySelector('.oi-flow-controls'));}
   else panel.append(root.querySelector('.mi-detail'));
+  const reset=doc.createElement('button');reset.type='button';reset.className='kp-reset-works';reset.textContent='Сбросить работы';steps.after(reset);
+  reset.addEventListener('click',()=>{if(office)root.querySelector('.oi-reset')?.click();else doc.defaultView.postMessage({type:'moveit-reset-apartment'},'*');});
   const stageButtons=[...steps.querySelectorAll('button')];stageButtons.forEach((button,i)=>{const n=doc.createElement('span');n.className='kp-step-number';n.textContent=String(i+1).padStart(2,'0');button.prepend(n);});
-  let angle=38,last='',queued=false;
+  const angle=38;let last='',queued=false;
   function state(){
    if(office){let s={};try{s=JSON.parse(sessionStorage.getItem('moveit-office-visual-v1')||'{}')}catch{}return {...s,office:true,stage:root.dataset.stage||'prepare',preparation:document.getElementById('office-request-packing')?.value||'unknown'};}
    let s={};try{s=JSON.parse(doc.defaultView.sessionStorage.getItem('moveit-prototype-apartment-v1')||'{}')?.modelContent||{}}catch{}return {...s,stage:root.dataset.activeStage||'prepare'};
   }
   const icons=['<path d="M9 14 24 6l15 8v20l-15 9-15-9zM9 14l15 9 15-9M24 23v20M17 10l15 9v8"/>','<path d="M10 34h28M14 34V15h20v19M24 15v19M10 40h28M18 22h1m10 0h1"/>','<path d="M7 21 20 14l13 7v17l-13 7-13-7zM7 21l13 7 13-7M20 28v17M28 9h13v13M33 5v18"/>','<path d="M17 17a8 8 0 1 1 12 7c-4 2-5 4-5 8m0 6v2"/>'];
   function update(){
-   queued=false;const enabled=document.body.dataset.visualKind!=='photo';doc.documentElement.dataset.scenePlanner=enabled?'true':'false';
-   const s=state(),signature=JSON.stringify(s)+angle+enabled;
-   if(last!==signature){last=signature;figure.querySelector('.kp-render').innerHTML=scene(s,angle);figure.querySelector('.kp-stage-label').textContent=labels[stages.indexOf(s.stage)]||labels[0];shell.dataset.sceneStage=s.stage;}
+   queued=false;const isPhoto=document.body.dataset.visualKind==='photo';doc.documentElement.dataset.scenePlanner='true';
+   const s=state(),signature=JSON.stringify(s)+angle+isPhoto;
+   if(last!==signature){last=signature;const photo=s.stage==='transport'?'../moving-photo-picks/loading-5025669.jpg':s.stage==='place'?'../hero-photo-concepts/photos/home-alternative.jpg':s.preparation==='company'?'../hero-photo-concepts/photos/packing.jpg':'../moving-photo-picks/team-4487512.jpg';figure.querySelector('.kp-render').innerHTML=isPhoto?`<img class="kp-real-photo" src="${new URL(photo,base).href}" alt="Реальная фотография переезда — пример работ">`:scene(s,angle);figure.querySelector('.kp-stage-label').textContent=labels[stages.indexOf(s.stage)]||labels[0];figure.querySelector('figcaption').textContent=isPhoto?(s.stage==='place'&&s.unpacking?'В запрос добавлена распаковка мебели. Фото — пример переезда.':'Реальная фотография — пример переезда.'):s.stage==='place'?(s.unpacking?'Мебель распакована. Личные вещи остаются в коробках.':'Мебель в упаковке. Можно добавить распаковку.'):'Иллюстрация выбранных работ';shell.dataset.sceneStage=s.stage;}
    const choices=[...root.querySelectorAll(office?'.oi-packing':'.mi-choice[data-preparation]')];
    choices.forEach((choice,i)=>{if(choice.querySelector('.kp-option-icon'))return;const icon=doc.createElement('span');icon.className='kp-option-icon';icon.setAttribute('aria-hidden','true');icon.innerHTML=`<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">${icons[i%4]}</svg>`;choice.prepend(icon);});
   }
   function queue(){if(!queued){queued=true;doc.defaultView.requestAnimationFrame(update);}}
   new MutationObserver(queue).observe(root,{subtree:true,attributes:true,childList:true,attributeFilter:['data-stage','data-active-stage','aria-pressed','aria-expanded','checked']});
-  figure.addEventListener('click',e=>{const turn=e.target.closest('[data-turn]');if(turn)angle=Math.max(8,Math.min(76,angle+Number(turn.dataset.turn)));if(e.target.closest('[data-reset-view]'))angle=38;update();});
   root.addEventListener('change',queue);root.addEventListener('input',queue);window.addEventListener('site-design-change',queue);
   update();
  }
  function boot(){mount(document,true);const f=document.getElementById('apartment-journey-frame');if(f){mount(f.contentDocument);f.addEventListener('load',()=>mount(f.contentDocument));}}
- const note=document.createElement('div');note.className='kp-review-note';note.innerHTML='<strong>Примерка по видео: объёмная сцена + выбор работ</strong><a href="site-design-lab.html?visual=illustration">Исходная версия</a><a href="#plan">Посмотреть новый блок ↓</a>';document.querySelector('#site-design-controls').after(note);
+ window.moveitSceneIllustration=scene;
  const currentURL=new URL(location.href);if(!currentURL.searchParams.has('visual'))window.setSiteDesign({visual:'illustration'});
  boot();
 })();
