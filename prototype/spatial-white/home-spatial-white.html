@@ -892,15 +892,15 @@ body:not(.service-page):not(.preparation-page-mode)>.page>#main .composition{wid
 @media(max-width:740px){.oi-stage{display:flex;flex-direction:column;min-height:0;padding:16px 18px 20px}.oi-stage .oi-mini{width:100%;height:130px;margin:0 0 12px}.oi-stage strong,.oi-stage>span:last-child{align-self:stretch}.oi-stage strong{font-size:18px}.oi-stage>span:last-child{font-size:13px;margin-top:7px}}
 
 </style>
-<link rel="stylesheet" href="assets/fresh-world/fonts/manrope.css">
-<link rel="stylesheet" href="assets/home-restored/home.css">
-<link rel="stylesheet" href="assets/home-restored/sections.css">
-<link rel="stylesheet" href="assets/home-restored/directions.css">
-<link rel="stylesheet" href="assets/home-restored/spatial.css">
-<link rel="stylesheet" href="assets/home-restored/cartoon.css">
-<script>window.moveitFixedDirection='cartoon';</script><script src="assets/spatial-journey/appearance.js"></script>
-<link rel="stylesheet" href="assets/spatial-journey/journey.css">
-<link rel="stylesheet" href="assets/spatial-white/white.css">
+<link rel="stylesheet" href="assets/fresh-world/fonts/manrope.css?v=compact-v1">
+<link rel="stylesheet" href="assets/home-restored/home.css?v=compact-v1">
+<link rel="stylesheet" href="assets/home-restored/sections.css?v=compact-v1">
+<link rel="stylesheet" href="assets/home-restored/directions.css?v=compact-v1">
+<link rel="stylesheet" href="assets/home-restored/spatial.css?v=compact-v1">
+<link rel="stylesheet" href="assets/home-restored/cartoon.css?v=compact-v1">
+<script>window.moveitFixedDirection='cartoon';</script><script src="assets/spatial-journey/appearance.js?v=compact-v1"></script>
+<link rel="stylesheet" href="assets/spatial-journey/journey.css?v=compact-v1">
+<link rel="stylesheet" href="assets/spatial-white/white.css?v=compact-v1">
 <style data-public-preview>.home-preview-tools,.canvas-note{display:none!important}</style>
 </head>
 <body class="clean-review site-flow-revision visual-home-revision" data-home-preview>
@@ -1476,16 +1476,14 @@ form.addEventListener('change',()=>{error.hidden=true;form.querySelector('fields
 form.addEventListener('submit',event=>{event.preventDefault();const data=new FormData(form),kind=data.get('kind');if(!kind){error.hidden=false;form.querySelector('fieldset').setAttribute('aria-invalid','true');form.querySelector('input').focus();return;}document.querySelector('#result-kind').textContent='Направление: '+(kind==='office'?'офисный переезд':'квартирный переезд');document.querySelector('#result-task').textContent=data.get('task').trim()||'Детали предстоит уточнить с менеджером.';document.querySelector('#next-step').textContent='Далее менеджер уточнит состав работ, упаковку, время и доступ по обоим адресам. '+(kind==='office'?'Для крупного офиса предусмотрены осмотр, индивидуальная смета и план этапов.':'После уточнения задачи согласуются смета и план переезда.');form.hidden=true;result.hidden=false;result.focus();});
 document.querySelector('#edit-draft').addEventListener('click',()=>{showForm();document.querySelector('#task').focus();});
 </script>
-<script src="assets/taste-apple/vendor/three-browser.js"></script>
+<script src="assets/spatial-white/frames/manifest.js?v=compact-v1"></script>
+<script src="assets/spatial-white/player.js?v=compact-v1"></script>
 
-<script src="assets/home-restored/sections.js"></script>
-<script src="assets/home-restored/directions.js"></script>
-<script src="assets/home-restored/wizard.js"></script>
+<script src="assets/home-restored/sections.js?v=compact-v1"></script>
+<script src="assets/home-restored/directions.js?v=compact-v1"></script>
+<script src="assets/home-restored/wizard.js?v=compact-v1"></script>
 
-<script src="assets/spatial-journey/layout.js"></script>
-<script src="assets/spatial-journey/models.js"></script>
-<script src="assets/spatial-white/models.js"></script>
-<script src="assets/spatial-white/presentation.js"></script>
-<script src="assets/spatial-journey/scenes.js"></script>
+<script src="assets/spatial-journey/layout.js?v=compact-v1"></script>
+<script src="assets/spatial-white/presentation.js?v=compact-v1"></script>
 </body>
 </html>

@@ -2,6 +2,7 @@
 (()=>{
  'use strict';
  function init(host,types){
+  if(document.documentElement.hasAttribute('data-spatial-white')&&window.moveitSpatialFrames){window.moveitSpatialFrames.installFleet(host);return;}
   const T=window.THREE;if(!T)return;
   let renderer;try{renderer=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true,powerPreference:'low-power'});}catch{host.dataset.render='unavailable';return;}
   renderer.setSize(900,520);renderer.setPixelRatio(1);renderer.setClearColor(0,0);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;

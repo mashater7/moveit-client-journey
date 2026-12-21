@@ -1,5 +1,5 @@
 /* Full-page cartoon direction. Content and state stay owned by the homepage. */
-@import url('reference.css');
+@import url('reference.css?v=compact-v1');
 .cartoon-mobile-dock,.cartoon-service-controls,.cartoon-request-contact,.cartoon-quick-request,.cartoon-request-help{display:none}
 .cartoon-request-details{display:contents}
 .cartoon-request-details>summary{display:none}

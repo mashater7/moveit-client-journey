@@ -47,79 +47,88 @@ html:root[data-spatial-white][data-home-palette] body[data-home-preview].visual-
  & .client-projects .client-logos img{filter:none;max-width:180px;max-height:47px;opacity:1}
  & .client-projects .client-glavarchiv img{max-width:32px;max-height:40px}
  & .client-projects .client-glavarchiv span{color:var(--home-ink);font-size:13px}
- & #how-we-work{padding-top:85px;padding-bottom:80px;gap:0 5%;overflow:visible}
- & #how-we-work .cartoon-process-heading h2{max-width:none;font-size:clamp(38px,4.6vw,68px)}
- & #how-we-work>.journey-scene{height:min(68vh,640px);top:calc((100vh - min(68vh,640px))/2);position:sticky;align-self:start;background:#fff;border-radius:0;overflow:visible}
- & #how-we-work .cartoon-process-list{padding:0;border:0;box-shadow:none;background:#fff}
- & #how-we-work .cartoon-process-step{min-height:clamp(330px,58vh,580px);padding:36px 0;align-content:center;gap:16px;border-bottom:1px solid #eee5eb;transition:none}
- & #how-we-work .cartoon-process-step:first-child{padding-top:36px}
- & #how-we-work .cartoon-process-step h3{font-size:25px;line-height:1.3!important;max-width:22ch}
- & #how-we-work .cartoon-process-step p{font-size:16px;line-height:1.75;max-width:42ch}
- & #how-we-work .cartoon-process-check{width:32px;height:32px;margin:2px 0 0;border:1px solid #e4cdd8;background:#fff;box-shadow:inset 0 2px 0 #fff,0 3px 0 #e7dce2,0 8px 14px #471f3010}
- & #how-we-work .cartoon-process-step[data-story-active=true] h3{color:var(--home-accent)}
- & #how-we-work .cartoon-process-step[data-story-active=true] .cartoon-process-check{background:var(--home-accent);border-color:var(--home-accent);box-shadow:inset 0 1px 0 #ffffff55,0 3px 0 var(--white-key-edge),0 8px 15px #5c17331a}
- & #how-we-work .cartoon-process-step[data-story-active=true] .cartoon-process-check path{stroke:#fff}
- & #service-conditions{background:#fff;padding-top:80px}
- & #service-conditions>.direction-benefits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:55px 34px}
- & #service-conditions .benefit-card:not([data-kind=time]){display:flex;flex-direction:column;grid-column:auto;width:100%;margin:0;padding:0 0 30px!important;border:0;background:#fff;box-shadow:none}
- & #service-conditions .benefit-card:not([data-kind=time]) .benefit-visual{order:0;float:none;height:320px;min-height:320px;width:100%;margin:0 0 23px;background:#fff;align-self:stretch}
- & #service-conditions .benefit-card:not([data-kind=time]) h3{order:1;font-size:25px;line-height:1.3!important;min-height:3.9em;max-width:none;margin:0 0 18px}
- & #service-conditions .benefit-card:not([data-kind=time]) .benefit-lead{order:2;font-size:16px;line-height:1.75;max-width:none;margin:0 0 25px}
- & #service-conditions .benefit-card:not([data-kind=time]) .benefit-details{order:3;margin: auto 0 0;padding-top:14px}
- & #service-conditions .benefit-details>summary{min-height:50px;padding:12px 16px;font-size:12px}
- & #service-conditions .benefit-card[data-kind=time]{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.12fr;gap:18px 60px;order:4;padding:50px 0 20px!important;border-top:1px solid #eee5eb;border-bottom:0}
- & #service-conditions .benefit-card[data-kind=time] h3{grid-column:1;grid-row:1;font-size:34px;max-width:18ch}
- & #service-conditions .benefit-card[data-kind=time] .benefit-lead{grid-column:1;grid-row:2;font-size:16px;line-height:1.75}
+ & .journey-frame{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
+ & .spatial-fleet-frame{display:block;width:100%;height:auto;aspect-ratio:720/440;object-fit:contain}
+ & #how-we-work{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:20px 5%;height:75svh;min-height:530px;max-height:800px;padding:35px 5.5%;overflow:hidden}
+ & #how-we-work .cartoon-process-heading{grid-column:1/-1;grid-row:1;margin:0}
+ & #how-we-work .cartoon-process-heading h2{font-size:clamp(32px,3.6vw,54px);max-width:none;margin:0}
+ & #how-we-work>.journey-scene{grid-column:1;grid-row:2;position:relative;top:auto;align-self:stretch;height:100%;width:100%;margin:0;background:#fff;border-radius:0;overflow:hidden}
+ & #how-we-work .cartoon-process-list{grid-column:2;grid-row:2;display:flex;flex-direction:column;justify-content:center;gap:8px;align-self:stretch;margin:0;padding:0;border:0;background:#fff;box-shadow:none}
+ & #how-we-work .cartoon-process-step{display:block;min-height:0;margin:0;padding:0;border:0;transition:none}
+ & #how-we-work .cartoon-process-check{display:none}
+ & #how-we-work .cartoon-process-step h3{font-size:20px;line-height:1.3!important;max-width:none;margin:0}
+ & #how-we-work h3 button{display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:center;width:100%;min-height:48px;padding:4px 0;border:0;border-radius:10px;box-shadow:none;transform:none;background:none;color:var(--home-ink);font:inherit;font-family:JourneyDisplay,Arial,sans-serif!important;text-align:left;line-height:1.3;letter-spacing:-.035em}
+ & #how-we-work h3 button b{display:grid;place-items:center;width:32px;height:32px;background:#fff;border:1px solid #e4d2dc;border-radius:50%;box-shadow:inset 0 2px 0 #fff,0 3px 0 #e7dce2;color:var(--home-muted);font:700 13px JourneyText,Arial,sans-serif}
+ & #how-we-work .cartoon-process-step[data-story-active=true] h3 button{color:var(--home-accent)}
+ & #how-we-work .cartoon-process-step[data-story-active=true] h3 button b{color:#fff;background:var(--home-accent);border-color:var(--home-accent);box-shadow:inset 0 1px 0 #ffffff55,0 3px 0 var(--white-key-edge)}
+ & #how-we-work .cartoon-process-step p{font-size:16px;line-height:1.6;max-width:42ch;margin:4px 0 12px 44px}
+ & .compact-step-nav{display:none}
+ & #service-conditions{background:#fff;padding:45px 5.5%}
+ & #service-conditions>h2{font-size:clamp(34px,3.6vw,52px);margin-bottom:24px}
+ & #service-conditions>.direction-benefits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 32px}
+ & #service-conditions .benefit-card:not([data-kind=time]){display:flex;flex-direction:column;grid-column:auto;width:100%;margin:0;padding:0 0 20px!important;border:0;background:#fff;box-shadow:none}
+ & #service-conditions .benefit-card:not([data-kind=time]) .benefit-visual{order:0;float:none;height:180px;min-height:180px;width:100%;margin:0 0 12px;background:#fff;align-self:stretch}
+ & #service-conditions .benefit-card:not([data-kind=time]) h3{order:1;font-size:22px;line-height:1.3!important;min-height:2.6em;max-width:none;margin:0 0 12px}
+ & #service-conditions .benefit-card:not([data-kind=time]) .benefit-lead{order:2;font-size:16px;line-height:1.6;max-width:none;margin:0 0 18px}
+ & #service-conditions .benefit-card:not([data-kind=time]) .benefit-details{order:3;margin:auto 0 0;padding-top:0}
+ & #service-conditions .benefit-details>summary{min-height:48px;padding:12px 14px;font-size:12px}
+ & #service-conditions .benefit-card[data-kind=time]{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.12fr;gap:14px 45px;order:4;padding:28px 0 0!important;border-top:1px solid #eee5eb;border-bottom:0}
+ & #service-conditions .benefit-card[data-kind=time] h3{grid-column:1;grid-row:1;font-size:28px;max-width:19ch}
+ & #service-conditions .benefit-card[data-kind=time] .benefit-lead{grid-column:1;grid-row:2;font-size:16px;line-height:1.6}
  & #service-conditions .benefit-card[data-kind=time] .benefit-details{grid-column:1;grid-row:3}
- & #service-conditions .benefit-card[data-kind=time] .benefit-visual{grid-column:2;grid-row:1/5;width:100%;height:auto;align-self:center;margin:0}
- & #service-conditions .white-exclusive-scene{grid-column:1;grid-row:4;height:250px;min-width:0}
+ & #service-conditions .benefit-card[data-kind=time] .benefit-visual{grid-column:2;grid-row:1/4;width:100%;height:auto;align-self:center;margin:0}
  & .cartoon-fleet-slide figcaption{font-size:13px}
 }
 @media(max-width:1100px) and (min-width:741px){html:root[data-spatial-white][data-home-palette] body[data-home-preview].visual-home-revision{
  & .client-projects .client-heading{flex-basis:175px}
  & .client-projects .client-logos li{width:210px;min-width:210px}
- & #service-conditions>.direction-benefits{gap:35px 24px}
- & #service-conditions .benefit-card:not([data-kind=time]) h3{font-size:20px}
- & #service-conditions .benefit-card:not([data-kind=time]) .benefit-visual{height:240px;min-height:240px}
- & #how-we-work .cartoon-process-step h3{font-size:21px}
+ & #service-conditions>.direction-benefits{gap:28px 22px}
+ & #service-conditions .benefit-card:not([data-kind=time]) h3{font-size:19px}
+ & #how-we-work .cartoon-process-step h3{font-size:18px}
 }}
 @media(max-width:740px){html:root[data-spatial-white][data-home-palette] body[data-home-preview].visual-home-revision{
  & #home>#main .action .primary{min-height:58px;border-radius:17px;margin-top:3px}
  & #cartoon-request .cartoon-lead-inner{padding:30px 22px;border-radius:24px}
- & .client-projects{display:block;padding:32px 20px 25px;background:#fff}
+ & .client-projects{display:block;padding:28px 20px 22px}
  & .client-projects .client-heading h2{font-size:21px!important;max-width:18ch;margin-bottom:3px!important}
  & .client-projects .client-marquee{padding:23px 20px 26px 0;width:calc(100% + 20px);max-width:none;overflow-x:auto;overflow-y:hidden}
  & .client-projects .client-track,& .client-projects .client-logos{gap:22px}
  & .client-projects .client-logos li{width:185px;min-width:185px;height:88px;min-height:88px;padding:17px 20px;border-radius:15px}
  & .client-projects .client-logos li::before{height:10px;border-radius:0 0 13px 13px}
- & .client-projects .client-logos li::after{border-radius:15px;transform:translateZ(-10px)}
  & .client-projects .client-logos img{max-width:143px;max-height:40px}
  & .client-projects .client-glavarchiv img{max-width:27px;max-height:34px}
- & #how-we-work{padding:55px 20px 50px;grid-template-columns:1fr;gap:0}
- & #how-we-work .cartoon-process-heading h2{font-size:38px;max-width:11ch;margin:0 0 25px}
- & #how-we-work>.journey-scene{position:sticky;top:0;z-index:3;grid-column:1;grid-row:2;height:280px;width:calc(100% + 40px);margin:0 -20px;background:#fff;overflow:hidden}
- & #how-we-work .cartoon-process-list{grid-column:1;grid-row:3}
- & #how-we-work .cartoon-process-step{min-height:62vh;grid-template-columns:32px minmax(0,1fr);gap:15px;padding:35px 0;align-content:center}
- & #how-we-work .cartoon-process-step h3{font-size:20px;line-height:1.3!important;max-width:none}
- & #how-we-work .cartoon-process-step p{font-size:16px;line-height:1.7}
- & #service-conditions{padding:55px 20px}
+ & #how-we-work{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(110px,1fr) 44px auto;gap:10px;height:75svh;min-height:480px;max-height:none;padding:22px 20px 24px}
+ & #how-we-work .cartoon-process-heading{grid-column:1;grid-row:1}
+ & #how-we-work .cartoon-process-heading h2{font-size:clamp(26px,7.6vw,32px);max-width:none;line-height:1.2!important;margin:0}
+ & #how-we-work>.journey-scene{grid-column:1;grid-row:2;min-height:110px;height:100%;width:100%;margin:0;position:relative;top:auto;z-index:0}
+ & #how-we-work .compact-step-nav{grid-column:1;grid-row:3;display:flex;justify-content:center;gap:10px;height:44px}
+ & .compact-step-nav button{width:44px;min-height:44px;padding:0;border:1px solid #dfd0d9;border-radius:50%;box-shadow:inset 0 2px 0 #fff,0 3px 0 #e4d9e0;background:#fff;color:var(--home-ink);font-weight:750}
+ & .compact-step-nav button[aria-pressed=true]{color:#fff;background:var(--home-accent);border-color:var(--home-accent);box-shadow:inset 0 2px 0 #ffffff40,0 3px 0 var(--white-key-edge)}
+ & #how-we-work .cartoon-process-list{grid-column:1;grid-row:4;display:block;align-self:start;min-height:150px}
+ & #how-we-work .cartoon-process-step[data-story-active=false]{display:none!important}
+ & #how-we-work .cartoon-process-step h3{font-size:19px;max-width:none}
+ & #how-we-work h3 button{display:block;min-height:0;padding:0;border-radius:0;font-size:inherit}
+ & #how-we-work h3 button b{display:none}
+ & #how-we-work .cartoon-process-step p{font-size:16px;line-height:1.5;max-width:none;margin:8px 0 0}
+ & #service-conditions{padding:35px 20px}
+ & #service-conditions>h2{font-size:34px;margin-bottom:20px}
  & #service-conditions>.direction-benefits{display:block}
- & #service-conditions .benefit-card:not([data-kind=time]){padding:0 0 45px!important;margin:0 0 20px;border-bottom:1px solid #eee5eb}
- & #service-conditions .benefit-card:not([data-kind=time]) .benefit-visual{height:275px;min-height:275px;width:100%;margin:0 0 15px}
- & #service-conditions .benefit-card:not([data-kind=time]) h3{font-size:26px;min-height:0;line-height:1.3!important;margin-bottom:18px}
- & #service-conditions .benefit-card:not([data-kind=time]) .benefit-lead{font-size:16px;line-height:1.75;margin-bottom:22px}
- & #service-conditions .benefit-card:not([data-kind=time]) .benefit-details{margin:0;padding-top:0}
- & #service-conditions .benefit-details>summary{min-height:50px;font-size:12px}
- & #service-conditions .benefit-card[data-kind=time]{display:flex;flex-direction:column;gap:18px;padding:25px 0 10px!important;margin:0}
- & #service-conditions .benefit-card[data-kind=time] h3{order:0;font-size:28px;max-width:none}
- & #service-conditions .benefit-card[data-kind=time] .benefit-lead{order:1;font-size:16px}
- & #service-conditions .benefit-card[data-kind=time] .white-exclusive-scene{order:2;height:250px;width:100%}
- & #service-conditions .benefit-card[data-kind=time] .benefit-visual{order:3;width:100%;height:auto;min-height:0}
- & #service-conditions .benefit-card[data-kind=time] .benefit-details{order:4}
- & #plan{padding-top:55px}
+ & #service-conditions .benefit-card:not([data-kind=time]){display:grid;grid-template-columns:94px minmax(0,1fr);gap:12px 14px;padding:0 0 24px!important;margin:0 0 24px;border-bottom:1px solid #eee5eb}
+ & #service-conditions .benefit-card:not([data-kind=time]) .benefit-visual{grid-column:1;grid-row:1/4;width:100%;height:142px;min-height:142px;margin:0;align-self:start}
+ & #service-conditions .benefit-card:not([data-kind=time]) .journey-frame{width:170%;max-width:none;left:-35%}
+ & #service-conditions .benefit-card:not([data-kind=time]) h3{grid-column:2;grid-row:1;font-size:20px;min-height:0;margin:0;line-height:1.3!important}
+ & #service-conditions .benefit-card:not([data-kind=time]) .benefit-lead{grid-column:2;grid-row:2;font-size:16px;line-height:1.5;margin:0}
+ & #service-conditions .benefit-card:not([data-kind=time]) .benefit-details{grid-column:2;grid-row:3;margin:0}
+ & #service-conditions .benefit-details>summary{font-size:11px;min-height:48px;padding:10px}
+ & #service-conditions .benefit-card[data-kind=time]{display:flex;flex-direction:column;gap:14px;padding:8px 0 0!important;margin:0;border:0}
+ & #service-conditions .benefit-card[data-kind=time] h3{order:0;font-size:26px;max-width:none}
+ & #service-conditions .benefit-card[data-kind=time] .benefit-lead{order:1;font-size:16px;margin:0}
+ & #service-conditions .benefit-card[data-kind=time] .benefit-visual{order:2;width:100%;height:auto;min-height:0}
+ & #service-conditions .benefit-card[data-kind=time] .benefit-details{order:3}
+ & #plan{padding-top:45px}
  & .cartoon-final-contact{background:#fff}
  & .cartoon-mobile-dock a{min-height:48px}
  & .cartoon-mobile-dock a:last-child{min-height:48px;border-radius:13px;box-shadow:inset 0 2px 0 #ffffff40,0 5px 0 var(--white-key-edge),0 8px 14px #56152d15;transform:translateY(-2px)}
 }}
-@media(max-width:740px) and (max-height:680px){html:root[data-spatial-white][data-home-palette] body[data-home-preview].visual-home-revision #how-we-work>.journey-scene{height:36vh}}
+@media(max-width:740px){html:root[data-spatial-white][data-white-story-visible=true] body[data-home-preview].visual-home-revision .cartoon-mobile-dock{display:none!important}}
 @media(prefers-reduced-motion:reduce){html:root[data-spatial-white][data-home-palette] body[data-home-preview].visual-home-revision{& .client-projects .client-logos li{transform:perspective(850px) rotateX(8deg)}& *,& *::before{transition:none!important;animation:none!important}}}

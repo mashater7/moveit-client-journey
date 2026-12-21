@@ -1,5 +1,5 @@
-@import url('request.css');
-@import url('refinements.css');
+@import url('request.css?v=compact-v1');
+@import url('refinements.css?v=compact-v1');
 /* Hefty composition. Business content remains Move IT's. */
 @font-face{font-family:HomeLilita;src:url('fonts/MoveITCartoon.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
 .cartoon-reference-caption,.cartoon-mascot,.cartoon-process{display:none}
