@@ -1,0 +1,15 @@
+{
+  "family": "Lilita One Russian",
+  "postScriptName": "LilitaOneRus",
+  "source": "https://ofont.ru/view/5454",
+  "download": "https://ofont.ru/index.php?act=download&font_id=5454",
+  "license": "SIL Open Font License 1.1",
+  "selection": "Visual match to the supplied Hefty footage; exact original CSS family could not be inspected.",
+  "copyright": "Copyright (c) 2011 Juan Montoreano (juan@remolacha.biz), with Reserved Font Names \"Lilita One\"",
+  "upstreamSha256": "bd1767db54c79915176e797cde0e84bce85347016b36e87511ec95abfa9b41c3",
+  "servedFile": "MoveITCartoon.ttf",
+  "servedFamily": "MoveIT Cartoon",
+  "servedSha256": "646def136ce380c94d288dc2e4d6f8c963bbcb4d568c056d9b4879ba46501ef8",
+  "modifications": "Outlines unchanged. Added missing Cyrillic U+0401/U+0451 cmap entries using the identical Latin U+00CB/U+00EB glyphs. Renamed derivative family to comply with reserved font names.",
+  "build": "node scripts/build-cartoon-font.cjs"
+}

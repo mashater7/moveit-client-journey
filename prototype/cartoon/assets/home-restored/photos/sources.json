@@ -1,0 +1,76 @@
+{
+  "review": "Whole-frame visual inspection for masks, foreign moving-company branding, action and honest stock attribution. No logos or masks digitally removed.",
+  "selected": [
+    {
+      "id": 7464662,
+      "role": "hero-team",
+      "author": "RDNE Stock project",
+      "decision": "Визуально проверено: два мужчины переносят диван, масок и чужого брендинга нет; действие, не постановочный портрет.",
+      "source": "https://www.pexels.com/photo/7464662/",
+      "download": "https://images.pexels.com/photos/7464662/pexels-photo-7464662.jpeg",
+      "license": "https://www.pexels.com/license/",
+      "file": "7464662.jpg",
+      "generated": false,
+      "sha256": "53fabbe8a5226c6cc109b1e0e7884c23d656ac6bd7fb123ae78a386efc1590c9"
+    },
+    {
+      "id": 7464708,
+      "role": "hero-detail / packing",
+      "author": "RDNE Stock project",
+      "decision": "Визуально проверено: руки и коробка, надпись FRAGILE является маркировкой, чужих логотипов и масок нет.",
+      "source": "https://www.pexels.com/photo/7464708/",
+      "download": "https://images.pexels.com/photos/7464708/pexels-photo-7464708.jpeg",
+      "license": "https://www.pexels.com/license/",
+      "file": "7464708.jpg",
+      "generated": false,
+      "sha256": "ba4cd7fe7002764c7d110f4c6184f69549e6e0d54e249c51428dd6bdb8f09a1f"
+    },
+    {
+      "id": 7464731,
+      "role": "service-apartment",
+      "author": "RDNE Stock project",
+      "decision": "Маркировка коробки, без масок и чужого брендинга.",
+      "source": "https://www.pexels.com/photo/7464731/",
+      "download": "https://images.pexels.com/photos/7464731/pexels-photo-7464731.jpeg",
+      "license": "https://www.pexels.com/license/",
+      "file": "7464731.jpg",
+      "generated": false,
+      "sha256": "a8bc13fb086ac13f9f6a557e8a111b395ef13f4c1eb494acbd36bc46db5a851e"
+    },
+    {
+      "id": 7217856,
+      "role": "service-office",
+      "author": "Blue Bird",
+      "decision": "Коробка с надписью OFFICE, без масок и чужих логотипов. Иллюстрация подготовки, не кейс Move IT.",
+      "source": "https://www.pexels.com/photo/7217856/",
+      "download": "https://images.pexels.com/photos/7217856/pexels-photo-7217856.jpeg",
+      "license": "https://www.pexels.com/license/",
+      "file": "7217856.jpg",
+      "generated": false,
+      "sha256": "9066e8a2583bf108dd8ecef52e7b2f5f76e997a5a1ddeafdc791cae6b1e16147"
+    }
+  ],
+  "rejected": [
+    {
+      "ids": [
+        20706504,
+        20706505,
+        20706506,
+        20706510
+      ],
+      "reason": "Foreign moving-company branding and/or masks. Previous claim that a crop was acceptable is withdrawn; removed from all live directions."
+    },
+    {
+      "ids": [
+        7464709,
+        7464473
+      ],
+      "reason": "Posed portraits/lifestyle group, weak evidence of actual moving work."
+    }
+  ],
+  "projectPhoto": {
+    "file": "assets/mvideo-project.jpg",
+    "source": "Previously supplied company presentation, page 12; retained only in actual M.Video case.",
+    "generated": false
+  }
+}
