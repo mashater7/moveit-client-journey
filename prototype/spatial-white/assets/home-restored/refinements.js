@@ -48,7 +48,7 @@
   fleetHost.append(fleet);
   const select=()=>{const i=Math.max(0,Math.min(2,Math.round(track.scrollLeft/Math.max(1,track.clientWidth))));[...tabs.children].forEach((button,n)=>button.setAttribute('aria-pressed',String(n===i)));};
   track.addEventListener('scroll',select,{passive:true});track.addEventListener('keydown',event=>{if(!['ArrowRight','ArrowLeft','Home','End'].includes(event.key))return;event.preventDefault();const current=Math.round(track.scrollLeft/Math.max(1,track.clientWidth)),n=event.key==='Home'?0:event.key==='End'?2:Math.max(0,Math.min(2,current+(event.key==='ArrowRight'?1:-1)));tabs.children[n].click();});
-  const script=document.createElement('script');script.src='assets/home-restored/fleet.js?v=compact-v1';script.onload=()=>window.moveitCartoonFleet?.init(fleet,types);document.body.append(script);
+  const script=document.createElement('script');script.src='assets/home-restored/fleet.js?v=scroll-v2';script.onload=()=>window.moveitCartoonFleet?.init(fleet,types);document.body.append(script);
   window.dispatchEvent(new Event('moveit-cartoon-request-ready'));window.moveitCartoonRefinements={ready:true};
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(init,0),{once:true});else setTimeout(init,0);
