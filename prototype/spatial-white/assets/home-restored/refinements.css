@@ -1,0 +1,101 @@
+/* Keep the approved hand drawn world; remove decorative scaffolding. */
+.cartoon-benefit-illustration,.cartoon-fleet{display:none}
+:root[data-home-visual=cartoon] .visual-home-revision .quote-ribbon,
+:root[data-home-visual=cartoon] .visual-home-revision .benefit-number,
+:root[data-home-visual=cartoon] .visual-home-revision .cartoon-quick-request{display:none!important}
+:root[data-home-visual=cartoon] .visual-home-revision #service-conditions .direction-benefits{display:block;max-width:1000px;margin-inline:auto;background:none}
+:root[data-home-visual=cartoon] .visual-home-revision #service-conditions .benefit-card{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:14px 28px;background:none;border:0;border-bottom:1px dashed #28272550;border-radius:0;box-shadow:none;padding:34px 0;float:none;min-width:0}
+:root[data-home-visual=cartoon] .visual-home-revision #service-conditions .benefit-card:first-child{padding-top:4px}
+:root[data-home-visual=cartoon] .visual-home-revision #service-conditions .benefit-card:last-child{border:0;padding-bottom:0}
+:root[data-home-visual=cartoon] .visual-home-revision #service-conditions .benefit-card h3{grid-column:1;grid-row:1;margin:0;max-width:24ch;font-size:34px;line-height:1.25}
+:root[data-home-visual=cartoon] .visual-home-revision #service-conditions .benefit-card .benefit-lead{grid-column:1;grid-row:2;margin:0;font-size:16px;line-height:1.65;max-width:58ch}
+:root[data-home-visual=cartoon] .visual-home-revision #service-conditions .benefit-visual{grid-column:2;grid-row:1/4;align-self:start;float:none;position:relative;width:100%;height:auto;min-height:0;margin:0;background:none;border:0;border-radius:0;overflow:visible}
+:root[data-home-visual=cartoon] .visual-home-revision #service-conditions .benefit-visual:before,
+:root[data-home-visual=cartoon] .visual-home-revision #service-conditions .benefit-visual:after{display:none;content:none}
+:root[data-home-visual=cartoon] .visual-home-revision #service-conditions .cartoon-benefit-illustration{display:block;width:100%;height:170px;object-fit:contain}
+:root[data-home-visual=cartoon] .visual-home-revision #service-conditions .benefit-details{grid-column:1/-1;grid-row:3;margin:6px 0 0;border:0;clear:none;padding:0}
+:root[data-home-visual=cartoon] .visual-home-revision #service-conditions .benefit-details>summary{display:flex;align-items:center;justify-content:space-between;gap:18px;width:fit-content;min-height:48px;margin:0;padding:11px 14px 11px 18px;list-style:none;font:750 14px/1.4 Manrope,Arial,sans-serif;color:var(--cartoon-ink);border:2px solid var(--cartoon-ink);border-radius:10px 13px 9px 11px;background:var(--cartoon-butter);box-shadow:3px 4px 0 var(--cartoon-ink);cursor:pointer;text-decoration:none}
+:root[data-home-visual=cartoon] .visual-home-revision #service-conditions .benefit-details>summary::-webkit-details-marker{display:none}
+:root[data-home-visual=cartoon] .visual-home-revision #service-conditions .benefit-details>summary:after{content:'+';display:grid;place-items:center;flex:none;width:25px;height:25px;border-radius:50%;background:var(--cartoon-ink);color:var(--cartoon-paper);font:400 23px/1 Arial}
+:root[data-home-visual=cartoon] .visual-home-revision #service-conditions .benefit-details[open]>summary{background:var(--home-accent);color:white}
+:root[data-home-visual=cartoon] .visual-home-revision #service-conditions .benefit-details[open]>summary:after{content:'−'}
+:root[data-home-visual=cartoon] .visual-home-revision #service-conditions .benefit-details>summary:hover{transform:translateY(-1px)}
+:root[data-home-visual=cartoon] .visual-home-revision #service-conditions .benefit-details>summary:active{transform:translate(2px,2px);box-shadow:1px 2px 0 var(--cartoon-ink)}
+:root[data-home-visual=cartoon] .visual-home-revision #service-conditions .benefit-detail-copy{padding:19px 0 0;max-width:75ch}
+:root[data-home-visual=cartoon] .visual-home-revision #service-conditions .benefit-detail-copy p{font-size:15px;line-height:1.65}
+:root[data-home-visual=cartoon] .visual-home-revision #service-conditions .benefit-detail-copy a[href="#plan"]{display:none}
+:root[data-home-visual=cartoon] .visual-home-revision #service-conditions .benefit-card[data-kind=time] :is(h3,.benefit-lead){grid-column:1/-1}
+:root[data-home-visual=cartoon] .visual-home-revision #service-conditions .benefit-card[data-kind=time] .benefit-visual{grid-column:1/-1;grid-row:3}
+:root[data-home-visual=cartoon] .visual-home-revision #service-conditions .benefit-card[data-kind=time] .benefit-details{grid-row:4}
+:root[data-home-visual=cartoon] .visual-home-revision .cartoon-fleet{display:block;max-width:680px;margin-inline:auto}
+:root[data-home-visual=cartoon] .visual-home-revision .cartoon-fleet-track{display:flex;width:100%;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;touch-action:pan-x pan-y}
+:root[data-home-visual=cartoon] .visual-home-revision .cartoon-fleet-track::-webkit-scrollbar{display:none}
+:root[data-home-visual=cartoon] .visual-home-revision .cartoon-fleet-slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;margin:0;padding:0}
+:root[data-home-visual=cartoon] .visual-home-revision .cartoon-fleet-slide canvas{display:block;width:100%;height:auto;aspect-ratio:720/440;max-height:300px;object-fit:contain}
+:root[data-home-visual=cartoon] .visual-home-revision .cartoon-fleet-slide figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 15px;align-items:center;margin:0 2px 15px;font:500 14px/1.5 Manrope,Arial,sans-serif}
+:root[data-home-visual=cartoon] .visual-home-revision .cartoon-fleet-slide figcaption strong{font-weight:750}
+:root[data-home-visual=cartoon] .visual-home-revision .cartoon-fleet-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+:root[data-home-visual=cartoon] .visual-home-revision .cartoon-fleet-tabs button{font:750 14px/1.4 Manrope,Arial,sans-serif;min-height:46px;border:2px solid var(--cartoon-ink);border-radius:9px 12px 8px 10px;background:var(--cartoon-paper);color:var(--cartoon-ink);cursor:pointer}
+:root[data-home-visual=cartoon] .visual-home-revision .cartoon-fleet-tabs button[aria-pressed=true]{background:var(--home-accent);color:white;box-shadow:2px 3px 0 var(--cartoon-ink)}
+:root[data-home-visual=cartoon] .visual-home-revision #service-conditions .cartoon-fleet-note{font:400 12px/1.6 Manrope,Arial,sans-serif;margin:16px 0 0;color:var(--home-muted)}
+:root[data-home-visual=cartoon] .visual-home-revision #cartoon-request h2{max-width:15ch;margin-bottom:65px}
+:root[data-home-visual=cartoon] .visual-home-revision #cartoon-request .cartoon-callback-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px}
+:root[data-home-visual=cartoon] .visual-home-revision #cartoon-request input[type=tel]{width:100%;min-width:0;min-height:54px;padding:12px;border:2px solid var(--cartoon-ink);border-radius:10px 13px 9px 12px;background:#fffdf9;color:var(--cartoon-ink);font:400 16px/1.5 Manrope,Arial,sans-serif;box-sizing:border-box}
+:root[data-home-visual=cartoon] .visual-home-revision #cartoon-request .cartoon-callback-result h3{font-size:28px;margin:0 0 12px}
+:root[data-home-visual=cartoon] .visual-home-revision #cartoon-request .cartoon-callback-result p{font-size:16px;line-height:1.6}
+:root[data-home-visual=cartoon] .visual-home-revision #plan .wizard-packing-reveal{margin-top:22px;padding:18px;background:var(--cartoon-paper);border:2px solid var(--cartoon-ink);border-radius:11px 15px 10px 12px;box-shadow:3px 4px 0 #28272520}
+:root[data-home-visual=cartoon] .visual-home-revision #plan .wizard-packing-reveal h4{margin:0 0 9px;font-size:25px;line-height:1.15}
+:root[data-home-visual=cartoon] .visual-home-revision #plan .wizard-packing-reveal .wizard-note{margin:0;padding:0;border:0;font-size:14px;line-height:1.6}
+:root[data-home-visual=cartoon] .visual-home-revision #plan .wizard-packing-reveal .wizard-check{margin-top:14px;background:var(--home-tint);padding:12px;border-radius:9px;min-height:48px;font-size:14px;line-height:1.5}
+:root[data-home-visual=cartoon] .visual-home-revision #plan .wizard-guide{display:flex;align-items:center;justify-content:center;width:fit-content;min-height:46px;padding:11px 14px;margin-top:17px;color:var(--cartoon-ink);background:var(--cartoon-butter);border:1.5px solid var(--cartoon-ink);border-radius:8px 12px 8px 10px;box-shadow:2px 3px 0 var(--cartoon-ink);font:750 13px/1.4 Manrope,Arial,sans-serif;text-decoration:none}
+:root[data-home-visual=cartoon] .visual-home-revision #plan .wizard-nav .wizard-back{width:auto;min-width:58px;font-size:13px}
+:root[data-home-visual=cartoon] .visual-home-revision #plan .wizard-nav .wizard-back:after{content:none}
+:root[data-home-visual=cartoon] .visual-home-revision #plan .wizard-floor-control{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+:root[data-home-visual=cartoon] .visual-home-revision #plan .wizard-floor-control input{font-size:24px;min-height:54px;margin:0;text-align:center}
+:root[data-home-visual=cartoon] .visual-home-revision #plan .wizard-floor-toggle{min-height:54px;padding:10px 12px;background:var(--cartoon-paper);border:2px solid var(--cartoon-ink);border-radius:10px;font:750 13px/1.3 Manrope,Arial,sans-serif;cursor:pointer}
+:root[data-home-visual=cartoon] .visual-home-revision #plan .wizard-floor-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:14px 0 0;padding:12px;border:1px solid var(--cartoon-ink);border-radius:12px;background:var(--cartoon-paper)}
+:root[data-home-visual=cartoon] .visual-home-revision #plan .wizard-floor-grid button{min-height:44px;border:1px solid var(--cartoon-ink);border-radius:7px;background:var(--cartoon-paper);font:700 16px/1 Manrope,Arial,sans-serif;cursor:pointer}
+:root[data-home-visual=cartoon] .visual-home-revision #plan .wizard-floor-grid button:last-child{grid-column:span 3;font-size:13px}
+:root[data-home-visual=cartoon] .visual-home-revision #plan .wizard-floor-grid button[aria-pressed=true]{background:var(--home-accent);color:white}
+:root[data-home-visual=cartoon] .visual-home-revision #plan .wizard-floor-field{grid-column:1/-1}
+:root[data-home-visual=cartoon] .visual-home-revision #plan .wizard-receipt{position:relative;padding:25px 21px 38px;background:#fffdf9;color:var(--cartoon-ink);filter:drop-shadow(3px 5px 0 #28272535);clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),96% 100%,92% calc(100% - 8px),88% 100%,84% calc(100% - 8px),80% 100%,76% calc(100% - 8px),72% 100%,68% calc(100% - 8px),64% 100%,60% calc(100% - 8px),56% 100%,52% calc(100% - 8px),48% 100%,44% calc(100% - 8px),40% 100%,36% calc(100% - 8px),32% 100%,28% calc(100% - 8px),24% 100%,20% calc(100% - 8px),16% 100%,12% calc(100% - 8px),8% 100%,4% calc(100% - 8px),0 100%);border-top:2px solid var(--cartoon-ink);transform:rotate(-.6deg)}
+:root[data-home-visual=cartoon] .visual-home-revision #plan .wizard-receipt-brand{display:block;font:400 33px/1 HomeLilita,Arial,sans-serif;text-align:center;margin-bottom:7px}
+:root[data-home-visual=cartoon] .visual-home-revision #plan .wizard-receipt-heading{font:700 12px/1.4 Manrope,Arial,sans-serif;text-align:center;margin:0 0 20px;padding-bottom:20px;border-bottom:2px dashed #28272560}
+:root[data-home-visual=cartoon] .visual-home-revision #plan .wizard-receipt .wizard-review{padding:0;background:none;border:0;border-radius:0;margin:0}
+:root[data-home-visual=cartoon] .visual-home-revision #plan .wizard-receipt dl{margin:0}
+:root[data-home-visual=cartoon] .visual-home-revision #plan .wizard-receipt dl>div{padding:14px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;border:0;border-bottom:1px dashed #28272550}
+:root[data-home-visual=cartoon] .visual-home-revision #plan .wizard-receipt{transform:none;filter:none}
+:root[data-home-visual=cartoon] .visual-home-revision #plan .wizard-receipt dt{grid-column:1;font-size:12px;font-weight:750;color:var(--home-muted)}
+:root[data-home-visual=cartoon] .visual-home-revision #plan .wizard-receipt dd{grid-column:1;margin:0;font-size:14px;line-height:1.5}
+:root[data-home-visual=cartoon] .visual-home-revision #plan .wizard-receipt [data-wizard-step]{grid-column:2;grid-row:1/3;align-self:center;min-height:44px;padding:4px 0 4px 6px;border:0;background:none;color:var(--home-accent);text-decoration:underline;text-underline-offset:3px;font:700 12px/1.4 Manrope,Arial,sans-serif}
+:root[data-home-visual=cartoon] .visual-home-revision #plan .wizard-receipt-total{border-top:2px dashed #28272560;padding-top:18px;margin-top:20px;font-size:13px;line-height:1.5}
+:root[data-home-visual=cartoon] .visual-home-revision #plan .wizard-receipt-total strong{display:block;font:400 24px/1.2 HomeLilita,Arial,sans-serif;margin-top:8px}
+:root[data-home-visual=cartoon] .visual-home-revision #plan .wizard-nav[data-final=true]{display:grid;grid-template-columns:1fr;gap:14px;padding-top:15px}
+:root[data-home-visual=cartoon] .visual-home-revision #plan .wizard-nav[data-final=true] .wizard-next{order:1;margin:0;min-height:54px;width:100%;background:var(--home-accent);color:white;font-size:14px;white-space:normal}
+:root[data-home-visual=cartoon] .visual-home-revision #plan .wizard-call{display:flex;align-items:center;justify-content:center;order:2;min-height:52px;padding:12px 16px;border:2px solid var(--cartoon-ink);border-radius:9px 12px 8px 10px;background:var(--cartoon-paper);color:var(--cartoon-ink);box-shadow:3px 4px 0 var(--cartoon-ink);font:750 14px/1.4 Manrope,Arial,sans-serif;text-decoration:none}
+:root[data-home-visual=cartoon] .visual-home-revision #plan .wizard-nav[data-final=true] .wizard-back{order:3;border:0;box-shadow:none;background:none;padding:4px;color:var(--home-accent);text-decoration:underline;text-underline-offset:4px;justify-self:center}
+.wizard-call{display:none}
+:root[data-home-visual=cartoon] .visual-home-revision #request-dialog .cartoon-dialog-call{display:flex;align-items:center;justify-content:center;min-height:48px;padding:12px;border:2px solid var(--cartoon-ink);border-radius:10px;background:var(--cartoon-paper);color:var(--cartoon-ink);font-weight:750;text-decoration:none;box-shadow:3px 4px 0 var(--cartoon-ink)}
+.cartoon-dialog-call{display:none}
+:root[data-home-visual=cartoon] .visual-home-revision #request-dialog #return-screen{display:none}
+:root[data-home-visual=cartoon] .visual-home-revision :is(.benefit-details>summary,.cartoon-fleet button,.cartoon-fleet-track,.wizard-floor-toggle,.wizard-floor-grid button):focus-visible{outline:3px solid var(--home-accent);outline-offset:4px}
+:root[data-home-visual=cartoon] .visual-home-revision #home>#main h1 .big{line-height:1.08}
+:root[data-home-visual=cartoon] .visual-home-revision :is(#cartoon-request h2,#move-types h2,#how-we-work h2,#plan .journey-heading h2,#plan .wizard-step-title){line-height:1.2}
+:root[data-home-visual=cartoon] .visual-home-revision .cartoon-address-label{letter-spacing:.02em;word-spacing:.035em}
+:root[data-home-visual=cartoon] .visual-home-revision :is(.benefit-lead,.wizard-hint,.wizard-note,.wizard-option){letter-spacing:0}
+@media(max-width:740px){
+ :root[data-home-visual=cartoon] .visual-home-revision #service-conditions .benefit-card{grid-template-columns:minmax(0,1fr) 90px;gap:13px 12px;padding-block:27px}
+ :root[data-home-visual=cartoon] .visual-home-revision #service-conditions .benefit-card h3{font-size:27px}
+ :root[data-home-visual=cartoon] .visual-home-revision #service-conditions .benefit-card .benefit-lead{font-size:14px;line-height:1.65}
+ :root[data-home-visual=cartoon] .visual-home-revision #service-conditions .cartoon-benefit-illustration{height:110px}
+ :root[data-home-visual=cartoon] .visual-home-revision #service-conditions .benefit-details>summary{font-size:13px;padding:10px 12px;gap:12px;min-height:48px}
+ :root[data-home-visual=cartoon] .visual-home-revision .cartoon-fleet-slide canvas{min-height:190px;max-height:230px}
+ :root[data-home-visual=cartoon] .visual-home-revision .cartoon-fleet-slide figcaption{display:grid;font-size:13px}
+ :root[data-home-visual=cartoon] .visual-home-revision #cartoon-request h2{font-size:35px;margin-bottom:78px}
+ :root[data-home-visual=cartoon] .visual-home-revision #cartoon-request .cartoon-callback-row{grid-template-columns:minmax(0,1fr);gap:14px}
+ :root[data-home-visual=cartoon] .visual-home-revision #cartoon-request .cartoon-lead-button{min-height:52px;font-size:15px}
+ :root[data-home-visual=cartoon] .visual-home-revision #plan .wizard-packing-reveal{padding:15px 12px}
+ :root[data-home-visual=cartoon] .visual-home-revision #plan .wizard-packing-reveal h4{font-size:23px}
+ :root[data-home-visual=cartoon] .visual-home-revision #plan .wizard-packing-reveal .wizard-note{font-size:13px}
+ :root[data-home-visual=cartoon] .visual-home-revision #plan .wizard-receipt{padding:22px 14px 33px}
+}
