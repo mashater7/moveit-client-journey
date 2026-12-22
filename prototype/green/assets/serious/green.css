@@ -1,0 +1,147 @@
+/* Literal user-pinned Zvuchnaya composition: a real cutout in the accent cell, four dark cells. */
+:root[data-serious-layout=panorama] .continuation>.green-conditions{--green-bento-bright:#03bd65;--green-bento-ink:#1a2935;--green-bento-soft:#f1f8fa;--green-bento-white:#fff;--green-bento-muted:#cbd5dc;--moveit-control-radius:22px;padding:60px 60px 64px;background:var(--paper);color:var(--green-bento-ink)}
+:root[data-serious-layout=panorama] .green-conditions>h2{font-size:clamp(34px,3.7vw,50px);margin:0 0 30px;max-width:none}
+:root[data-serious-layout=panorama] .green-condition-bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,255px);gap:16px}
+:root[data-serious-layout=panorama] .green-condition-choice,:root[data-serious-layout=panorama] .green-bento-hourly{--moveit-control-radius:22px;position:relative;isolation:isolate;display:block;min-width:0;min-height:0;overflow:hidden;border:0;border-radius:22px;padding:0;background:var(--green-bento-ink);color:var(--green-bento-white);text-align:left;font:inherit;box-shadow:none}
+:root[data-serious-layout=panorama] .green-condition-choice{cursor:pointer;transition:box-shadow 180ms}
+:root[data-serious-layout=panorama] .green-condition-choice[aria-selected=true]{box-shadow:inset 0 0 0 3px var(--green-bento-bright)}
+:root[data-serious-layout=panorama] .green-condition-choice:focus-visible{outline:3px solid var(--green-bento-ink);outline-offset:5px}
+:root[data-serious-layout=panorama] .green-bento-copy{display:flex;flex-direction:column;justify-content:space-between;position:absolute;inset:24px;z-index:2;min-width:0}
+:root[data-serious-layout=panorama] .green-bento-copy strong{display:block;max-width:calc(100% - 54px);font-family:var(--heading-font);font-size:24px;line-height:1.2;letter-spacing:0;font-weight:500;text-wrap:balance}
+:root[data-serious-layout=panorama] .green-bento-copy small{display:block;max-width:29ch;font-size:13px;line-height:1.6;color:var(--green-bento-muted);margin-top:18px}
+:root[data-serious-layout=panorama] .green-bento-photo:not(.green-bento-photo--manager),:root[data-serious-layout=panorama] .green-bento-mark{position:absolute;right:22px;top:22px;display:block;width:48px;height:48px;border-radius:12px;overflow:hidden;z-index:1;color:var(--green-bento-bright)}
+:root[data-serious-layout=panorama] .green-bento-photo:not(.green-bento-photo--manager) img{display:block;width:100%;height:100%;object-fit:cover}
+:root[data-serious-layout=panorama] .green-bento-mark svg{width:100%;height:100%;padding:8px}
+:root[data-serious-layout=panorama] .green-bento-manager{grid-column:1/3;grid-row:1/3;background:var(--green-bento-bright);color:var(--green-bento-ink)}
+:root[data-serious-layout=panorama] .green-bento-manager[aria-selected=true]{box-shadow:inset 0 0 0 2px var(--green-bento-ink)}
+:root[data-serious-layout=panorama] .green-bento-manager .green-bento-copy{inset:32px auto auto 32px;width:53%;display:block}
+:root[data-serious-layout=panorama] .green-bento-manager .green-bento-copy strong{font-size:clamp(32px,3.1vw,44px);line-height:1.12;max-width:none}
+:root[data-serious-layout=panorama] .green-bento-manager small{color:var(--green-bento-ink);max-width:23ch;margin-top:28px;font-size:15px;line-height:1.6}
+:root[data-serious-layout=panorama] .green-bento-photo--manager{position:absolute;right:-12px;bottom:0;display:block;width:62%;aspect-ratio:2/3;z-index:1;pointer-events:none}
+:root[data-serious-layout=panorama] .green-bento-photo--manager img{display:block;width:100%;height:100%;object-fit:fill;mask:var(--moveit-coordinator-mask) center/100% 100% no-repeat}
+:root[data-serious-layout=panorama] .green-bento-time{grid-column:3;grid-row:1}
+:root[data-serious-layout=panorama] .green-bento-care{grid-column:4;grid-row:1}
+:root[data-serious-layout=panorama] .green-bento-estimate{grid-column:3;grid-row:2}
+:root[data-serious-layout=panorama] .green-bento-hourly{grid-column:4;grid-row:2}
+:root[data-serious-layout=panorama] .green-bento-hourly h3{position:absolute;inset:24px 78px auto 24px;font:500 24px/1.2 var(--heading-font);margin:0;letter-spacing:0}
+:root[data-serious-layout=panorama] .green-bento-hourly p{position:absolute;inset:auto 24px 24px;margin:0;font-size:13px;line-height:1.6;color:var(--green-bento-muted)}
+@media(hover:hover) and (pointer:fine){:root[data-serious-layout=panorama] .green-condition-choice:not([aria-selected=true]):hover{box-shadow:inset 0 0 0 1px var(--green-bento-bright)}}
+@media(min-width:761px) and (max-width:1100px){
+ :root[data-serious-layout=panorama] .continuation>.green-conditions{padding-inline:35px}
+ :root[data-serious-layout=panorama] .green-condition-bento{grid-template-rows:repeat(2,260px);gap:12px}
+ :root[data-serious-layout=panorama] .green-bento-copy{inset:20px}
+ :root[data-serious-layout=panorama] .green-bento-copy strong{font-size:20px;max-width:none;padding-top:50px}
+ :root[data-serious-layout=panorama] .green-bento-manager .green-bento-copy{inset:26px auto auto 26px;width:58%}
+ :root[data-serious-layout=panorama] .green-bento-manager .green-bento-copy strong{font-size:31px;padding:0}
+ :root[data-serious-layout=panorama] .green-bento-manager small{max-width:18ch;font-size:13px}
+ :root[data-serious-layout=panorama] .green-bento-photo--manager{right:-25px;width:75%}
+ :root[data-serious-layout=panorama] .green-bento-hourly h3{inset:70px 20px auto;font-size:20px}
+ :root[data-serious-layout=panorama] .green-bento-hourly p{inset:auto 20px 20px;font-size:12px}
+}
+@media(max-width:760px){
+ :root[data-serious-layout=panorama] .continuation>.green-conditions{padding:38px 22px 42px}
+ :root[data-serious-layout=panorama] .green-conditions>h2{font-size:34px;margin-bottom:25px}
+ :root[data-serious-layout=panorama] .green-condition-bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:350px repeat(2,215px);gap:12px}
+ :root[data-serious-layout=panorama] .green-condition-choice,:root[data-serious-layout=panorama] .green-bento-hourly{--moveit-control-radius:18px;border-radius:18px}
+ :root[data-serious-layout=panorama] .green-bento-manager{grid-column:1/3;grid-row:1}
+ :root[data-serious-layout=panorama] .green-bento-manager .green-bento-copy{inset:23px auto auto 22px;width:48%}
+ :root[data-serious-layout=panorama] .green-bento-manager .green-bento-copy strong{font-size:26px;line-height:1.16;max-width:none;padding:0}
+ :root[data-serious-layout=panorama] .green-bento-manager small{font-size:12px;max-width:20ch;width:78%;margin-top:22px}
+ :root[data-serious-layout=panorama] .green-bento-photo--manager{right:-25px;width:75%}
+ :root[data-serious-layout=panorama] .green-bento-time{grid-column:1;grid-row:2}
+ :root[data-serious-layout=panorama] .green-bento-care{grid-column:2;grid-row:2}
+ :root[data-serious-layout=panorama] .green-bento-estimate{grid-column:1;grid-row:3}
+ :root[data-serious-layout=panorama] .green-bento-hourly{grid-column:2;grid-row:3}
+ :root[data-serious-layout=panorama] .green-bento-copy{inset:18px}
+ :root[data-serious-layout=panorama] .green-bento-copy strong{font-size:18px;max-width:none;padding-top:44px;line-height:1.2}
+ :root[data-serious-layout=panorama] .green-bento-copy small{font-size:11px;line-height:1.5;margin-top:14px}
+ :root[data-serious-layout=panorama] .green-bento-photo:not(.green-bento-photo--manager),:root[data-serious-layout=panorama] .green-bento-mark{width:34px;height:34px;top:16px;right:16px;border-radius:8px}
+ :root[data-serious-layout=panorama] .green-bento-mark svg{padding:5px}
+ :root[data-serious-layout=panorama] .green-bento-hourly h3{inset:62px 18px auto;font-size:18px;line-height:1.2}
+ :root[data-serious-layout=panorama] .green-bento-hourly p{inset:auto 18px 18px;font-size:11px;line-height:1.5}
+ :root[data-serious-layout=panorama] .green-condition-details>summary{font-size:13px}
+ :root[data-serious-layout=panorama] .green-condition-panels{padding:18px 0 25px}
+ :root[data-serious-layout=panorama] .green-panel-top h3{font-size:25px}
+ :root[data-serious-layout=panorama] .green-vehicle-examples{grid-template-columns:1fr;gap:15px}
+ :root[data-serious-layout=panorama] .green-vehicle-example{display:grid;grid-template-columns:90px 1fr;align-items:center;gap:3px 15px}
+ :root[data-serious-layout=panorama] .green-vehicle-example svg{grid-row:1/3;width:90px;height:48px}
+}
+@media(max-width:360px){
+ :root[data-serious-layout=panorama] .green-bento-manager .green-bento-copy{left:20px;width:48%}
+ :root[data-serious-layout=panorama] .green-bento-manager .green-bento-copy strong{font-size:24px}
+ :root[data-serious-layout=panorama] .green-bento-manager small{width:75%;font-size:11px}
+ :root[data-serious-layout=panorama] .green-bento-copy{inset:15px}
+ :root[data-serious-layout=panorama] .green-bento-copy strong{font-size:17px}
+}
+:root[data-serious-layout=panorama] .green-condition-details{margin-top:18px;border-bottom:1px solid var(--line)}
+:root[data-serious-layout=panorama] .green-condition-details>summary{width:fit-content;max-width:100%;min-height:48px;padding:12px 0;font-size:14px;line-height:1.6;cursor:pointer;color:var(--ink);overflow-wrap:anywhere}
+:root[data-serious-layout=panorama] .green-selected-condition{font-weight:500}
+:root[data-serious-layout=panorama] .green-condition-panels{padding:22px 0 30px;max-width:960px}
+:root[data-serious-layout=panorama] .green-condition-panel{display:block;padding:0;background:transparent;color:var(--ink);min-width:0}
+:root[data-serious-layout=panorama] .green-panel-top{margin-bottom:22px}
+:root[data-serious-layout=panorama] .green-panel-label{font-size:12px;color:var(--muted);margin:0 0 12px}
+:root[data-serious-layout=panorama] .green-panel-top h3{font-size:27px;line-height:1.25;font-weight:500;max-width:30ch;margin:0}
+:root[data-serious-layout=panorama] .green-condition-facts{list-style:none;padding:0;margin:0}
+:root[data-serious-layout=panorama] .green-condition-facts li{padding:14px 0;border-top:1px solid var(--line)}
+:root[data-serious-layout=panorama] .green-condition-facts p{font-size:14px;line-height:1.75;max-width:70ch}
+:root[data-serious-layout=panorama] .green-condition-guide{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:var(--ink);margin-top:10px}
+:root[data-serious-layout=panorama] .green-vehicle-examples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px;margin-bottom:20px}
+:root[data-serious-layout=panorama] .green-vehicle-example{margin:0;padding:0;min-width:0}
+:root[data-serious-layout=panorama] .green-vehicle-example svg{height:90px;width:100%}
+:root[data-serious-layout=panorama] .green-vehicle-example figcaption{font-size:14px;line-height:1.5;font-weight:500}
+:root[data-serious-layout=panorama] .green-vehicle-example p,:root[data-serious-layout=panorama] .green-vehicle-note{font-size:13px;line-height:1.65;color:var(--muted)}
+
+.green-manager-intro{display:block;font-size:16px;line-height:1.5;margin-bottom:14px}
+:root[data-serious-layout=panorama] .green-bento-manager .green-bento-copy strong{font-size:clamp(34px,3.1vw,44px)}
+@media(max-width:760px){.green-manager-intro{font-size:12px;margin-bottom:12px;max-width:15ch}:root[data-serious-layout=panorama] .green-bento-manager .green-bento-copy strong{font-size:28px}}
+@media(max-width:360px){:root[data-serious-layout=panorama] .green-bento-manager .green-bento-copy strong{font-size:25px}}
+
+:root[data-serious-layout=panorama] .green-bento-shell{position:relative}
+:root[data-serious-layout=panorama] .green-bento-request{position:absolute;left:32px;bottom:28px;z-index:3;display:inline-flex;align-items:center;justify-content:center;width:208px;min-height:52px;padding:12px 16px;border-radius:10px;background:var(--green-bento-ink);color:var(--green-bento-white);font-size:14px;text-decoration:none;transition:scale 160ms}
+:root[data-serious-layout=panorama] .green-bento-request:active{scale:.98}
+:root[data-serious-layout=panorama] .green-bento-request:focus-visible{outline:2px solid var(--green-bento-white);outline-offset:4px}
+@media(min-width:761px) and (max-width:1100px){:root[data-serious-layout=panorama] .green-bento-request{left:26px;width:130px;font-size:12px;padding-inline:10px}}
+@media(max-width:760px){:root[data-serious-layout=panorama] .green-bento-request{left:22px;top:284px;bottom:auto;width:128px;min-height:44px;font-size:12px;padding:10px}}
+@media(max-width:360px){:root[data-serious-layout=panorama] .green-bento-request{left:20px;width:112px;font-size:11px}}
+
+/* Existing process rules, preserved verbatim. */
+:root[data-serious-layout=panorama] .continuation>.green-process{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-rows:auto 1fr;gap:32px 75px;padding:55px 60px 75px;background:var(--soft);color:var(--ink);margin-top:0;margin-bottom:55px}
+:root[data-serious-layout=panorama] .green-process>h2{grid-column:1;grid-row:1;font-size:clamp(34px,3.7vw,50px);margin:0;max-width:none}
+:root[data-serious-layout=panorama] .green-process-accordion{grid-column:1;grid-row:2;align-self:start;min-width:0}
+:root[data-serious-layout=panorama] .green-process-step{padding:0;border:0;border-bottom:1px solid var(--line)}
+:root[data-serious-layout=panorama] .green-process-step>summary{display:flex;align-items:center;gap:15px;list-style:none;min-height:65px;cursor:pointer;padding:15px 0;color:var(--ink)}
+:root[data-serious-layout=panorama] .green-process-step>summary::-webkit-details-marker{display:none}
+:root[data-serious-layout=panorama] .green-process-number{font-size:12px;font-variant-numeric:tabular-nums;line-height:1.5;color:var(--muted);flex:0 0 24px}
+:root[data-serious-layout=panorama] .green-process-step h3{font-size:18px;font-weight:400;line-height:1.4;margin:0;letter-spacing:0;flex:1;min-width:0}
+:root[data-serious-layout=panorama] .green-process-toggle{position:relative;display:block;width:14px;height:14px;flex:none}
+:root[data-serious-layout=panorama] .green-process-toggle::before,:root[data-serious-layout=panorama] .green-process-toggle::after{content:'';display:block;position:absolute;left:0;top:6px;background:currentColor;width:14px;height:1px}
+:root[data-serious-layout=panorama] .green-process-toggle::after{transform:rotate(90deg);transition:transform .18s}
+:root[data-serious-layout=panorama] .green-process-step[open] .green-process-toggle::after{transform:rotate(0deg)}
+:root[data-serious-layout=panorama] .green-process-step[open] h3{font-weight:600}
+:root[data-serious-layout=panorama] .green-process-step[open] .green-process-number{color:var(--ink)}
+:root[data-serious-layout=panorama] .green-process-copy{padding:0 25px 20px 39px}
+:root[data-serious-layout=panorama] .green-process-copy p{font-size:14px;line-height:1.7;color:var(--muted);margin:0;max-width:55ch}
+:root[data-serious-layout=panorama] .green-process-photo{grid-column:2;grid-row:1/3;align-self:stretch;min-width:0;min-height:430px;position:relative;margin:0;padding:0 0 34px}
+:root[data-serious-layout=panorama] .green-process-photo img{position:absolute;inset:0 0 34px;width:100%;height:calc(100% - 34px);object-fit:cover;object-position:50% 46%;border-radius:0}
+:root[data-serious-layout=panorama] .green-process-photo figcaption{position:absolute;left:0;bottom:0;font-size:12px;line-height:1.5;color:var(--muted);padding-top:12px}
+:root[data-serious-layout=panorama] :is(.green-condition-choice,.green-condition-details>summary,.green-process-step>summary,.green-condition-guide):focus-visible{outline:2px solid var(--ink);outline-offset:5px}
+@media(min-width:761px) and (max-width:1100px){
+ :root[data-serious-layout=panorama] .continuation>.green-process{padding-inline:35px;gap:26px 40px}
+ :root[data-serious-layout=panorama] .green-process-step h3{font-size:16px}
+}
+@media(max-width:760px){
+ :root[data-serious-layout=panorama] .continuation>.green-process{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;gap:22px;padding:35px 22px 32px;margin-bottom:35px}
+ :root[data-serious-layout=panorama] .green-process>h2{grid-column:1;grid-row:1;font-size:34px}
+ :root[data-serious-layout=panorama] .green-process-photo{grid-column:1;grid-row:2;min-height:0;height:193px;padding:0;margin:0}
+ :root[data-serious-layout=panorama] .green-process-photo img{position:static;height:100%;width:100%;object-position:50% 46%}
+ :root[data-serious-layout=panorama] .green-process-photo figcaption{display:none}
+ :root[data-serious-layout=panorama] .green-process-accordion{grid-column:1;grid-row:3}
+ :root[data-serious-layout=panorama] .green-process-step>summary{min-height:49px;gap:12px;padding:11px 0}
+ :root[data-serious-layout=panorama] .green-process-number{flex-basis:21px;font-size:12px}
+ :root[data-serious-layout=panorama] .green-process-step h3{font-size:15px;line-height:1.4}
+ :root[data-serious-layout=panorama] .green-process-copy{padding:0 7px 15px 33px}
+ :root[data-serious-layout=panorama] .green-process-copy p{font-size:13px;line-height:1.65}
+ :root[data-serious-layout=panorama] .green-process-toggle{width:12px}
+ :root[data-serious-layout=panorama] .green-process-toggle::before,:root[data-serious-layout=panorama] .green-process-toggle::after{width:12px}
+}
+@media(prefers-reduced-motion:reduce){:root[data-serious-layout=panorama] :is(.green-conditions,.green-process) *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

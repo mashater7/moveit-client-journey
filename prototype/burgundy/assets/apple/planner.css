@@ -1,0 +1,124 @@
+/* The scene shares a column with the live plan, then moves under the question on phones. */
+#plan .journey-wizard{
+ --scene-surface:#f6f2ee;
+ --scene-ink:#272627;
+ --choice:var(--link,var(--accent));
+ --move-ease:cubic-bezier(.23,1,.32,1);
+ grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr);
+ border:1px solid #e7e4e2;
+ background:#fff;
+ box-shadow:0 18px 50px -26px #40233220;
+ scroll-margin-top:10px
+}
+#plan .wizard-sidebar{padding:32px clamp(21px,3vw,44px);background:var(--scene-surface);color:var(--scene-ink)}
+#plan .wizard-sidebar .wizard-kicker{font-size:1.25rem;color:var(--scene-ink);letter-spacing:-.035em}
+.move-stage{position:relative;isolation:isolate;width:100%;background:radial-gradient(ellipse at 50% 46%,#fffaf4 0%,var(--scene-surface) 72%);border-radius:22px;color:var(--scene-ink)}
+.move-art{height:clamp(238px,20vw,290px);overflow:hidden}
+.move-art svg{display:block;width:100%;height:100%;overflow:hidden}
+.move-replay{--moveit-control-radius:50%;display:grid;place-items:center;height:44px;width:44px;position:absolute;right:4px;bottom:7px;background:#ffffffbf;border:1px solid #44352912;color:var(--scene-ink)}
+.move-replay svg{width:19px;transition:transform .32s var(--move-ease)}
+.move-replay:active svg{transform:rotate(-100deg)}
+.move-replay:hover{background:white}
+#plan .wizard-summary dl>div{padding:9px 62px 9px 0;border-color:#47372c20;gap:2px}
+#plan .wizard-summary dt{font-size:.82rem;color:#645a54;font-weight:550}
+#plan .wizard-summary dd{color:var(--scene-ink);font-weight:650;line-height:1.35;font-size:.9rem;padding:0;letter-spacing:-.015em}
+#plan .wizard-summary button{bottom:50%;transform:translateY(50%);color:var(--choice);text-decoration:none;font-size:.82rem;padding:0}
+#plan .wizard-summary button:hover{text-decoration:underline}
+#plan .wizard-sidebar-note{font-size:.84rem;color:#625851;margin-top:15px;line-height:1.45}
+#plan .wizard-main{padding:clamp(24px,3.25vw,48px);display:flex;flex-direction:column}
+#plan .wizard-progress{justify-content:space-between;font-weight:650;font-size:.87rem;margin-bottom:24px;gap:22px}
+#plan .wizard-progress progress{position:absolute;width:1px;height:1px;clip-path:inset(50%)}
+.move-progress{display:flex;flex:1;gap:5px}
+.move-progress i{height:5px;background:#ededef;border-radius:9px;flex:1;overflow:hidden}
+.move-progress i:before{content:"";display:block;height:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform 280ms var(--move-ease)}
+.move-progress i.passed:before{transform:scaleX(1)}
+#plan .wizard-step-title{font-size:clamp(1.75rem,2.55vw,2.25rem);margin-bottom:9px;line-height:1.14;font-weight:750;letter-spacing:-.04em}
+#plan .wizard-step-title:focus{outline:none}
+#plan .wizard-main>.wizard-hint{font-size:.97rem;margin-bottom:21px;line-height:1.5}
+#plan .wizard-content{min-height:0}
+#plan .wizard-options{gap:12px}
+#plan .wizard-option.illustrated{
+ --moveit-control-radius:20px;
+ position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;
+ min-width:0;gap:0;padding:17px 18px;min-height:116px;line-height:1.32;
+ font-size:clamp(.92rem,1.15vw,1.04rem);letter-spacing:-.015em;font-weight:680;
+ background:white;border:1px solid #d9dade;box-shadow:none;
+ transition:background-color .17s,border-color .17s,scale .24s var(--move-ease)
+}
+#plan .choice-art{display:grid;place-items:center;color:var(--choice);margin-bottom:13px}
+#plan .choice-art svg{width:29px;height:29px}
+#plan .wizard-option b{position:absolute;top:17px;right:16px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;border:1.5px solid #c7c7cc;color:transparent}
+#plan .wizard-option b svg{width:15px;height:15px;stroke-width:3}
+#plan .wizard-option small{display:block;font-size:.8rem;color:#67646a;line-height:1.35;margin-top:4px;letter-spacing:0;font-weight:500;text-align:left}
+#plan .wizard-option[aria-pressed=true]{border-color:var(--choice);background:color-mix(in srgb,var(--accent) 5%,white);box-shadow:inset 0 0 0 1px var(--choice)}
+#plan .wizard-option[aria-pressed=true] b{background:var(--choice);border-color:var(--choice);color:white}
+@media(hover:hover){
+ #plan .wizard-option:hover{border-color:var(--choice)}
+ #plan .wizard-option:hover .choice-art{transform:translateY(-2px)}
+ #plan .choice-art{transition:transform .24s var(--move-ease)}
+}
+#plan .wizard-option:active{scale:.975;transition-duration:80ms}
+#plan .wizard-note{margin:16px 0 0;padding:15px 17px;font-size:.93rem;color:#49484f;line-height:1.48;background:#f6f6f8}
+#plan .wizard-check{cursor:pointer;padding:13px 15px;margin:12px 0 0;min-height:57px;transition:background .18s,border-color .18s}
+#plan .wizard-check:has(:checked){border-color:var(--choice);background:color-mix(in srgb,var(--accent) 5%,white)}
+#plan .wizard-check input{flex:none}
+#plan .wizard-fields{align-items:start;gap:16px}
+#plan .wizard-fields label{font-size:.96rem;font-weight:600}
+#plan .wizard-fields :is(input,select){height:54px}
+.floor-stepper{display:flex;gap:2px;align-items:center;border:1px solid #c9c9d0;border-radius:14px;padding:4px;margin-top:8px}
+#plan .floor-stepper input{height:44px;min-height:0;padding:0;flex:1;min-width:0;border:0;margin:0;text-align:center}
+.floor-stepper button{--moveit-control-radius:10px;flex:none;width:44px;height:44px;font-size:1.5rem;background:var(--soft);color:var(--choice);border:none}
+#plan .wizard-nav{margin-top:auto;padding-top:22px;gap:10px}
+#plan .wizard-nav button{min-height:48px;padding:10px 22px;font-size:.96rem;line-height:1.3}
+#plan .wizard-next{min-width:132px}
+#plan .wizard-next:after{display:inline-block;content:"";width:7px;height:7px;border-top:2px solid currentColor;border-right:2px solid currentColor;rotate:45deg;margin:0 1px 1px 12px;transition:translate .22s var(--move-ease)}
+#plan .wizard-next:hover:after{translate:3px 0}
+#plan .wizard-back:disabled{visibility:hidden}
+#plan .wizard-review dd{font-size:.93rem}
+#plan .wizard-guide{font-weight:600;color:var(--choice)}
+#plan .wizard-option:focus-visible,#plan .wizard-check:has(:focus-visible){outline:2px solid var(--choice);outline-offset:2px}
+@media(min-width:1100px){#plan .journey-wizard{min-height:700px}}
+@media(min-width:761px) and (max-width:1050px){
+ #plan .journey-wizard{grid-template-columns:minmax(0,.75fr) minmax(0,1fr)}
+ #plan .wizard-main{padding:23px 18px}
+ #plan .wizard-option.illustrated{padding:15px 12px;font-size:.92rem}
+ #plan .wizard-option small{font-size:.76rem}
+ #plan .wizard-fields{grid-template-columns:1fr}
+ #plan .wizard-sidebar{padding:25px 17px}
+ #plan .wizard-summary dl>div{padding-right:59px}
+ #plan .wizard-nav button{padding-inline:14px}
+}
+@media(max-width:760px){
+ #plan .journey-wizard{display:block;box-shadow:none;border:0;overflow:visible}
+ #plan .wizard-main{padding:0}
+ #plan .journey-heading{gap:15px;margin-bottom:20px}
+ #plan .wizard-progress{margin-bottom:13px;font-size:.82rem;gap:13px}
+ #plan .wizard-step-title{font-size:clamp(1.5rem,6.4vw,1.95rem);margin:0 0 13px}
+ .move-stage{border-radius:20px}
+ .move-art{height:clamp(146px,43vw,225px)}
+ .move-replay{right:8px;bottom:8px}
+ #plan .wizard-main>.wizard-hint{margin:10px 0 12px;font-size:.88rem;line-height:1.38}
+ #plan .wizard-options{gap:9px}
+ #plan .wizard-option.illustrated{--moveit-control-radius:16px;font-size:clamp(.86rem,3.85vw,.98rem);min-height:102px;padding:12px 11px}
+ #plan .wizard-option small{font-size:.75rem;line-height:1.26;letter-spacing:-.01em}
+ #plan .wizard-option b{top:12px;right:11px;width:17px;height:17px}
+ #plan .choice-art{margin-bottom:7px}
+ #plan .choice-art svg{width:24px;height:24px}
+ #plan .wizard-note{padding:12px 13px;margin-top:12px;font-size:.875rem}
+ #plan .wizard-nav{padding-top:15px}
+ #plan .wizard-nav button{font-size:.92rem;padding-inline:16px}
+ #plan .wizard-check{font-size:.95rem}
+ #plan .mobile-plan-summary{order:5;margin:12px 0 0;padding:4px 0 0;border:0;border-top:1px solid var(--line)}
+ #plan .mobile-plan-summary summary{font-size:.88rem;gap:8px}
+ #plan .mobile-plan-summary summary span{font-size:.8rem}
+ #plan .wizard-fields{margin-top:9px}
+ #plan .wizard-fields label{font-size:.94rem}
+ #plan .wizard-review dd{padding-right:73px}
+ #plan .wizard-nav{flex-wrap:nowrap}
+}
+@media(max-width:360px){
+ #plan .wizard-option.illustrated{padding-inline:9px}
+ #plan .wizard-nav button{padding-inline:10px}
+ #plan .wizard-next:after{display:none}
+}
+@media(prefers-reduced-motion:reduce){.move-replay{display:none}.move-progress i:before{transition:none}}

@@ -1,0 +1,33 @@
+/* Move IT · Green. Shared palette and display faces come from serious.css. */
+#green {
+  --font-body: Manrope, Arial, sans-serif;
+  --font-display: var(--heading-font);
+  --color-ink: #1a2935;
+  --color-secondary:#354857;
+  --color-muted:#526570;
+  --color-action:#006b40;
+  --color-selected:#e2f7ed;
+  --color-leaf: #03bd65;
+  --color-ice: #f1f8fa;
+  --color-paper: #fff;
+  --color-night: 11 24 34;
+  --color-hairline: rgb(255 255 255 / .34);
+  --color-focus: #005a35;
+  --color-error: #90251e;
+  --color-shadow: rgb(var(--color-night) / .54);
+  --color-cta: var(--on-accent,var(--white));
+  --color-link: var(--link,var(--accent));
+  --space-edge: max(5.6vw, (100vw - 1440px) / 2);
+  --space-block: clamp(64px,6.25vw,104px);
+  --text-title: clamp(40px, 4.45vw, 72px);
+  --row-action:52px;
+  --radius-photo: 16px;
+  --radius-control: 10px;
+  --ease-out: cubic-bezier(.22,1,.36,1);
+  --color-field: #83929a;
+  --dur-fast: 160ms;
+  --dur-pan: 480ms;
+}
+@media(max-width:760px){
+  #green {--space-edge:20px;--space-block:40px;--text-title:clamp(32px,8.7vw,44px)}
+}
