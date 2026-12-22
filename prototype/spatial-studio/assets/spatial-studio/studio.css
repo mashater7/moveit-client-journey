@@ -8,7 +8,7 @@ html:root[data-spatial-white][data-home-palette] body.visual-home-revision[data-
  & .studio-settings button[aria-pressed=true]::before {outline:1px solid currentColor;outline-offset:3px}
  & #home>#main [data-home-art] {left:45%;right:1%;top:0;bottom:5%;overflow:visible}
  & #home>#main [data-journey-scene=hero] {overflow:visible}
- & #home>#main [data-journey-scene=hero] img {mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent)}
+ & #home>#main [data-journey-scene=hero] :is(img,canvas) {mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent)}
  & #home>#main [data-home-art] .journey-motion {bottom:0;right:8%;background:transparent;border:0;color:var(--home-muted);font-size:13px}
  & #home>#main h1 .small {font-size:clamp(30px,3.35vw,54px);max-width:none;line-height:1.15!important}
  & #home>#main .eyebrow {font:500 14px/1.4 JourneyText,sans-serif;word-spacing:0;letter-spacing:0}
@@ -45,3 +45,48 @@ html:root[data-studio-font]:not([data-studio-font=unbounded]) body.visual-home-r
  }
 }
 @media(prefers-reduced-motion:reduce){html:root[data-spatial-white] body #how-we-work .cartoon-process-step p{animation:none!important}}
+
+/* Leave native wheel, touch and keyboard scrolling intact. */
+html[data-spatial-white][data-studio-font]:not([data-pack-static]) body.visual-home-revision[data-home-preview] #home.page::after {
+ content:"";display:block;height:clamp(500px,100svh,1050px);pointer-events:none;
+}
+html:root[data-spatial-white][data-home-palette][data-studio-font]:not([data-pack-static]) body.visual-home-revision[data-home-preview] #home.page>#main.hero {
+ position:sticky;top:0;
+}
+
+/* Let the scene and the copy arrive at different depths. Leave service cards alone. */
+@keyframes studio-rise {
+ from {opacity:.22;translate:0 38px}
+ to {opacity:1;translate:0 0}
+}
+@keyframes studio-settle {
+ from {opacity:.4;transform:perspective(1100px) rotateX(-9deg) translateY(38px);scale:.965}
+ to {opacity:1;transform:perspective(1100px) rotateX(0) translateY(0);scale:1}
+}
+@keyframes studio-delivery {
+ from {translate:-14% 0;opacity:.45}
+ to {translate:0 0;opacity:1}
+}
+@supports (animation-timeline:view()){
+ @media (prefers-reduced-motion:no-preference){
+  html[data-studio-font] .continuation :is(.client-heading,.cartoon-process-heading,.cartoon-lead-inner>h2,#service-conditions>h2,.journey-heading,.customer-reviews-heading,.editorial-heading,.preparation-heading,.cartoon-final-contact>h2,.cartoon-final-actions,.faq-item,.benefit-card h3) {
+   animation:studio-rise linear both;
+   animation-timeline:view();
+   animation-range:entry 0% cover 22%;
+  }
+  html[data-studio-font] .continuation :is(.cartoon-lead-card,.customer-review-list>*,.preparation-guide,.wizard-sidebar>.journey-scene) {
+   transform-origin:50% 80%;
+   animation:studio-settle linear both;
+   animation-timeline:view();
+   animation-range:entry 0% cover 30%;
+  }
+  html[data-studio-font] .continuation .cartoon-fleet {
+   animation:studio-delivery linear both;
+   animation-timeline:view();
+   animation-range:entry 0% cover 36%;
+  }
+  html[data-studio-font] .continuation :is(.customer-review-list,.preparation-grid)>:nth-child(3n+2){animation-range-end:cover 35%}
+  html[data-studio-font] .continuation :is(.customer-review-list,.preparation-grid)>:nth-child(3n){animation-range-end:cover 39%}
+  html[data-studio-font] .continuation :focus-within:is(.faq-item,.cartoon-lead-card,.preparation-guide,.cartoon-fleet){animation:none}
+ }
+}

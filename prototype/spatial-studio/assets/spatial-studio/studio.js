@@ -1,9 +1,6 @@
 (() => {
  'use strict';
- const manifest=window.MoveITSpatialFrameManifest;
- for(const palette of ['burgundy','blue']){
-   manifest.palettes[palette].hero=Array.from({length:33},(_,i)=>'assets/spatial-studio/'+palette+'-'+i+'.webp');
- }
+
  const key='moveit-studio-font',select=document.querySelector('#studio-font');
  const url=new URL(location.href);
  function pick(font){

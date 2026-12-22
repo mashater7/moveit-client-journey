@@ -905,9 +905,20 @@ body:not(.service-page):not(.preparation-page-mode)>.page>#main .composition{wid
 <script>window.moveitFixedDirection='cartoon';</script><script src="assets/spatial-journey/appearance.js"></script>
 <link rel="stylesheet" href="assets/spatial-journey/journey.css">
 <link rel="stylesheet" href="assets/spatial-white/white.css">
-<link rel="stylesheet" href="assets/spatial-studio/studio.css">
+<link rel="stylesheet" href="assets/spatial-studio/studio.css?v=pack1">
 <style data-public-preview>.home-preview-tools,.canvas-note{display:none!important}</style>
-</head>
+<script>
+(() => {
+ const palette=document.documentElement.dataset.homePalette;
+ if(!['blue','burgundy'].includes(palette))return;
+ for(const part of matchMedia('(prefers-reduced-motion: reduce)').matches?['room']:['room','packing']){
+  const link=document.createElement('link');
+  link.rel='preload';link.as='image';link.fetchPriority='high';
+  link.href='assets/spatial-studio/'+palette+'-'+part+'.webp';
+  document.head.appendChild(link);
+ }
+})();
+</script></head>
 <body class="clean-review site-flow-revision visual-home-revision" data-home-preview>
 <aside class="studio-settings" aria-label="Настройки макета">
 <label>Шрифт <select id="studio-font"><option value="unbounded">Unbounded</option><option value="manrope">Manrope</option><option value="golos">Golos Text</option></select></label>
@@ -1485,8 +1496,8 @@ form.addEventListener('submit',event=>{event.preventDefault();const data=new For
 document.querySelector('#edit-draft').addEventListener('click',()=>{showForm();document.querySelector('#task').focus();});
 </script>
 <script src="assets/spatial-white/frames/manifest.js"></script>
-<script src="assets/spatial-studio/studio.js"></script>
-<script src="assets/spatial-studio/player.js"></script>
+<script src="assets/spatial-studio/studio.js?v=pack1"></script>
+<script src="assets/spatial-studio/player.js?v=pack1"></script>
 
 <script src="assets/home-restored/sections.js"></script>
 <script src="assets/home-restored/directions.js"></script>
