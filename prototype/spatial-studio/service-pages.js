@@ -5,7 +5,11 @@
  const radio=form.querySelector('[name="kind"][value="'+kind+'"]');radio.checked=true;form.dispatchEvent(new Event('change',{bubbles:true}));
  const lockDirection=()=>{radio.checked=true;form.querySelector('fieldset.kind').hidden=true;};lockDirection();document.querySelectorAll('#open-request,#header-request,#section-request').forEach(button=>button.addEventListener('click',lockDirection));
  const names={office:'Офисный переезд',archive:'Переезд архива'};
- function showIntent(intent){document.querySelectorAll('[data-service-intent]').forEach(button=>{const selected=button.dataset.serviceIntent===intent;button.setAttribute('aria-pressed',String(selected));button.querySelector('.service-task-mark').textContent=selected?'Выбрано':'Выбрать задачу';});if(kind==='office'&&names[intent])document.querySelector('#service-title .small').textContent={office:'офиса',archive:'архива'}[intent];}
+ const description=document.querySelector('#main .offer p');
+ const originalDescription=description.textContent;
+ function showIntent(intent){
+  description.textContent=intent==='archive'?'Перемещение от полки к полке':originalDescription;
+  document.querySelectorAll('[data-service-intent]').forEach(button=>{const selected=button.dataset.serviceIntent===intent;button.setAttribute('aria-pressed',String(selected));button.querySelector('.service-task-mark').textContent=selected?'Выбрано':'Выбрать задачу';});if(kind==='office'&&names[intent])document.querySelector('#service-title .small').textContent={office:'офиса',archive:'архива'}[intent];}
  if(kind==='office'){const intent=new URLSearchParams(location.search).get('task');if(Object.hasOwn(names,intent)&&document.getElementById('office-story').dataset.moveIntent!==intent)document.dispatchEvent(new CustomEvent('moveit-office-intent',{detail:{intent}}));showIntent(document.getElementById('office-story').dataset.moveIntent||'office');}
  document.querySelectorAll('[data-service-intent]').forEach(button=>button.addEventListener('click',()=>{const intent=button.dataset.serviceIntent;if(!Object.hasOwn(names,intent))return;document.dispatchEvent(new CustomEvent('moveit-office-intent',{detail:{intent}}));showIntent(intent);const url=new URL(location.href);url.searchParams.set('task',intent);url.hash='plan';history.replaceState(null,'',url);document.getElementById('plan').scrollIntoView({block:'start'});}));
  document.querySelectorAll('[data-service-request]').forEach(button=>button.addEventListener('click',()=>document.getElementById('section-request').click()));
