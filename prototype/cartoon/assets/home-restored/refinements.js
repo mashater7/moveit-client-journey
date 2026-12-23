@@ -20,6 +20,10 @@
   const final=document.createElement('div');final.className='cartoon-final-contact';final.setAttribute('role','region');final.setAttribute('aria-labelledby','cartoon-final-title');final.innerHTML='<h2 id="cartoon-final-title">Планируете переезд?</h2><div class="cartoon-final-actions"><a href="#cartoon-request">Оставить заявку</a><a href="tel:+74953624905">Позвонить +7 (495) 362-49-05</a></div>';document.querySelector('.site-footer').before(final);
   final.querySelector('a[href="#cartoon-request"]').addEventListener('click',()=>setTimeout(()=>{if(fields.hidden)lead.querySelector('[data-callback-edit]').click();phone.focus({preventScroll:true});},0));
   const content={manager:['Ваш переезд ведёт один менеджер','Он остаётся на связи. С ним согласуете состав работ и детали переезда.','Как согласуем детали','manager-phone'],time:['Подберём машину под ваш объём','Машина везёт только ваш заказ. Тип кузова и число рейсов определим по вашим вещам.','Как подбираем машину',null],care:['Выбирайте нужную помощь с вещами','Поручите упаковку команде, подготовьте вещи сами или разделите подготовку.','Что входит в упаковку','packing-kit'],estimate:['Состав сметы не меняется','Фиксируем согласованные работы, транспорт и материалы. Дополнительные работы сначала обсуждаем с вами. Оплата почасовая.','Что входит в смету','estimate-paper']};
+  if(document.body.dataset.brand){
+   content.manager[0]=document.querySelector('#at-panel-manager h3').textContent;
+   content.manager[1]='С ним согласуете состав работ и детали переезда.';
+  }
   const originals=[];
   for(const card of document.querySelectorAll('.benefit-card')){
    const h=card.querySelector('h3'),p=card.querySelector('.benefit-lead'),toggle=card.querySelector('summary'),[title,copy,label,art]=content[card.dataset.kind];

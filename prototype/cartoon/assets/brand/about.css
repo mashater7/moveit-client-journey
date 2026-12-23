@@ -14,7 +14,7 @@ header a{text-decoration:none;padding:10px 0}
 header a:last-child{text-align:right}
 header b{display:none}
 .brand{display:block;padding:0;width:clamp(125px,12vw,185px);aspect-ratio:1340/500;overflow:hidden;position:relative}
-.brand img{position:absolute;width:143.284%;left:-22.61%;top:-94%;height:auto}
+.brand svg{display:block;width:100%;height:auto}
 h1,h2,h3,p,figure{margin:0}
 h1,h2{font:400 clamp(44px,5.3vw,86px)/1.12 Murs,Manrope,sans-serif;text-wrap:balance}
 h2{font-size:clamp(32px,3.9vw,66px)}

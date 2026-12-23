@@ -29,7 +29,7 @@
 })();
 
 /* Cartoon-only refinements load after the original planners have initialized. */
-(()=>{const script=document.createElement("script");script.src="assets/home-restored/refinements.js";script.defer=true;document.body.append(script);})();
+(()=>{const script=document.createElement("script");script.src="assets/home-restored/refinements.js?v=benefits2";script.defer=true;document.body.append(script);})();
 
 /* Bind Russian prepositions to the next word without changing the actual copy. */
 (()=>{

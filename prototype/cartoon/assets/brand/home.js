@@ -46,10 +46,7 @@
   // Old bookmarks and links from the preparation search still use these fragments.
   function route() {
     const id = location.hash;
-    if (id === '#service-conditions' || id === '#proof-content') {
-      const anchor = id === '#proof-content' ? '#projects' : id;
-      location.replace(companyURL(anchor));
-    }
+    if (id === '#proof-content') location.replace(companyURL('#projects'));
     document.body.classList.toggle('move-answer', id.startsWith('#answer/') &&
       !!document.getElementById('faq-' + id.slice(8)));
   }
