@@ -13,7 +13,6 @@
  .hero-facts strong{font-size:.99rem}
  .visual-type-grid{gap:14px}
  .visual-type{flex:0 0 43%}
- .services-heading .paging{display:flex;order:3}
  .services-heading>div:last-child{display:none}
  .ep-navigation button{font-size:.82rem;padding-inline:11px}
  .ep-stage{padding:5% 5% 14%}
@@ -35,7 +34,7 @@
  :root[data-serious-font=onder] .hero h1{font-size:6vw}
  :root[data-serious-font=tovar] .hero h1{font-size:9vw}
  :root:is([data-serious-font=onder],[data-serious-font=tovar]) .services-heading{align-items:start;flex-direction:column}
- :root:is([data-serious-font=onder],[data-serious-font=tovar]) .services-heading>div:nth-child(2){width:100%;flex:none}
+ :root:is([data-serious-font=onder],[data-serious-font=tovar]) .services-heading>div:first-child{width:100%;flex:none}
  :root{--pad:5.2vw;--round:23px;--space:72px;scroll-padding-top:62px}
  .bar{height:61px}
  .logo{font-size:19px;letter-spacing:-1.1px;gap:6px}
@@ -53,7 +52,7 @@
  .hero-actions .primary{padding:12px clamp(12px,5vw,24px)}
  .film{height:clamp(295px,87vw,410px)}
  .film img{object-position:31% 50%}
- .showcase .paging,.ep-theatre .paging{bottom:14px;right:14px;gap:6px}
+ .showcase .paging{bottom:14px;right:14px;gap:6px}
  .paging button{width:44px;height:44px}
  .dots{left:17px;bottom:19px;translate:none;gap:5px}
  .dots i{width:6px;height:6px}
@@ -66,7 +65,6 @@
  h2,.preparation-heading h2,#short-request h2,#final-contact h2{font-size:clamp(1.86rem,8.4vw,2.55rem);line-height:1.12}
  .services-heading,.eb-heading,.ep-heading,.journey-heading,.preparation-heading{margin-bottom:23px;gap:12px}
  .services-heading{display:flex;flex-direction:row;align-items:end}
- .services-heading .paging{gap:5px}
  .visual-type-grid{margin:0 calc(-1 * var(--pad));padding:0 var(--pad);scroll-padding-inline:var(--pad)}
  .visual-type{flex:0 0 min(86%,355px)}
  .visual-type>a{min-height:clamp(318px,88vw,405px)}
@@ -95,7 +93,6 @@
  .ep-phase{font-size:.88rem}
  .ep-navigation{position:static;display:grid;grid-template-columns:repeat(5,1fr);padding:0 10px 12px;gap:0;background:none}
  .ep-navigation button{padding:6px 0;border-radius:18px;font-size:clamp(.62rem,2.88vw,.85rem)}
- .ep-theatre .paging{bottom:68px;right:20px}
  #short-request,#plan,.customer-reviews-heading,#questions,#final-contact{display:block}
  #short-request{padding:28px 21px}
  #short-request .section-intro>p:last-child,.journey-heading>div>p,.editorial-heading>p:not(.faq-eyebrow){font-size:.98rem;margin-top:13px}

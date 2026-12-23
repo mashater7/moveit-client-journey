@@ -1,7 +1,7 @@
 @layer base,desktop,phone;
 @import url("../serious/serious.css") layer(base);
 @import url("lower.css") layer(desktop);
-@import url("mobile.css") layer(phone);
+@import url("mobile.css?v=photos1") layer(phone);
 @layer desktop {
 :root {
  --paper:#fff; --ink:#1b1b1e; --muted:#64646b; --line:#e2e2e6;
@@ -45,7 +45,6 @@ body.serious #main.hero{display:block;isolation:auto;padding:0 var(--pad);min-he
 .hero-actions{margin-top:28px;justify-content:center;gap:28px;flex-wrap:wrap}
 .hero-actions .primary{padding:15px 28px;font-size:1.02rem}
 .hero-secondary{font-size:1.02rem;min-height:48px;color:var(--accent);gap:3px;text-decoration:none;font-weight:650}
-.hero-secondary svg{width:16px}
 .hero-secondary:hover{text-decoration:underline}
 .hero .hint{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
 .showcase,.condition-art,.ep-theatre,.visual-type>a,.editorial-cover{overflow:hidden;position:relative;border-radius:var(--round);background:var(--soft)}
@@ -62,9 +61,9 @@ body.serious #main.hero{display:block;isolation:auto;padding:0 var(--pad);min-he
 .paging button{display:grid}
 .paging button:first-child svg{rotate:180deg}
 .paging button:hover{background:var(--tint)}
-.showcase .paging,.ep-theatre .paging{position:absolute;bottom:24px;right:26px;z-index:2}
-.showcase button,.ep-theatre .paging button{background:var(--glass);backdrop-filter:var(--blur)}
-.showcase button:hover,.ep-theatre .paging button:hover{background:white}
+.showcase .paging{position:absolute;bottom:24px;right:26px;z-index:2}
+.showcase button{background:var(--glass);backdrop-filter:var(--blur)}
+.showcase button:hover{background:white}
 .showcase button:disabled{opacity:.72;color:#65656c}
 .dots{display:flex;gap:7px;background:#15151a80;backdrop-filter:var(--blur);padding:11px 14px;position:absolute;bottom:29px;left:50%;translate:-50% 0;border-radius:30px;pointer-events:none}
 .dots i{height:7px;width:7px;border-radius:6px;background:#fff8;transition:width .24s}
@@ -82,7 +81,6 @@ body.serious #main.hero{display:block;isolation:auto;padding:0 var(--pad);min-he
 .services-heading>div:last-child p,.services-heading .section-label{display:none}
 .services-heading .text-action,.faq-contact a,.preparation-more-link{font-size:1rem;font-weight:600;text-decoration:none}
 .services-heading .text-action:hover,.preparation-more-link:hover{text-decoration:underline}
-.services-heading .paging{display:none}
 .visual-type-grid{gap:20px;align-items:stretch}
 .visual-type{flex:1;min-width:0;scroll-snap-align:start}
 .visual-type>a{display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(360px,32vw,470px);height:100%;text-decoration:none;color:#fff;border:0;transition:scale .2s}
@@ -103,7 +101,7 @@ body.serious #main.hero{display:block;isolation:auto;padding:0 var(--pad);min-he
 .eb-promise,.maps-review-card{--moveit-control-radius:0}
 .services-heading>div,.journey-heading>div,.preparation-heading>div,.customer-reviews-heading>div,#final-contact>div{min-width:0}
 .services-heading .paging,.next-options,.final-actions{flex:none}
-.services-heading>div:nth-child(2){flex:1}
+.services-heading>div:first-child{flex:1}
 .services-heading>div:last-child{flex:none}
 :root[data-serious-font=onder] .hero h1{font-size:min(4.2vw,4rem)}
 :root[data-serious-font=onder] h2{font-size:clamp(1.25rem,2.6vw,2.45rem)}
@@ -117,8 +115,6 @@ body.serious #main.hero{display:block;isolation:auto;padding:0 var(--pad);min-he
 .ep-navigation button{touch-action:manipulation}
 .preparation-page-mode>.page,.preparation-page-mode .continuation>section:not(#preparation){display:none}
 .preparation-page-mode #preparation{margin-top:44px}
-.type-link svg{background:var(--glass);color:var(--ink);border-radius:50%;width:38px;height:38px;padding:10px}
-.visual-type a:hover .type-link svg{background:white;color:var(--accent)}
 .continuation>.client-projects{margin-top:55px;display:grid;grid-template-columns:1fr 2.7fr;gap:15px 36px;padding-block:0}
 .client-heading h2{font:700 clamp(1.2rem,2vw,1.6rem)/1.2 Manrope,sans-serif;letter-spacing:-.035em;max-width:13ch}
 .client-marquee{border:0;padding:0}
@@ -146,7 +142,6 @@ body.serious #main.hero{display:block;isolation:auto;padding:0 var(--pad);min-he
 .eb-panel h3{font-size:1.4rem}
 .eb-panel .at-facts p{font-size:1rem}
 #how-we-work{display:block;padding-block:0}
-.ep-count{white-space:nowrap;color:var(--muted);font-variant-numeric:tabular-nums}
 .ep-stage{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center;padding:4% 7% 9%}
 .ep-phase{color:var(--accent);font-size:1rem;font-weight:650}
 .ep-title{margin:15px 0;font-size:clamp(1.9rem,3.4vw,3.35rem)}
@@ -164,3 +159,6 @@ body.serious #main.hero{display:block;isolation:auto;padding:0 var(--pad);min-he
 :root[data-serious-font=murs] h2{font-size:clamp(22px,3.4vw,52px);line-height:1.1}
 @media(max-width:760px){:root[data-serious-font=murs] .hero h1{font-size:min(9vw,52px)}
 :root[data-serious-font=murs] .services-heading{align-items:start;flex-direction:column}}
+
+.type-copy .type-link{min-height:40px;justify-content:flex-start;text-decoration:underline;text-underline-offset:5px;text-decoration-color:rgb(255 255 255 / .6)}
+.visual-type a:is(:hover,:focus-visible) .type-link{text-decoration-color:currentColor}

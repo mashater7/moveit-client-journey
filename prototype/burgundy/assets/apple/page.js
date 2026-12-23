@@ -71,8 +71,8 @@
     const offset=i=>Math.min(max(),items[i].offsetLeft-items[0].offsetLeft);
     let active=-1, target=null;
     function display(i) {
-      prev.disabled=i===0;
-      next.disabled=offset(i)>=max()-1;
+      if(prev) prev.disabled=i===0;
+      if(next) next.disabled=offset(i)>=max()-1;
       if(i===active) return;
       if(counter){
         counter.textContent=(i+1)+' из '+items.length;
@@ -91,7 +91,7 @@
         items[k].inert=i!==k;
       });
       if(tabs.length) {
-        $('.ep-count').textContent='0'+(i+1)+' / 05';
+
         root.dataset.epCurrent=String(i);
       }
     }
@@ -117,8 +117,8 @@
       sync();
     });
     for(const event of ['pointerdown','wheel','touchstart']) track.addEventListener(event,()=>{target=null},{passive:true});
-    prev.onclick=e=>go(active-1,e.detail===0);
-    next.onclick=e=>go(active+1,e.detail===0);
+    if(prev) prev.onclick=e=>go(active-1,e.detail===0);
+    if(next) next.onclick=e=>go(active+1,e.detail===0);
     tabs.forEach((tab,i)=>{
       tab.onclick=e=>go(i,e.detail===0);
       tab.onkeydown=e=>{
@@ -178,22 +178,4 @@
   gallery('.ep-theatre','.ep-scenes');
   gallery('.maps-widget-preview','.customer-review-list');
 
-  // Use a separate photo set for the preparation library, including after a return from an article.
-  const covers=[
-    ['home-restored/photos/7217856.jpg','Перенос офисных вещей'],
-    ['serious/photos/move-discussion.jpg','Согласование перечня перед переездом'],
-    ['home-restored/photos/7464731.jpg','Маркировка упакованной техники']
-  ];
-  function guideCovers() {
-    all('#preparation-featured .editorial-cover img').slice(0,3).forEach((img,i)=>{
-      const [file,alt]=covers[i];
-      img.dataset.seriousPhoto='true';
-      if(!img.src.endsWith(file)) img.src='assets/'+file;
-      img.alt=alt;
-    });
-  }
-  document.addEventListener('DOMContentLoaded',()=>{
-    guideCovers();
-    new MutationObserver(guideCovers).observe($('#preparation'),{childList:true,subtree:true});
-  });
 })();

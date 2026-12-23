@@ -33,25 +33,7 @@
   };
   window.moveitGreenPreview = {ready:true};
 
-  const covers = {
-    office:['home-restored/photos/7217856','Перенос коробок с пометкой для офиса'],
-    documents:['home-restored/photos/7464731','Маркировка упакованной коробки'],
-    tech:['home-restored/photos/7464708','Коробка с пометкой о хрупком содержимом'],
-    furniture:['home-restored/photos/7464662','Перенос дивана'],
-    boxes:['hero-photo-concepts/photos/packing','Упаковка хрупких вещей'],
-    access:['moving-photo-picks/loading-5025669','Подъезд фургона к дому']
-  };
-  function refreshCovers() {
-    for (const [id,[file,alt]] of Object.entries(covers)) {
-      const image = one('#preparation-featured a[href="#guide/'+id+'"] .editorial-cover img');
-      if (!image || image.src.endsWith(file+'.jpg')) continue;
-      image.dataset.seriousPhoto = 'true';
-      image.src = 'assets/'+file+'.jpg';
-      image.alt = alt + ' (иллюстрация)';
-    }
-  }
-  refreshCovers();
-  new MutationObserver(refreshCovers).observe(one('#preparation'),{childList:true,subtree:true});
+
 
   // Tap a moving excerpt to read its unabridged text with the feed frozen in place.
   const wall = one('.review-wall');

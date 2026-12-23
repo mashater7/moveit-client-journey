@@ -119,3 +119,6 @@
  .eb-promise{font-size:.61rem}
 
 }
+
+.eb-details summary::after,.eb-details[open] summary::after{content:none}
+.eb-details summary{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}

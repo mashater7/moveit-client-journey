@@ -116,18 +116,19 @@ document.addEventListener('DOMContentLoaded', () => {
   track.setAttribute('aria-hidden','true');
   track.innerHTML='<div class="drive-line"></div><svg viewBox="0 0 62 36" fill="none"><path d="M2 27V4Q2 2 5 2H39V28H2Z" fill="currentColor"/><path d="M39 10H50L60 21V28H39Z" fill="currentColor"/><path d="M43 13H49L55 20H43Z" fill="var(--white)"/><path d="M11 15H30M24 9L30 15L24 21" stroke="var(--accent)" stroke-width="3"/><g fill="currentColor" stroke="var(--white)" stroke-width="2"><circle cx="13" cy="29" r="6"/><circle cx="49" cy="29" r="6"/></g></svg>';
   rail.append(track);
+  // Each answer has a thumbnail and, when selected, its own wider view.
   const photos={
-    company:'serious/photos/7843980', self:'hero-photo-concepts/photos/packing',
-    partial:'moving-photo-picks/team-4487512', unsure:'serious/photos/move-coordinator',
-    unknown:'serious/photos/move-discussion', small:'serious/photos/8477429',
-    complex:'serious/photos/3791242'
+    preparation:{company:[7464244,7464687],self:[7203848,4246242],partial:[4246009,4246062],unsure:[7971718,20148736]},
+    scale:{unknown:[6170095],small:[6794934,28715052],complex:[1170412,35203646]},
+    packing:{company:[4246106,6169050],self:[4226220,7218678],partial:[7674972,7581031],unknown:[20955065]}
   };
   const outline=wizard.querySelector('.wizard-sidebar');
   const banner=outline.querySelector('.wizard-illustration');
   const scenes={
-    private:['reference-concepts/photos/apartment-prepared-4246098','home-restored/photos/7464662','moving-photo-picks/red-shirt-7843960','moving-photo-picks/loading-5025669','serious/photos/move-planning'],
-    office:['serious/photos/move-discussion','home-restored/photos/7217856','home-restored/photos/7464731','moving-photo-picks/loading-5025669','serious/photos/8477429','serious/photos/move-planning']
+    private:["reference-concepts/photos/apartment-prepared-4246098",1249609,4246104,31015267,6963071],
+    office:[7217852,7218515,5805487,6169670,33342702,8439661]
   };
+  const photoPath=file=>typeof file==='number'?'green/photos/'+file:file;
   let lastStep='',lastPhoto='';
   function update() {
     enhanceAccess();
@@ -137,20 +138,21 @@ document.addEventListener('DOMContentLoaded', () => {
     const fraction=n/(meter.max-1);
     track.style.setProperty('--travel',fraction);
 
-    let src=scenes[branch]?.[n];
+    let src=photoPath(scenes[branch]?.[n]);
     for(const button of content.querySelectorAll('.wizard-option')) {
       const {wizardChoice:group,value}=button.dataset;
       if(!['preparation','scale','packing'].includes(group))continue;
-      const photo=photos[value];
+      const [photo,selected]=photos[group]?.[value]||[];
       if(!photo)continue;
-      if(button.getAttribute('aria-pressed')==='true')src=photo;
+      if(selected&&button.getAttribute('aria-pressed')==='true')src=photoPath(selected);
       if(button.classList.contains('photo-option'))continue;
       button.classList.add('photo-option');
       const image=new Image();
       image.alt='';
-      image.src='assets/'+photo+'.jpg';
+      image.src='assets/'+photoPath(photo)+'.jpg';
       image.loading='lazy';
       image.className='answer-photo';
+      if(photo===7464244||photo===6170095)image.style.objectPosition='50% 20%';
       button.prepend(image);
       button.querySelector('b').textContent='';
       button.parentElement.classList.add('photo-options');

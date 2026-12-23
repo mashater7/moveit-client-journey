@@ -100,6 +100,33 @@
     }
     const preparation = document.querySelector('#preparation');
     function articlePhotos() {
+      const covers={
+        'office':['assets/home-restored/photos/7217856.jpg','Перенос коробок для офиса'],
+        'documents':['assets/guide-photos/8872342.jpg','Сотрудник проверяет документы в архиве'],
+        'tech':['assets/guide-photos/9300739.jpg','Монитор и ноутбук на рабочем столе'],
+        'furniture':['assets/home-restored/photos/7464662.jpg','Перенос дивана'],
+        'boxes':['assets/guide-photos/4246112.jpg','На коробке делают пометку о хрупких вещах'],
+        'access':['assets/guide-photos/7031907.jpg','Лифт и лестница в холле здания'],
+        'start':['assets/guide-photos/8062307.jpg','Составление списка перед переездом'],
+        'fragile':['assets/guide-photos/7217885.jpg','Посуда и упаковочная бумага'],
+        'self-pack':['assets/guide-photos/4247760.jpg','Подготовка коробки дома'],
+        'arrival':['assets/guide-photos/7415024.jpg','Семья с коробками в новой квартире'],
+        'materials':['assets/guide-photos/7309889.jpg','Рулоны воздушно-пузырчатой плёнки'],
+        'glass':['assets/guide-photos/34302960.jpg','Большое круглое зеркало в комнате'],
+        'art':['assets/guide-photos/10322820.jpg','Рамы для картин перед упаковкой']
+      };
+      if(root.id==='green'||layout==='apple'){
+        preparation?.querySelectorAll('.editorial-cover img').forEach(image=>{
+          const id=image.closest('a')?.hash.split('/')[1];
+          const cover=covers[id];
+          if(!cover||image.getAttribute('src')===cover[0])return;
+          image.dataset.seriousPhoto='true';
+          image.alt=cover[1];
+          image.loading='lazy';
+          image.src=cover[0];
+        });
+        return;
+      }
       const images = ['assets/serious/photos/8477429.jpg', 'assets/serious/photos/3791242.jpg', 'assets/serious/photos/7843980.jpg'];
       preparation?.querySelectorAll('.editorial-cover img:not([data-serious-photo])').forEach((image, i) => {
         image.dataset.seriousPhoto = 'true'; image.src = images[i % images.length];
